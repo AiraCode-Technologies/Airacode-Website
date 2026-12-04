@@ -89,6 +89,20 @@ https://airacode.online`,
               We build AI-powered websites, apps and automations, and upgrade old systems, so your business runs faster with less manual work.
             </p>
 
+            {/* Our own product */}
+            <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] max-w-lg font-medium">
+              <span className="block text-xs uppercase font-mono tracking-wider text-[#eb4a2d] mb-1 font-bold">Our product</span>
+              <a
+                href="https://sawari.airacode.online/"
+                target="_blank"
+                rel="noopener"
+                className="font-bold text-[#1e2530] dark:text-[#f3f4f6] hover:text-[#eb4a2d] transition-colors"
+              >
+                Sawari · Drive Hyderabad
+              </a>
+              <span>: a free 3D driving simulator on real Hyderabad roads, in your browser.</span>
+            </p>
+
             {/* Newsletter Dispatch */}
             <div className="pt-2">
               <span className="block text-xs uppercase font-mono tracking-wider text-[#eb4a2d] mb-2 font-bold">
