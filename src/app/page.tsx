@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import HeroScene from "@/components/HeroScene";
+import ToolLogo from "@/components/ToolLogo";
 import ScrollTimeline from "@/components/ScrollTimeline";
 import { PageJsonLd } from "@/components/JsonLd";
 import { products } from "@/data/products";
@@ -21,8 +22,8 @@ const sawari = products[0];
 const icons: Record<string, React.ElementType> = { Globe, Sparkles, Bot, Cpu };
 
 const marquee = [
-  "Websites", "Web apps", "MVPs", "AI features", "Automation", "3D & WebGL", "Simulators",
-  "Next.js", "React", "TypeScript", "Three.js", "Node.js", "PostgreSQL", "Vercel",
+  "Claude", "Cursor", "Next.js", "React", "TypeScript", "Three.js", "Tailwind CSS", "Node.js", "PostgreSQL",
+  "Supabase", "Vercel", "Cloudflare", "Stripe", "Razorpay", "Resend", "Figma", "GitHub", "Vite",
 ];
 
 const steps = [
@@ -162,9 +163,9 @@ export default function HomePage() {
           <div className="marquee overflow-hidden">
             <div className="marquee-track">
               {[...marquee, ...marquee].map((m, i) => (
-                <span key={i} className="flex items-center gap-8 pr-8 text-lg sm:text-2xl font-semibold tracking-tight text-[#1e2530]/35 dark:text-white/30 whitespace-nowrap">
+                <span key={i} className="group flex items-center gap-3 pr-12 text-lg sm:text-xl font-semibold tracking-tight text-[#1e2530]/50 dark:text-white/40 whitespace-nowrap">
+                  <ToolLogo name={m} className="w-6 h-6 grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition" />
                   {m}
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#cf3d1d]/60" />
                 </span>
               ))}
             </div>

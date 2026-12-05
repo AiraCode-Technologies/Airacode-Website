@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Globe, Sparkles, Bot, Cpu, Check, ArrowRight } from "lucide-react";
 import { servicesData } from "@/data/servicesData";
+import ToolLogo from "./ToolLogo";
 
 const icons: Record<string, React.ElementType> = { Globe, Sparkles, Bot, Cpu };
 
@@ -170,7 +171,8 @@ export default function ServiceExplorer() {
               <h4 className="text-sm font-semibold text-[#1e2530] dark:text-[#f3f4f6] mb-3">Built with</h4>
               <ul className="flex flex-wrap gap-1.5">
                 {s.techStack.map((t) => (
-                  <li key={t} className="font-mono text-xs px-2 py-1 rounded-md border border-[#1e2530]/10 dark:border-white/10 text-[#4b5563] dark:text-[#cbd5e1]">
+                  <li key={t} className="inline-flex items-center gap-1.5 text-xs px-2 py-1 rounded-md border border-[#1e2530]/10 dark:border-white/10 text-[#4b5563] dark:text-[#cbd5e1]">
+                    <ToolLogo name={t} className="w-3.5 h-3.5" />
                     {t}
                   </li>
                 ))}
