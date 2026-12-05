@@ -38,12 +38,12 @@ const reasons = [
 
 const pad = "px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20";
 
-function Heading({ n, label, title, children }: { n: string; label: string; title: React.ReactNode; children?: React.ReactNode }) {
+function Heading({ label, title, children }: { label: string; title: React.ReactNode; children?: React.ReactNode }) {
   return (
     <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 sm:mb-14">
       <div className="max-w-2xl space-y-4">
         <p className="eyebrow">
-          {n} / {label}
+          {label}
         </p>
         <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#1e2530] dark:text-[#f3f4f6]">
           {title}
@@ -136,7 +136,7 @@ export default function HomePage() {
         {/* ================= SERVICES ================= */}
         <section className={`${pad} py-14 sm:py-20 w-full`}>
           <div className="max-w-[1200px] mx-auto">
-            <Heading n="01" label="What we do" title={<>Four things we do well, <span className="text-glow-ink">end to end.</span></>}>
+            <Heading label="What we do" title="Four things we do well, end to end.">
               <Link href="/services" className="clay-btn clay-btn-white px-5 py-2.5 text-sm self-start md:self-auto">
                 <span>All services</span>
                 <ArrowRight className="w-4 h-4" />
@@ -175,7 +175,7 @@ export default function HomePage() {
         {/* ================= PRODUCT ================= */}
         <section className={`${pad} py-14 sm:py-20 w-full`}>
           <div className="max-w-[1200px] mx-auto">
-            <Heading n="02" label="What we've built" title={<>Our first product is <span className="text-glow-ink">live today.</span></>}>
+            <Heading label="What we've built" title="Our first product is live today.">
               <Link href="/products" className="clay-btn clay-btn-white px-5 py-2.5 text-sm self-start md:self-auto">
                 <span>All products</span>
                 <ArrowRight className="w-4 h-4" />
@@ -231,9 +231,9 @@ export default function HomePage() {
         <section className={`${pad} py-14 sm:py-20 w-full`}>
           <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-5 lg:sticky lg:top-28 self-start space-y-5">
-              <p className="eyebrow">03 / How we work</p>
+              <p className="eyebrow">How we work</p>
               <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#1e2530] dark:text-[#f3f4f6]">
-                Simple, predictable, <span className="text-glow-ink">in writing.</span>
+                Simple, predictable, in writing.
               </h2>
               <p className="text-base text-[#4b5563] dark:text-[#9ca3af] leading-relaxed max-w-md">
                 No surprises on scope or price. You always know what&apos;s being built, what it costs and when you&apos;ll see it.
@@ -262,7 +262,7 @@ export default function HomePage() {
         {/* ================= WHY US ================= */}
         <section className={`${pad} py-14 sm:py-20 w-full`}>
           <div className="max-w-[1200px] mx-auto">
-            <Heading n="04" label="Why a small studio" title={<>We&apos;re new, and <span className="text-glow-ink">upfront about it.</span></>} />
+            <Heading label="Why a small studio" title={<>We&apos;re new, and upfront about it.</>} />
             <div data-stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {reasons.map((r) => (
                 <div key={r.title} className="clay-card p-6 space-y-3">
@@ -280,8 +280,7 @@ export default function HomePage() {
           <div className="relative max-w-[1200px] mx-auto rounded-[28px] overflow-hidden bg-[#0a0c11] dark:ring-1 dark:ring-white/10 text-white px-6 py-16 sm:px-14 sm:py-24 text-center isolate">
             <div aria-hidden className="absolute inset-0 dark-grid -z-10 [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_75%)]" />
             <div aria-hidden className="glow-blob absolute left-1/2 top-full -translate-x-1/2 -translate-y-1/2 w-[640px] h-[420px] rounded-full bg-[#ff5a36]/35 -z-10" />
-            <p className="eyebrow text-[#ff9a5a]!">Let&apos;s build something</p>
-            <h2 className="mt-5 text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.02]">
+            <h2 className="text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.02]">
               Have an idea? <span className="text-glow">Let&apos;s talk.</span>
             </h2>
             <p className="mt-5 text-base sm:text-lg text-white/65 max-w-xl mx-auto">

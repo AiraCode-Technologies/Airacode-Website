@@ -261,9 +261,8 @@ body {
 /* Mono section labels, e.g. "01 / What we do" */
 .eyebrow {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
   color: #cf3d1d;
 }
 .dark .eyebrow { color: #ff7a5c; }
@@ -314,4 +313,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .reveal, .reveal [data-stagger] > * { opacity: 1; transform: none; transition: none; }
   .marquee-track, .glow-blob { animation: none; }
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[panel-in"] { animation: none !important; }
 }

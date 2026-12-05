@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Bot,
   Code2,
   Cloud,
-  Workflow,
+  Box,
   ShieldCheck,
   UserCheck,
-  CalendarClock,
   MessagesSquare,
   ArrowRight,
 } from "lucide-react";
+import StageHero from "@/components/StageHero";
+import ShippingLog from "@/components/ShippingLog";
+import CtaPanel from "@/components/CtaPanel";
+import { sawariReleaseCount, sawariFirstRelease, formatDate } from "@/data/shippingLog";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
-import SiteBackground from "@/components/SiteBackground";
-import SectionHeader from "@/components/SectionHeader";
 import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -64,7 +64,7 @@ const team = [
     role: "3D & interactive",
     focus: "Real-time, in the browser",
     desc: "3D scenes and simulators that run smoothly on phones, like our driving simulator Sawari.",
-    icon: Workflow,
+    icon: Box,
   },
 ];
 
@@ -129,30 +129,14 @@ export default function AboutPage() {
         }}
       />
       <CinematicScrollTracker />
-      <SiteBackground />
       <Navbar />
 
       <main className="relative z-10 flex-1 w-full">
-        {/* ================= SECTION 01: HERO ================= */}
-        <section className="relative pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 w-full">
-          <div className="w-full max-w-[1400px] mx-auto text-center space-y-6 sm:space-y-8">
-            <div className="relative mx-auto w-24 h-24 sm:w-28 sm:h-28">
-              <Image
-                src="/logo.png"
-                alt="AIRACODE logo"
-                width={256}
-                height={256}
-                className="w-full h-full object-contain"
-                priority
-              />
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#1e2530] dark:text-[#f3f4f6] tracking-[-0.04em] leading-[1.08]">
-              A small studio{" "}
-              <span className="text-glow-ink">that ships.</span>
-            </h1>
-
-            <div className="text-lg text-[#4b5563] dark:text-[#9ca3af] max-w-2xl mx-auto leading-relaxed space-y-4">
+        <StageHero
+          seed={5}
+          title="A small studio that ships."
+          intro={
+            <div className="space-y-4">
               <p>
                 AIRACODE is a new software studio. We started by building our own product: Sawari, a free 3D driving
                 simulator on real Hyderabad roads, now live and free for anyone to use.
@@ -162,83 +146,48 @@ export default function AboutPage() {
                 built with the same care and handed over completely.
               </p>
             </div>
-
-            <div className="pt-2 flex justify-center">
-              <Link href="/contact" className="clay-btn clay-btn-coral px-8 py-3.5 text-base font-bold tracking-wide">
-                <span>Work with us</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+          }
+          meta={<>{sawariReleaseCount} releases of Sawari since {formatDate(sawariFirstRelease)}</>}
+        >
+          <div className="pt-2">
+            <Link href="/contact" className="clay-btn clay-btn-coral px-6 py-3 text-base">
+              <span>Work with us</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-        </section>
+        </StageHero>
 
-        {/* ================= SECTION 02: THE TEAM ================= */}
-        <section className="relative py-14 sm:py-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 border-t border-[#ede9e0] dark:border-white/10 w-full">
-          <div className="w-full max-w-[1400px] mx-auto space-y-10">
-            <SectionHeader
-              title="What we"
-              highlightedWord="bring"
-              subtitle="The skills behind Sawari, available for your project."
-            />
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-              {team.map((member) => {
-                const Icon = member.icon;
-                return (
-                  <div key={member.role} className="clay-card p-6 sm:p-7 space-y-3">
-                    <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-[#cf3d1d]/10 text-[#cf3d1d] dark:text-[#ff7a5c]">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-[#1e2530] dark:text-[#f3f4f6]">{member.role}</h3>
-                      <span className="text-xs font-semibold text-[#cf3d1d]">{member.focus}</span>
-                    </div>
-                    <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{member.desc}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ================= SECTION 03: HOW WE WORK TOGETHER ================= */}
-        <section className="relative py-14 sm:py-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 border-t border-[#ede9e0] dark:border-white/10 w-full">
-          <div className="w-full max-w-[1400px] mx-auto space-y-10">
-            <SectionHeader
-              title="How we"
-              highlightedWord="work"
-              subtitle="A short path from idea to launch."
-            />
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              {howWeWork.map((item, i) => (
-                <div key={item.title} className="clay-card p-6 space-y-2">
-                  <span className="text-2xl font-bold text-[#cf3d1d]">0{i + 1}</span>
-                  <h3 className="text-base font-bold text-[#1e2530] dark:text-[#f3f4f6]">{item.title}</h3>
-                  <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ================= SECTION 04: WHAT WE BELIEVE ================= */}
-        <section className="relative py-14 sm:py-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 border-t border-[#ede9e0] dark:border-white/10 w-full">
-          <div className="w-full max-w-[1400px] mx-auto space-y-10">
-            <SectionHeader title="What we" highlightedWord="believe" />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-              {principles.map((p) => {
-                const Icon = p.icon;
-                return (
-                  <div key={p.title} className="clay-card p-6 sm:p-8 flex gap-4">
-                    <div className="w-11 h-11 rounded-2xl bg-[#cf3d1d]/10 text-[#cf3d1d] flex items-center justify-center shrink-0">
+        {/* What we bring: a bento where the 3D work leads */}
+        <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 sm:py-24 w-full">
+          <div className="max-w-[1200px] mx-auto">
+            <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#1e2530] dark:text-[#f3f4f6] mb-10 max-w-2xl">The skills behind Sawari, available for your project</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-3 gap-4">
+              {team.map((t) => {
+                const Icon = t.icon;
+                const lead = t.role.startsWith("3D");
+                return lead ? (
+                  <Link
+                    key={t.role}
+                    href="/products/sawari"
+                    className="md:col-span-2 md:row-span-3 md:order-first relative rounded-[24px] overflow-hidden bg-[#0a0c11] text-white min-h-[320px] p-7 sm:p-10 flex flex-col justify-end isolate group dark:ring-1 dark:ring-white/10"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="https://sawari.airacode.online/img/hero.webp" alt="" className="absolute inset-0 w-full h-full object-cover -z-20 opacity-70 transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0a0c11] via-[#0a0c11]/60 to-transparent" />
+                    <Icon className="w-6 h-6 text-[#ff7a5c] mb-4" />
+                    <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">{t.role}</h3>
+                    <p className="mt-2 text-base text-white/70 max-w-md">{t.desc}</p>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#ff9a5a]">
+                      See Sawari <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </Link>
+                ) : (
+                  <div key={t.role} className="clay-card p-6 flex flex-col gap-3">
+                    <span className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#cf3d1d]/10 text-[#cf3d1d] dark:text-[#ff7a5c]">
                       <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="space-y-1">
-                      <h3 className="text-lg font-bold text-[#1e2530] dark:text-[#f3f4f6]">{p.title}</h3>
-                      <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{p.desc}</p>
-                    </div>
+                    </span>
+                    <h3 className="text-lg font-semibold text-[#1e2530] dark:text-[#f3f4f6]">{t.role}</h3>
+                    <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{t.desc}</p>
                   </div>
                 );
               })}
@@ -246,27 +195,52 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ================= SECTION 05: CTA ================= */}
-        <section className="relative py-14 sm:py-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 border-t border-[#ede9e0] dark:border-white/10 w-full">
-          <div className="clay-card p-8 sm:p-12 text-center space-y-4 max-w-3xl mx-auto">
-            <CalendarClock className="w-8 h-8 text-[#cf3d1d] mx-auto" />
-            <h2 className="text-3xl sm:text-5xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">
-              Let&apos;s{" "}
-              <span className="text-glow-ink">
-                talk
-              </span>
-            </h2>
-            <p className="text-sm sm:text-base text-[#4b5563] dark:text-[#9ca3af] max-w-lg mx-auto font-medium">
-              Book a free 30-minute call with the people who would build your project.
-            </p>
-            <div className="pt-2">
-              <Link href="/contact" className="clay-btn clay-btn-coral px-8 py-3.5 text-base font-bold">
-                <span>Book a free call</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+        {/* Shipping log */}
+        <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 sm:py-20 w-full">
+          <div className="max-w-[1200px] mx-auto">
+            <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#1e2530] dark:text-[#f3f4f6] mb-6">We ship often, in public</h2>
+            <ShippingLog />
+          </div>
+        </section>
+
+        {/* How we work + principles */}
+        <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 sm:py-24 w-full">
+          <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14">
+            <div>
+              <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#1e2530] dark:text-[#f3f4f6] mb-8">How we work</h2>
+              <ol className="space-y-6">
+                {howWeWork.map((item, i) => (
+                  <li key={item.title} className="grid grid-cols-[2.5rem_1fr] gap-3 border-t border-[#1e2530]/10 dark:border-white/10 pt-5">
+                    <span className="font-mono text-sm text-[#cf3d1d] dark:text-[#ff7a5c] pt-1">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3 className="text-lg font-semibold text-[#1e2530] dark:text-[#f3f4f6]">{item.title}</h3>
+                      <p className="mt-1 text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{item.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#1e2530] dark:text-[#f3f4f6] mb-8">What we believe</h2>
+              <ul className="space-y-6">
+                {principles.map((p) => {
+                  const Icon = p.icon;
+                  return (
+                    <li key={p.title} className="grid grid-cols-[2.5rem_1fr] gap-3 border-t border-[#1e2530]/10 dark:border-white/10 pt-5">
+                      <Icon className="w-5 h-5 text-[#cf3d1d] dark:text-[#ff7a5c] mt-1" />
+                      <div>
+                        <h3 className="text-lg font-semibold text-[#1e2530] dark:text-[#f3f4f6]">{p.title}</h3>
+                        <p className="mt-1 text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{p.desc}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </div>
         </section>
+
+        <CtaPanel title="Let's talk" text="Book a free 30-minute call with the people who would build your project." />
       </main>
 
       <Footer />
