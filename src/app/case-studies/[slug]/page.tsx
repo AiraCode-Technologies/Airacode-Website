@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = {
   title: "Products",
-  alternates: { canonical: "https://airacode.online/products" },
+  alternates: { canonical: "https://www.airacode.online/products" },
   robots: { index: false, follow: true },
 };
 

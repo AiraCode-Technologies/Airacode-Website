@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "How We Work | AIRACODE",
     description:
       "A free call, a written plan with a fixed quote, a demo every week, and a launch in your own accounts.",
-    url: "https://airacode.online/solutions",
+    url: "https://www.airacode.online/solutions",
     type: "website",
   },
   twitter: {

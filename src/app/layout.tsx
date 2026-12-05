@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
 import ScrollEffects from "@/components/ScrollEffects";
+import { SITE_URL } from "@/lib/site";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -35,14 +36,17 @@ export const metadata: Metadata = {
     "3D web development",
     "Sawari driving simulator",
   ],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://airacode.online"),
-  authors: [{ name: "AIRACODE Technologies", url: "https://airacode.online" }],
+  metadataBase: new URL(SITE_URL),
+  authors: [{ name: "AIRACODE Technologies", url: SITE_URL }],
   creator: "AIRACODE Technologies",
   publisher: "AIRACODE Technologies",
   alternates: {
     canonical: "/",
     types: {
-      "text/plain": [{ url: "/llms.txt", title: "AIRACODE LLMs.txt" }],
+      "text/plain": [
+        { url: "/llms.txt", title: "AIRACODE LLMs.txt" },
+        { url: "/llms-full.txt", title: "AIRACODE Extended Knowledge Base" },
+      ],
     },
   },
   robots: {
@@ -78,19 +82,19 @@ export const metadata: Metadata = {
     title: "AIRACODE | Software studio: websites, web apps & AI",
     description:
       "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and AI features for businesses.",
-    url: "https://airacode.online",
+    url: SITE_URL,
     siteName: "AIRACODE",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: "https://airacode.online/og-image.png",
+        url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
         alt: "AIRACODE, a software studio",
       },
       {
-        url: "https://airacode.online/logo-icon.png",
+        url: `${SITE_URL}/logo-icon.png`,
         width: 512,
         height: 512,
         alt: "AIRACODE Logo",
@@ -102,7 +106,7 @@ export const metadata: Metadata = {
     title: "AIRACODE | Software studio: websites, web apps & AI",
     description:
       "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and AI features for businesses.",
-    images: ["https://airacode.online/og-image.png"],
+    images: [`${SITE_URL}/og-image.png`],
   },
 };
 

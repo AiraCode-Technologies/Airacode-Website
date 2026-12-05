@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "Services: Websites, Web Apps, AI & 3D | AIRACODE",
     description:
       "Four things we do well, each with a free call, a fixed quote and code you own.",
-    url: "https://airacode.online/services",
+    url: "https://www.airacode.online/services",
     type: "website",
   },
   twitter: {
@@ -52,7 +52,7 @@ export default function ServicesPage() {
             position: idx + 1,
             name: s.title,
             description: s.description,
-            url: `https://airacode.online/services#${s.id}`,
+            url: `https://www.airacode.online/services#${s.id}`,
           })),
         }}
       />
@@ -77,11 +77,52 @@ export default function ServicesPage() {
         </StageHero>
 
         <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 sm:py-20 w-full">
-          <div className="relative max-w-[1200px] mx-auto">
-            <h2 className="text-balance text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#1e2530] dark:text-[#f3f4f6] mb-8 sm:mb-10">
-              Choose a service to see what&apos;s included
-            </h2>
-            <ServiceExplorer />
+          <div className="relative max-w-[1200px] mx-auto space-y-10">
+            <div>
+              <h2 className="text-balance text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#1e2530] dark:text-[#f3f4f6] mb-8 sm:mb-10">
+                Choose a service to see what&apos;s included
+              </h2>
+              <ServiceExplorer />
+            </div>
+
+            <div className="clay-card p-6 sm:p-8 overflow-x-auto">
+              <div className="mb-4">
+                <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#1e2530] dark:text-[#f3f4f6]">
+                  Compare our four services
+                </h3>
+                <p className="text-sm text-[#4b5563] dark:text-[#9ca3af]">
+                  Every project comes with a fixed quote, weekly demos, and full ownership in your own accounts.
+                </p>
+              </div>
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-[#1e2530]/10 dark:border-white/10 font-mono text-[11px] uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">
+                    <th className="py-3 pr-4">Service</th>
+                    <th className="py-3 pr-4">Best for</th>
+                    <th className="py-3 pr-4">How it runs</th>
+                    <th className="py-3">Core stack</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#1e2530]/10 dark:divide-white/10">
+                  {servicesData.map((s) => (
+                    <tr key={s.id}>
+                      <td className="py-3 pr-4 font-semibold text-[#1e2530] dark:text-[#f3f4f6]">
+                        <Link href={`#${s.id}`} className="hover:text-[#cf3d1d] dark:hover:text-[#ff7a5c] transition-colors">
+                          {s.title}
+                        </Link>
+                      </td>
+                      <td className="py-3 pr-4 text-[#4b5563] dark:text-[#9ca3af]">{s.useCases[0]}</td>
+                      <td className="py-3 pr-4 font-mono text-xs text-[#059669]">
+                        {s.metrics.map((m) => m.value).join(" · ")}
+                      </td>
+                      <td className="py-3 font-mono text-xs text-[#6b7280] dark:text-[#cbd5e1]">
+                        {s.techStack.slice(0, 4).join(", ")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 

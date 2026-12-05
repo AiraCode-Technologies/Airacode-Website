@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: "Contact | AIRACODE",
     description:
       "Tell us what you want to build. A developer replies within one business day.",
-    url: "https://airacode.online/contact",
+    url: "https://www.airacode.online/contact",
     type: "website",
   },
   twitter: {
@@ -68,8 +68,8 @@ export default function ContactLayout({
           "@context": "https://schema.org",
           "@type": "ContactPage",
           name: "Contact AIRACODE Technologies",
-          url: "https://airacode.online/contact",
-          mainEntity: { "@id": "https://airacode.online/#organization" },
+          url: "https://www.airacode.online/contact",
+          mainEntity: { "@id": "https://www.airacode.online/#organization" },
         }}
       />
       <PageJsonLd

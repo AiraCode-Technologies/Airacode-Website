@@ -6,7 +6,7 @@ import RedirectTo from "@/components/RedirectTo";
 // server redirects, so this page forwards visitors on the client.
 export const metadata: Metadata = {
   title: "Products",
-  alternates: { canonical: "https://airacode.online/products" },
+  alternates: { canonical: "https://www.airacode.online/products" },
   robots: { index: false, follow: true },
 };
 

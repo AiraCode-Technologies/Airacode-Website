@@ -1,8 +1,7 @@
 import { socialLinks } from "@/data/socialLinks";
 import { servicesData } from "@/data/servicesData";
 import { products } from "@/data/products";
-
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://airacode.online").replace(/\/$/, "");
+import { SITE_URL } from "@/lib/site";
 
 export function serializeJsonLd(data: Record<string, unknown>) {
   return JSON.stringify(data).replace(/</g, "\\u003c");

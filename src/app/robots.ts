@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://airacode.online").replace(/\/$/, "");
-
   return {
     rules: [
       {
@@ -13,8 +12,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
       {
-        userAgent: ["Googlebot", "Bingbot", "Applebot"],
-        allow: "/",
+        userAgent: ["Googlebot", "Bingbot", "BingPreview", "msnbot", "Applebot"],
+        allow: ["/", "/llms.txt", "/llms-full.txt"],
         disallow: ["/api/"],
       },
       {
@@ -36,7 +35,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

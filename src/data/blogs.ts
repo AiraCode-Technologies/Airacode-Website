@@ -10,6 +10,11 @@ export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  comparisonTable?: {
+    caption?: string;
+    headers: string[];
+    rows: string[][];
+  };
   callout?: {
     title: string;
     text: string;
@@ -81,6 +86,15 @@ export const blogPosts: BlogPost[] = [
           "Tier 2 — Guarded Routine Updates: Tagging tickets, updating internal statuses, or logging structured notes validated against a strict JSON schema.",
           "Tier 3 — Human Approval Required: Issuing refunds, sending external client commitments, changing billing records, or modifying permissions—paused in Slack or Teams until a team member clicks Approve.",
         ],
+        comparisonTable: {
+          caption: "AI agent permission tiers used in production",
+          headers: ["Control Tier", "Typical Actions", "Human Check", "Safety Boundary"],
+          rows: [
+            ["Tier 1: Read & Draft", "Search docs, summarize emails, draft responses", "Optional", "Read-only API tokens"],
+            ["Tier 2: Routine Writes", "Tag tickets, log CRM notes, route requests", "Logged & reversible", "Strict JSON schema validation"],
+            ["Tier 3: High Impact", "Refunds, client emails, billing or access changes", "Required in Slack/Teams", "Blocked until explicit sign-off"],
+          ],
+        },
         callout: {
           title: "Design rule for reliable agents",
           text: "Never ask an AI model to be careful with open permissions. Enforce permissions in application code so the agent physically cannot run restricted actions without a signed human approval.",
@@ -141,6 +155,16 @@ export const blogPosts: BlogPost[] = [
           "Step 3 — Add private AI where it helps: Once clean data flows into the new layer, connect semantic search, document extraction, or forecasting inside your own cloud account.",
           "Step 4 — Switch traffic gradually: Route 5%, then 25%, then 100% of users to the updated service while keeping the legacy fallback ready to restore in one click.",
         ],
+        comparisonTable: {
+          caption: "All-at-once rewrite vs. incremental zero-downtime upgrade",
+          headers: ["Factor", "All-at-Once Rewrite", "4-Step Incremental Upgrade"],
+          rows: [
+            ["Downtime risk", "High during final cutover", "Zero planned downtime"],
+            ["Time to first improvement", "6–12+ months before launch", "First module live in weeks"],
+            ["Rollback safety", "Complex and slow", "One-click routing fallback"],
+            ["Daily business impact", "Feature freeze during rebuild", "Existing tools keep running"],
+          ],
+        },
       },
       {
         heading: "Business Benefits You See in Month One",
@@ -194,6 +218,16 @@ export const blogPosts: BlogPost[] = [
           "Choose Enterprise-Tier Cloud APIs (Claude, Gemini, GPT) when reasoning over complex ambiguous tasks, launching an MVP quickly, and operating under strict zero-retention agreements.",
           "Choose Private VPC Models (LoRA fine-tuned open models via vLLM) when handling strict HIPAA/financial records, repeating predictable classification or extraction tasks at high volume, or cutting per-request inference bills.",
         ],
+        comparisonTable: {
+          caption: "Enterprise AI APIs vs. Private VPC AI models",
+          headers: ["Dimension", "Enterprise Cloud APIs", "Private VPC Custom Models"],
+          rows: [
+            ["Launch speed", "Fastest (days to weeks)", "1–3 months with evals"],
+            ["Data residency", "Zero-data-retention vendor API", "100% inside your AWS/GCP/Azure VPC"],
+            ["Cost at high volume", "Scales linearly per token", "Predictable fixed GPU/instance cost"],
+            ["Best fit", "Complex open-ended reasoning", "Domain-specific extraction & regulated data"],
+          ],
+        },
         callout: {
           title: "Smaller fine-tuned models punch above their weight",
           text: "Adapting a compact model on a few thousand high-quality examples from your business frequently delivers higher accuracy on your exact format at a fraction of the latency and cost.",
@@ -252,6 +286,16 @@ export const blogPosts: BlogPost[] = [
           "AI Document & Invoice Parsing: Incoming vendor PDFs are read cleanly, validated against purchase orders, and queued in Slack for one-click approval before posting to accounting.",
           "Cross-Store Inventory Sync: Orders across Shopify, marketplaces, and ERP tools stay synchronized without overselling or manual CSV imports.",
         ],
+        comparisonTable: {
+          caption: "Manual handoffs vs. automated workflow pipelines",
+          headers: ["Operation", "Manual Handoff", "Automated Workflow (n8n / APIs)"],
+          rows: [
+            ["Lead to CRM & NDA", "Copy-paste between tools (hours)", "Runs automatically in seconds"],
+            ["Vendor PDF invoices", "Manual typing & spreadsheet checks", "AI extraction + Slack approval"],
+            ["Error handling", "Discovered days later", "Automatic retries + instant alerts"],
+            ["Visibility", "Scattered across inboxes", "Single audit log of every run"],
+          ],
+        },
       },
       {
         heading: "Built-In Resilience Instead of Brittle Zaps",

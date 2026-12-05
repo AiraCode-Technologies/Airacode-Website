@@ -33,14 +33,14 @@ export async function generateMetadata({
     openGraph: {
       title: `${post.title} | AIRACODE`,
       description: post.summary,
-      url: `https://airacode.online/blogs/${post.slug}`,
+      url: `https://www.airacode.online/blogs/${post.slug}`,
       type: "article",
       publishedTime: post.publishedAt,
       authors: [post.author],
       tags: post.tags,
       images: [
         {
-          url: "https://airacode.online/og-image.png",
+          url: "https://www.airacode.online/og-image.png",
           width: 1200,
           height: 630,
           alt: post.title,
@@ -51,7 +51,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${post.title} | AIRACODE`,
       description: post.summary,
-      images: ["https://airacode.online/og-image.png"],
+      images: ["https://www.airacode.online/og-image.png"],
     },
   };
 }
@@ -96,17 +96,17 @@ export default async function BlogArticlePage({
           articleSection: post.category,
           keywords: post.tags.join(", "),
           inLanguage: "en-US",
-          image: "https://airacode.online/og-image.png",
+          image: "https://www.airacode.online/og-image.png",
           mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": `https://airacode.online/blogs/${post.slug}`,
+            "@id": `https://www.airacode.online/blogs/${post.slug}`,
           },
           author: {
             "@type": "Organization",
             name: post.author,
-            url: "https://airacode.online",
+            url: "https://www.airacode.online",
           },
-          publisher: { "@id": "https://airacode.online/#organization" },
+          publisher: { "@id": "https://www.airacode.online/#organization" },
         }}
       />
       {post.faqs.length > 0 && (
@@ -215,6 +215,46 @@ export default async function BlogArticlePage({
                       </li>
                     ))}
                   </ul>
+                )}
+
+                {section.comparisonTable && (
+                  <div className="overflow-x-auto rounded-2xl border border-[#ede9e0] dark:border-white/10 bg-[#faf8f5] dark:bg-[#1a2130]/70 mt-4">
+                    <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      {section.comparisonTable.caption && (
+                        <caption className="sr-only">{section.comparisonTable.caption}</caption>
+                      )}
+                      <thead>
+                        <tr className="border-b border-[#ede9e0] dark:border-white/10 bg-[#f0ece2]/70 dark:bg-white/5">
+                          {section.comparisonTable.headers.map((header) => (
+                            <th
+                              key={header}
+                              className="py-3 px-4 font-mono text-[11px] uppercase tracking-wider font-black text-[#1e2530] dark:text-[#f3f4f6]"
+                            >
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#ede9e0] dark:divide-white/10">
+                        {section.comparisonTable.rows.map((row) => (
+                          <tr key={row[0]} className="hover:bg-white/60 dark:hover:bg-white/5">
+                            {row.map((cell, idx) => (
+                              <td
+                                key={`${row[0]}-${idx}`}
+                                className={`py-3 px-4 leading-relaxed ${
+                                  idx === 0
+                                    ? "font-bold text-[#1e2530] dark:text-[#f3f4f6]"
+                                    : "text-[#4b5563] dark:text-[#d1d5db] font-medium"
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
 
                 {section.callout && (

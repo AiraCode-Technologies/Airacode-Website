@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/data/products";
 import { blogPosts } from "@/data/blogs";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://airacode.online").replace(/\/$/, "");
+  const baseUrl = SITE_URL;
   const lastModified = new Date();
 
   return [

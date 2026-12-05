@@ -6,8 +6,10 @@ import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import HeroScene from "@/components/HeroScene";
 import ScrollTimeline from "@/components/ScrollTimeline";
+import { PageJsonLd } from "@/components/JsonLd";
 import { products } from "@/data/products";
 import { servicesData } from "@/data/servicesData";
+import { blogPosts } from "@/data/blogs";
 
 export const metadata: Metadata = {
   alternates: {
@@ -37,6 +39,25 @@ const reasons = [
   { k: "Yours", title: "No lock-in", desc: "You own the code, domain and hosting. Any developer can pick it up after us." },
 ];
 
+const homeFaqs = [
+  {
+    q: "How does pricing and scoping work at AIRACODE?",
+    a: "Every project starts with a free 30-minute call. Afterwards we send a short written plan stating what we will build, what we won't, the timeline, and one fixed price.",
+  },
+  {
+    q: "Who owns the code, domain, and cloud hosting?",
+    a: "You do, 100%. Projects launch in your own accounts with all source code, logins, and hand-over notes delivered to you—never locked into a proprietary platform.",
+  },
+  {
+    q: "How do you keep AI features accurate and safe for business operations?",
+    a: "We use AI only where it saves real time, ground answers in your own documents, keep a log of every action, and require a person to approve anything important.",
+  },
+  {
+    q: "What live product has AIRACODE built and launched?",
+    a: "Sawari · Drive Hyderabad is our free browser-based 3D driving simulator built with Three.js and OpenStreetMap data, featuring five real Hyderabad routes and four vehicle types.",
+  },
+];
+
 const pad = "px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20";
 
 function Heading({ label, title, children }: { label: string; title: React.ReactNode; children?: React.ReactNode }) {
@@ -56,8 +77,24 @@ function Heading({ label, title, children }: { label: string; title: React.React
 }
 
 export default function HomePage() {
+  const latestBlogs = blogPosts.slice(0, 3);
+
   return (
     <>
+      <PageJsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: homeFaqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.a,
+            },
+          })),
+        }}
+      />
       <CinematicScrollTracker />
       <Navbar />
 
@@ -260,6 +297,59 @@ export default function HomePage() {
                   <p className="font-mono text-xs uppercase tracking-widest text-[#9ca3af]">{r.k}</p>
                   <h3 className="text-lg font-semibold tracking-tight text-[#1e2530] dark:text-[#f3f4f6]">{r.title}</h3>
                   <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{r.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= BLOGS ================= */}
+        <section className={`${pad} py-14 sm:py-20 w-full`}>
+          <div className="max-w-[1200px] mx-auto">
+            <Heading label="Practical guides" title="From our engineering blog.">
+              <Link href="/blogs" className="clay-btn clay-btn-white px-5 py-2.5 text-sm self-start md:self-auto">
+                <span>All {blogPosts.length} guides</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </Heading>
+            <div data-stagger className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {latestBlogs.map((post) => (
+                <article key={post.slug} className="clay-card p-6 flex flex-col gap-3">
+                  <div className="flex items-center justify-between text-xs font-mono text-[#9ca3af]">
+                    <span className="text-[#cf3d1d] dark:text-[#ff7a5c] font-semibold">{post.category}</span>
+                    <span>{post.readTime}</span>
+                  </div>
+                  <h3 className="text-lg font-semibold tracking-tight text-[#1e2530] dark:text-[#f3f4f6] leading-snug">
+                    <Link href={`/blogs/${post.slug}`} className="hover:text-[#cf3d1d] dark:hover:text-[#ff7a5c] transition-colors">
+                      {post.title}
+                    </Link>
+                  </h3>
+                  <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed line-clamp-3">
+                    {post.summary}
+                  </p>
+                  <Link
+                    href={`/blogs/${post.slug}`}
+                    className="mt-auto pt-2 text-sm font-semibold text-[#cf3d1d] dark:text-[#ff7a5c] inline-flex items-center gap-1"
+                  >
+                    Read guide <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= QUICK ANSWERS (GEO) ================= */}
+        <section className={`${pad} py-14 sm:py-20 w-full`}>
+          <div className="max-w-[1200px] mx-auto">
+            <Heading label="Common questions" title="Straight answers before you book a call." />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {homeFaqs.map((faq) => (
+                <div key={faq.q} className="clay-card p-6 space-y-2">
+                  <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#1e2530] dark:text-[#f3f4f6]">
+                    {faq.q}
+                  </h3>
+                  <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{faq.a}</p>
                 </div>
               ))}
             </div>

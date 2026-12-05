@@ -1,6 +1,6 @@
 # AIRACODE Technologies: Full Reference
 
-> Canonical Domain: https://airacode.online
+> Canonical Domain: https://www.airacode.online
 > Summary: AIRACODE is a small, new software studio. It builds and runs its own products, starting with Sawari (a free 3D driving simulator on real Hyderabad roads), and builds websites, web apps, AI features and 3D interactive experiences for businesses.
 
 ---
@@ -23,7 +23,7 @@
 
 ## 2. Live Product: Sawari · Drive Hyderabad
 
-- **Product Page**: https://airacode.online/products/sawari
+- **Product Page**: https://www.airacode.online/products/sawari
 - **Live App**: https://sawari.airacode.online/
 - **Category**: Education & simulation (Free, runs in the browser on phones, tablets, and computers — no download or sign-up required)
 - **What It Solves**: Gives new drivers in Hyderabad a free, realistic 3D environment to practice driving on real city routes before entering real traffic.
@@ -58,18 +58,18 @@ All services: fixed quote after a free call; the client owns all code.
 
 ## 5. Blog Guides (`/blogs`)
 
-- [AI Agents With Human Checks: How to Automate Operations Without Risk](https://airacode.online/blogs/ai-agents-with-human-approval-for-operations): Three-tier permission design separating autonomous reads from approval-gated external or state-changing actions, with full audit logs.
-- [How to Upgrade Old Business Software Without Stopping Operations](https://airacode.online/blogs/upgrade-legacy-systems-without-downtime): Four-step incremental upgrade covering live data mirroring, piece-by-piece rebuilding, private AI integration, and gradual rollback-ready cutovers.
-- [Running AI Inside Your Own Cloud vs. Public AI APIs: A Practical Guide](https://airacode.online/blogs/private-vpc-ai-vs-public-apis-for-business-data): Tradeoffs across compliance, latency, private VPC hosting on AWS/GCP/Azure, and compact fine-tuned models.
-- [Connecting Your CRM, Invoicing, and Spreadsheets With Workflow Automation](https://airacode.online/blogs/automating-crm-erp-and-invoicing-with-workflows): Building resilient automation pipelines with self-hosted n8n, AI document parsing, idempotency, and error alerting.
-- [Why Keyword Search Fails Visitors — And How Semantic Search Fixes It](https://airacode.online/blogs/semantic-search-and-ai-assistants-for-business-websites): Vector search, grounded AI chat assistants, Core Web Vitals, SEO, and Generative Engine Optimization (GEO).
-- [Building Sawari: A 3D Hyderabad Driving Simulator in a Mobile Browser](https://airacode.online/blogs/how-we-built-sawari-3d-driving-simulator-in-the-browser): Engineering architecture behind Sawari's OpenStreetMap terrain pipeline, Three.js mobile optimization, traffic AI, and four-language web launch.
-- [What a Small Business Website Should Include — and How a Fixed-Price Quote Works](https://airacode.online/blogs/what-a-small-business-website-should-include-and-fixed-price-quotes): Day-one page and technical checklist for small business sites, what can wait, and how a written scope backs a fixed quote with client-owned accounts.
-- [Website Builder or Custom Website? An Honest Guide for Small Businesses](https://airacode.online/blogs/website-builder-vs-custom-website-for-small-business): When Wix, Squarespace, Shopify, or WordPress templates are enough, signs you need custom development, multi-year cost comparison, and avoiding lock-in.
-- [How to Scope a Web App MVP You Can Launch in Four Weeks](https://airacode.online/blogs/how-to-scope-a-web-app-mvp-in-four-weeks): Cutting an idea to one core workflow, a week-by-week MVP shape, what to leave out, and fixed-scope delivery with weekly demos.
-- [3D Product and Property Viewers on the Web: Lessons From Building Sawari](https://airacode.online/blogs/threejs-3d-product-and-property-viewers-lessons-from-sawari): Three.js and glTF viewers for e-commerce and real estate, mobile performance lessons from Sawari, fast loading, and fallbacks.
-- [Making Your Website Fast on Indian Mobile Networks: A Core Web Vitals Guide](https://airacode.online/blogs/fast-websites-on-indian-mobile-networks-core-web-vitals): LCP, INP, and CLS thresholds explained, lab vs. field data, and practical fixes for images, scripts, fonts, and layout shifts.
-- [Why Your Website's Emails Land in Spam: SPF, DKIM, and DMARC Explained](https://airacode.online/blogs/website-emails-going-to-spam-spf-dkim-dmarc-resend): Transactional email via APIs such as Resend, SPF/DKIM/DMARC setup and gradual DMARC rollout, and pre-launch deliverability testing.
+- [AI Agents With Human Checks: How to Automate Operations Without Risk](https://www.airacode.online/blogs/ai-agents-with-human-approval-for-operations): Three-tier permission design separating autonomous reads from approval-gated external or state-changing actions, with full audit logs.
+- [How to Upgrade Old Business Software Without Stopping Operations](https://www.airacode.online/blogs/upgrade-legacy-systems-without-downtime): Four-step incremental upgrade covering live data mirroring, piece-by-piece rebuilding, private AI integration, and gradual rollback-ready cutovers.
+- [Running AI Inside Your Own Cloud vs. Public AI APIs: A Practical Guide](https://www.airacode.online/blogs/private-vpc-ai-vs-public-apis-for-business-data): Tradeoffs across compliance, latency, private VPC hosting on AWS/GCP/Azure, and compact fine-tuned models.
+- [Connecting Your CRM, Invoicing, and Spreadsheets With Workflow Automation](https://www.airacode.online/blogs/automating-crm-erp-and-invoicing-with-workflows): Building resilient automation pipelines with self-hosted n8n, AI document parsing, idempotency, and error alerting.
+- [Why Keyword Search Fails Visitors — And How Semantic Search Fixes It](https://www.airacode.online/blogs/semantic-search-and-ai-assistants-for-business-websites): Vector search, grounded AI chat assistants, Core Web Vitals, SEO, and Generative Engine Optimization (GEO).
+- [Building Sawari: A 3D Hyderabad Driving Simulator in a Mobile Browser](https://www.airacode.online/blogs/how-we-built-sawari-3d-driving-simulator-in-the-browser): Engineering architecture behind Sawari's OpenStreetMap terrain pipeline, Three.js mobile optimization, traffic AI, and four-language web launch.
+- [What a Small Business Website Should Include — and How a Fixed-Price Quote Works](https://www.airacode.online/blogs/what-a-small-business-website-should-include-and-fixed-price-quotes): Day-one page and technical checklist for small business sites, what can wait, and how a written scope backs a fixed quote with client-owned accounts.
+- [Website Builder or Custom Website? An Honest Guide for Small Businesses](https://www.airacode.online/blogs/website-builder-vs-custom-website-for-small-business): When Wix, Squarespace, Shopify, or WordPress templates are enough, signs you need custom development, multi-year cost comparison, and avoiding lock-in.
+- [How to Scope a Web App MVP You Can Launch in Four Weeks](https://www.airacode.online/blogs/how-to-scope-a-web-app-mvp-in-four-weeks): Cutting an idea to one core workflow, a week-by-week MVP shape, what to leave out, and fixed-scope delivery with weekly demos.
+- [3D Product and Property Viewers on the Web: Lessons From Building Sawari](https://www.airacode.online/blogs/threejs-3d-product-and-property-viewers-lessons-from-sawari): Three.js and glTF viewers for e-commerce and real estate, mobile performance lessons from Sawari, fast loading, and fallbacks.
+- [Making Your Website Fast on Indian Mobile Networks: A Core Web Vitals Guide](https://www.airacode.online/blogs/fast-websites-on-indian-mobile-networks-core-web-vitals): LCP, INP, and CLS thresholds explained, lab vs. field data, and practical fixes for images, scripts, fonts, and layout shifts.
+- [Why Your Website's Emails Land in Spam: SPF, DKIM, and DMARC Explained](https://www.airacode.online/blogs/website-emails-going-to-spam-spf-dkim-dmarc-resend): Transactional email via APIs such as Resend, SPF/DKIM/DMARC setup and gradual DMARC rollout, and pre-launch deliverability testing.
 
 ---
 
@@ -85,5 +85,5 @@ All services: fixed quote after a free call; the client owns all code.
 
 ## 7. Contact
 
-- **Web**: https://airacode.online/contact
+- **Web**: https://www.airacode.online/contact
 - **Email**: contact@airacode.online

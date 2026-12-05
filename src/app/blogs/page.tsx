@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Blogs — Practical Guides on AI Agents, Cloud & Automation | AIRACODE",
     description:
       "Field notes and practical guides on AI systems, workflow automation, private cloud deployments, and modern web engineering.",
-    url: "https://airacode.online/blogs",
+    url: "https://www.airacode.online/blogs",
     type: "website",
   },
   twitter: {
@@ -46,14 +46,14 @@ export default function BlogsPage() {
           name: "AIRACODE Engineering Blog",
           description:
             "Practical guides from AIRACODE on AI agents, workflow automation, private cloud AI, legacy system upgrades, and product engineering.",
-          url: "https://airacode.online/blogs",
-          publisher: { "@id": "https://airacode.online/#organization" },
+          url: "https://www.airacode.online/blogs",
+          publisher: { "@id": "https://www.airacode.online/#organization" },
           blogPost: blogPosts.map((post) => ({
             "@type": "BlogPosting",
             headline: post.title,
             description: post.summary,
             datePublished: post.publishedAt,
-            url: `https://airacode.online/blogs/${post.slug}`,
+            url: `https://www.airacode.online/blogs/${post.slug}`,
             author: {
               "@type": "Organization",
               name: post.author,

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "About Us: A Small Software Studio | AIRACODE",
     description:
       "A new software studio that builds and runs its own products, starting with Sawari, and builds for businesses.",
-    url: "https://airacode.online/about",
+    url: "https://www.airacode.online/about",
     type: "website",
   },
   twitter: {
@@ -124,8 +124,8 @@ export default function AboutPage() {
           "@context": "https://schema.org",
           "@type": "AboutPage",
           name: "About AIRACODE Technologies",
-          url: "https://airacode.online/about",
-          mainEntity: { "@id": "https://airacode.online/#organization" },
+          url: "https://www.airacode.online/about",
+          mainEntity: { "@id": "https://www.airacode.online/#organization" },
         }}
       />
       <CinematicScrollTracker />

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Products — Live AI & Simulation Software | AIRACODE",
     description:
       "Things we have built and run ourselves, live and free to try today, including Sawari · Drive Hyderabad.",
-    url: "https://airacode.online/products",
+    url: "https://www.airacode.online/products",
     type: "website",
   },
   twitter: {
@@ -45,7 +45,7 @@ export default function ProductsPage() {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "AIRACODE Products",
-          url: "https://airacode.online/products",
+          url: "https://www.airacode.online/products",
           mainEntity: {
             "@type": "ItemList",
             itemListElement: products.map((p, idx) => ({
@@ -53,7 +53,7 @@ export default function ProductsPage() {
               position: idx + 1,
               name: p.name,
               description: p.summary,
-              url: `https://airacode.online/products/${p.slug}`,
+              url: `https://www.airacode.online/products/${p.slug}`,
             })),
           },
         }}
