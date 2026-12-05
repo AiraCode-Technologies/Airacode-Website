@@ -9,7 +9,7 @@ import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
 import HeroClayDiorama from "@/components/HeroClayDiorama";
 import ServicesGrid from "@/components/ServicesGrid";
 import InteractiveAgentTerminal from "@/components/InteractiveAgentTerminal";
-import { clientCaseStudies } from "@/data/servicesData";
+import { products } from "@/data/products";
 
 export default function HomePage() {
   return (
@@ -29,7 +29,7 @@ export default function HomePage() {
           />
           <div className="relative z-10 max-w-5xl text-center">
             <Link
-              href="/case-studies"
+              href="/products"
               className="clay-pill inline-flex items-center gap-1.5 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#1e2530] dark:text-[#f3f4f6]"
             >
               <span className="w-2 h-2 rounded-full bg-[#eb4a2d]" />
@@ -120,66 +120,50 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ================= SECTION 05: CASE STUDIES ================= */}
+        {/* ================= SECTION 05: OUR PRODUCTS ================= */}
         <section className="relative py-14 sm:py-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 border-t border-[#ede9e0] dark:border-white/10 w-full">
           <div className="w-full max-w-[1800px] mx-auto space-y-10">
             <SectionHeader
-              title="Recent"
-              highlightedWord="work"
-              subtitle="Real problems we've solved, and what changed for the business."
+              title="Our"
+              highlightedWord="products"
+              subtitle="Things we have built and run ourselves, live and free to try today."
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-              {clientCaseStudies.slice(0, 2).map((study) => (
-                <Link
-                  key={study.id}
-                  href={`/case-studies/${study.slug}`}
-                  className="clay-card p-6 sm:p-8 flex flex-col justify-between group"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold uppercase text-[#eb4a2d] px-3 py-1 rounded-full bg-[#ede9e0] dark:bg-[#1f2633]">
-                        {study.industry}
-                      </span>
-                      
+            <div className="max-w-[1200px] mx-auto space-y-6">
+              {products.map((p) => (
+                <article key={p.id} className="clay-card overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+                  <Link href={`/products/${p.slug}`} className="block bg-[#1e2530]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.image} alt={p.imageAlt} width={1600} height={900} loading="lazy" className="w-full h-full object-cover aspect-video lg:aspect-auto" />
+                  </Link>
+                  <div className="p-6 sm:p-8 flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-mono font-bold uppercase text-[#eb4a2d] px-3 py-1 rounded-full bg-[#ede9e0] dark:bg-[#1f2633]">{p.category}</span>
+                      <span className="text-xs font-mono font-bold uppercase text-[#059669] px-3 py-1 rounded-full bg-[#059669]/10">Live</span>
                     </div>
-
-                    <h3 className="text-xl sm:text-2xl font-black text-[#1e2530] dark:text-[#f3f4f6] leading-snug">
-                      {study.headline}
-                    </h3>
-                    
-                    <p className="text-xs sm:text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed font-medium">
-                      {study.summary}
-                    </p>
-
-                    <div className="grid grid-cols-3 gap-2.5 pt-2">
-                      {study.metrics.map((m) => (
-                        <div key={m.label} className="p-2.5 rounded-xl bg-[#f6f3ee] dark:bg-[#1a2130] text-center">
-                          <span className="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-bold block truncate">{m.label}</span>
-                          <span className="text-base font-mono font-black text-[#1e2530] dark:text-[#f3f4f6]">{m.value}</span>
+                    <h3 className="text-xl sm:text-3xl font-black text-[#1e2530] dark:text-[#f3f4f6] leading-snug">{p.name}</h3>
+                    <p className="text-sm sm:text-base text-[#4b5563] dark:text-[#9ca3af] leading-relaxed font-medium">{p.summary}</p>
+                    <div className="grid grid-cols-3 gap-2.5 pt-1">
+                      {p.facts.map((f) => (
+                        <div key={f.label} className="p-2.5 rounded-xl bg-[#f6f3ee] dark:bg-[#1a2130] text-center">
+                          <span className="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-bold block truncate">{f.label}</span>
+                          <span className="text-base font-mono font-black text-[#1e2530] dark:text-[#f3f4f6]">{f.value}</span>
                         </div>
                       ))}
                     </div>
+                    <div className="flex flex-col sm:flex-row gap-3 pt-2 mt-auto">
+                      <a href={p.liveUrl} target="_blank" rel="noopener" className="clay-btn clay-btn-coral px-6 py-3 text-sm font-black">
+                        <span>{p.liveLabel}</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                      <Link href={`/products/${p.slug}`} className="clay-btn clay-btn-white px-6 py-3 text-sm font-bold text-[#1e2530] dark:text-[#f3f4f6]">
+                        <span>How we built it</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
                   </div>
-
-                  <div className="mt-4 pt-3 border-t border-[#ede9e0] dark:border-white/10 flex items-center justify-between text-xs">
-                    <span className="text-[#6b7280] dark:text-[#9ca3af] line-clamp-1">{study.client}</span>
-                    <span className="font-bold text-[#eb4a2d] shrink-0 ml-2 inline-flex items-center gap-1">
-                      Read case study <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                    </span>
-                  </div>
-                </Link>
+                </article>
               ))}
-            </div>
-
-            <div className="text-center pt-2">
-              <Link
-                href="/case-studies"
-                className="inline-flex items-center gap-2 text-sm font-bold text-[#eb4a2d] hover:text-[#c0392b] transition-colors"
-              >
-                <span>See all case studies</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
             </div>
           </div>
         </section>
@@ -208,7 +192,7 @@ export default function HomePage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/case-studies"
+                href="/products"
                 className="w-full sm:w-auto clay-btn clay-btn-white px-8 py-3.5 text-base font-bold text-[#1e2530] dark:text-[#f3f4f6]"
               >
                 <span>See our work</span>

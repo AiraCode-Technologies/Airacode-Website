@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { clientCaseStudies } from "@/data/servicesData";
+import { products } from "@/data/products";
 
 export const dynamic = "force-static";
 
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
-      url: `${baseUrl}/case-studies`,
+      url: `${baseUrl}/products`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.85,
@@ -43,8 +43,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    ...clientCaseStudies.map((study) => ({
-      url: `${baseUrl}/case-studies/${study.slug}`,
+    ...products.map((p) => ({
+      url: `${baseUrl}/products/${p.slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.7,
