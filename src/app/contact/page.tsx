@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Mail, CheckCircle2, ChevronDown, Send, Clock, CalendarClock } from "lucide-react";
+import StageHero from "@/components/StageHero";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
-import SiteBackground from "@/components/SiteBackground";
 import SectionHeader from "@/components/SectionHeader";
 import { servicesData, getServiceById } from "@/data/servicesData";
 
@@ -157,27 +157,17 @@ export default function ContactPage() {
   return (
     <>
       <CinematicScrollTracker />
-      <SiteBackground />
       <Navbar />
 
       <main className="relative z-10 flex-1 w-full">
-        {/* ================= SECTION 01: HERO ================= */}
-        <section className="relative pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-18 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 w-full">
-          <div className="w-full max-w-[1800px] mx-auto text-center space-y-5">
-            <h1 className="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-bold text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
-              Let&apos;s{" "}
-              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
-                talk
-              </span>
-            </h1>
-            <p className="text-base sm:text-xl text-[#4b5563] dark:text-[#9ca3af] max-w-2xl mx-auto font-medium">
-              Tell us about your project. A developer will reply within one business day.
-            </p>
-          </div>
-        </section>
+        <StageHero
+          seed={6}
+          title="Tell us what you'd like to build."
+          intro="A developer, not a salesperson, reads every message and replies within one business day."
+        />
 
         {/* ================= SECTION 02: FORM ================= */}
-        <section className="relative pb-14 sm:pb-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 w-full">
+        <section className="relative pt-10 sm:pt-14 pb-14 sm:pb-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 w-full">
           <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-8 clay-card p-6 sm:p-10">
               {submitted && submittedData ? (

@@ -63,68 +63,67 @@ https://airacode.online`,
     }
   };
 
+  const company = [
+    { label: "Products", href: "/products" },
+    { label: "Blogs", href: "/blogs" },
+    { label: "How we work", href: "/solutions" },
+    { label: "Tools we use", href: "/services#stack" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
+  ];
+  const linkClass = "text-white/60 hover:text-white transition-colors";
+
   return (
-    <footer className="relative mt-24 border-t border-[#ede9e0] dark:border-white/10 bg-[#f0ece2] dark:bg-[#0f131a] text-[#4b5563] dark:text-[#9ca3af] overflow-hidden w-full transition-colors duration-300">
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#d6cebe] dark:border-white/10">
-          {/* Column 1: Brand & Mission */}
-          <div className="lg:col-span-2 space-y-5">
-            <Link href="/" className="flex items-center gap-3.5 group">
-              <div className="relative w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                <Image 
-                  src="/logo-icon.png" 
-                  alt="AIRACODE Logo" 
-                  width={48} 
-                  height={48} 
-                  className="w-full h-full object-contain select-none" 
-                  unoptimized
-                />
-              </div>
-              <span className="text-2xl font-bold tracking-tight text-[#1e2530] dark:text-[#f3f4f6]">
-                AIRA<span className="text-[#cf3d1d]">CODE</span>
+    <footer className="relative mt-10 bg-[#0a0c11] text-white/70 overflow-hidden w-full isolate">
+      <div aria-hidden className="absolute inset-0 dark-grid -z-10 [mask-image:linear-gradient(to_bottom,#000,transparent_70%)]" />
+      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+          <div className="lg:col-span-6 space-y-6">
+            <Link href="/" className="inline-flex items-center gap-2.5" aria-label="AIRACODE home">
+              <Image src="/logo-icon.png" alt="" width={36} height={36} className="w-9 h-9 object-contain" unoptimized />
+              <span className="text-xl font-bold tracking-tight text-white">
+                AIRA<span className="text-glow">CODE</span>
               </span>
             </Link>
-
-            <p className="text-sm sm:text-base leading-relaxed text-[#4b5563] dark:text-[#9ca3af] max-w-lg font-medium">
+            <p className="text-base leading-relaxed max-w-md">
               A small software studio. We build our own products, and websites, web apps and AI features for businesses.
             </p>
-
-            {/* Our own product */}
-            <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] max-w-lg font-medium">
-              <span className="block text-xs uppercase font-mono tracking-wider text-[#cf3d1d] mb-1 font-bold">Our product</span>
-              <a
-                href="https://sawari.airacode.online/"
-                target="_blank"
-                rel="noopener"
-                className="font-bold text-[#1e2530] dark:text-[#f3f4f6] hover:text-[#cf3d1d] transition-colors"
-              >
-                Sawari · Drive Hyderabad
-              </a>
-              <span>: a free 3D driving simulator on real Hyderabad roads, in your browser.</span>
-            </p>
-
-            {/* Newsletter Dispatch */}
-            <div className="pt-2">
-              <span className="block text-xs uppercase font-mono tracking-wider text-[#cf3d1d] mb-2 font-bold">
-                Occasional updates from the studio
+            <a
+              href="https://sawari.airacode.online/"
+              target="_blank"
+              rel="noopener"
+              className="group inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 hover:bg-white/[0.06] transition-colors"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#34d399]" />
+              <span className="text-sm">
+                <span className="block text-white font-semibold">Sawari · Drive Hyderabad</span>
+                <span className="block text-white/50">Our free 3D driving simulator, live now</span>
               </span>
-              <form onSubmit={handleSubscribe} className="flex gap-2 max-w-md">
+              <ArrowRight className="w-4 h-4 text-white/50 group-hover:translate-x-0.5 transition-transform" />
+            </a>
+
+            <div className="pt-2 max-w-md">
+              <label htmlFor="footer-email" className="block text-sm font-semibold text-white mb-2">
+                Occasional updates from the studio
+              </label>
+              <form onSubmit={handleSubscribe} className="flex gap-2">
                 <input
+                  id="footer-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  aria-label="Email address"
                   required
-                  className="flex-1 px-4 py-2.5 text-xs bg-white dark:bg-[#151a24] rounded-2xl text-[#1e2530] dark:text-[#f3f4f6] placeholder-[#9ca3af] border border-transparent dark:border-white/10 shadow-[inset_2px_2px_4px_rgba(30,37,48,0.06)] dark:shadow-none focus:outline-none focus:ring-2 focus:ring-[#cf3d1d]"
+                  className="flex-1 px-4 py-2.5 text-sm bg-white/5 rounded-xl text-white placeholder-white/35 border border-white/10 focus:outline-none focus:border-[#ff7a5c]"
                 />
                 <button
                   type="submit"
                   disabled={isSubscribing}
-                  className="clay-btn clay-btn-coral px-4 py-2 text-xs font-bold disabled:opacity-60 cursor-pointer"
+                  aria-label="Subscribe"
+                  className="clay-btn clay-btn-coral px-4 py-2 text-sm disabled:opacity-60"
                 >
                   {subscribed ? (
-                    <CheckCircle2 className="w-4 h-4 text-white" />
+                    <CheckCircle2 className="w-4 h-4" />
                   ) : isSubscribing ? (
                     <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                   ) : (
@@ -133,27 +132,19 @@ https://airacode.online`,
                 </button>
               </form>
               {subscribed && (
-                <div className="mt-2.5 p-2.5 rounded-xl bg-[#059669]/10 border border-[#059669]/25 flex items-center gap-2 text-xs font-mono font-bold text-[#059669] animate-in fade-in duration-300">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>You&apos;re subscribed. Check your inbox.</span>
-                </div>
+                <p className="mt-2.5 text-sm text-[#34d399]" role="status">
+                  You&apos;re subscribed. Check your inbox.
+                </p>
               )}
             </div>
-
           </div>
 
-          {/* Column 2: Core Services */}
-          <div>
-            <h3 className="text-xs font-mono uppercase tracking-widest text-[#cf3d1d] font-bold mb-4">
-              Services
-            </h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm font-medium">
+          <div className="lg:col-span-3">
+            <h3 className="text-sm font-semibold text-white mb-4">Services</h3>
+            <ul className="space-y-2.5 text-sm">
               {servicesData.map((service) => (
                 <li key={service.id}>
-                  <Link
-                    href={`/services#${service.id}`}
-                    className="hover:text-[#cf3d1d] dark:hover:text-[#cf3d1d] transition-colors block py-0.5"
-                  >
+                  <Link href={`/services#${service.id}`} className={linkClass}>
                     {service.title}
                   </Link>
                 </li>
@@ -161,71 +152,31 @@ https://airacode.online`,
             </ul>
           </div>
 
-          {/* Column 4: Company */}
-          <div>
-            <h3 className="text-xs font-mono uppercase tracking-widest text-[#cf3d1d] font-bold mb-4">
-              Company
-            </h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm font-medium">
-              {[
-                { label: "Products", href: "/products" },
-                { label: "Blogs", href: "/blogs" },
-                { label: "How we work", href: "/solutions" },
-                { label: "Tools we use", href: "/services#stack" },
-                { label: "About", href: "/about" },
-                { label: "Contact", href: "/contact" },
-              ].map((link) => (
+          <div className="lg:col-span-3">
+            <h3 className="text-sm font-semibold text-white mb-4">Company</h3>
+            <ul className="space-y-2.5 text-sm">
+              {company.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-[#cf3d1d] transition-colors block py-0.5">
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <a
-              href="mailto:contact@airacode.online"
-              className="mt-5 inline-block text-sm font-bold text-[#1e2530] dark:text-[#f3f4f6] hover:text-[#cf3d1d]"
-            >
+            <a href="mailto:contact@airacode.online" className="mt-6 inline-block text-sm font-semibold text-white hover:text-[#ff9a5a]">
               contact@airacode.online
             </a>
             <SocialIcons className="mt-4" />
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono font-medium text-[#6b7280] dark:text-[#9ca3af]">
-          <div className="flex items-center gap-3">
-            <span>© {new Date().getFullYear()} AIRACODE Technologies. All rights reserved.</span>
-          </div>
-
-          <div className="flex items-center gap-4 sm:gap-5 flex-wrap">
-            <Link href="/services" className="hover:text-[#cf3d1d] transition-colors">
-              Services
-            </Link>
-            <Link href="/solutions" className="hover:text-[#cf3d1d] transition-colors">
-              How we work
-            </Link>
-            <Link href="/products" className="hover:text-[#cf3d1d] transition-colors">
-              Products
-            </Link>
-            <Link href="/blogs" className="hover:text-[#cf3d1d] transition-colors">
-              Blogs
-            </Link>
-            <Link href="/privacy" className="hover:text-[#cf3d1d] transition-colors">
-              Privacy
-            </Link>
-            <Link href="/terms" className="hover:text-[#cf3d1d] transition-colors">
-              Terms
-            </Link>
-            <Link href="/contact" className="hover:text-[#cf3d1d] transition-colors">
-              Contact
-            </Link>
-            <a href="/sitemap.xml" className="hover:text-[#cf3d1d] transition-colors">
-              Sitemap
-            </a>
-            <a href="/llms.txt" className="hover:text-[#cf3d1d] transition-colors">
-              LLMs.txt
-            </a>
+        <div className="pt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-white/45">
+          <span>© {new Date().getFullYear()} AIRACODE Technologies. All rights reserved.</span>
+          <div className="flex items-center gap-5 flex-wrap">
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+            <a href="/sitemap.xml" className="hover:text-white transition-colors">Sitemap</a>
+            <a href="/llms.txt" className="hover:text-white transition-colors">LLMs.txt</a>
           </div>
         </div>
       </div>

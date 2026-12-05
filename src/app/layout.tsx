@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
+import ScrollEffects from "@/components/ScrollEffects";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
+  display: "swap",
+});
+
+const jbmono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jbmono",
   display: "swap",
 });
 
@@ -115,7 +122,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${jakarta.variable} h-full antialiased scroll-smooth`}>
+    <html lang="en" suppressHydrationWarning className={`${jakarta.variable} ${jbmono.variable} h-full antialiased scroll-smooth`}>
       <head>
         {/* Security: Enforce HTTPS & upgrade insecure requests automatically */}
         <meta httpEquiv="Content-Security-Policy" content="upgrade-insecure-requests" />
@@ -148,6 +155,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full w-full flex flex-col bg-[#faf8f4] dark:bg-[#0d1117] text-[#1e2530] dark:text-[#f3f4f6] font-sans selection:bg-[#ff7259]/25 selection:text-[#cf3d1d] overflow-x-clip">
         {children}
+        <ScrollEffects />
       </body>
     </html>
   );

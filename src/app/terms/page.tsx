@@ -31,8 +31,8 @@ export default function TermsPage() {
       <main className="relative z-10 flex-1 w-full">
         <section className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-18 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 overflow-hidden w-full">
           <div className="w-full max-w-[1200px] mx-auto text-center space-y-4">
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold text-[#1e2530] dark:text-[#f3f4f6] tracking-tight">
-              Terms of <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">Service</span>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-semibold text-[#1e2530] dark:text-[#f3f4f6] tracking-[-0.04em]">
+              Terms of <span className="text-glow-ink">Service</span>
             </h1>
             <p className="text-sm sm:text-base text-[#6b7280] dark:text-[#9ca3af] max-w-xl mx-auto font-medium">
               Effective as of October 2026. Built for agile startup velocity and clear client ownership.
