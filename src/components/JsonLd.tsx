@@ -13,12 +13,8 @@ export default function JsonLd() {
         "logo": "https://airacode.online/logo-icon.png",
         "image": "https://airacode.online/logo-icon.png",
         "description":
-          "AIRACODE is an AI studio that builds AI-powered websites, apps and automations, and upgrades old business systems.",
+          "AIRACODE is a small software studio. It builds and runs its own products, starting with the Sawari driving simulator, and builds websites, web apps and AI features for businesses.",
         "email": "contact@airacode.online",
-        "founder": {
-          "@type": "Person",
-          "name": "AIRACODE Founders"
-        },
         "sameAs": socialLinks.map((link) => link.href),
         "contactPoint": [
           {
@@ -32,12 +28,11 @@ export default function JsonLd() {
       {
         "@type": "ProfessionalService",
         "@id": "https://airacode.online/#service",
-        "name": "AIRACODE Software & AI Engineering Studio",
+        "name": "AIRACODE Software Studio",
         "parentOrganization": {
           "@id": "https://airacode.online/#organization"
         },
         "url": "https://airacode.online",
-        "priceRange": "$$",
         "image": "https://airacode.online/logo-icon.png"
       },
       {

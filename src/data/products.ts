@@ -51,7 +51,7 @@ export const products: ProductItem[] = [
       { label: "Vehicles", value: "4" },
       { label: "Languages", value: "4" },
     ],
-    servicesUsed: ["ai-product-dev", "ai-website-dev", "data-engineering", "cloud-infrastructure"],
+    servicesUsed: ["interactive-3d", "ai-product-dev", "ai-website-dev"],
     stack: ["Three.js", "JavaScript", "OpenStreetMap", "Vite", "Python", "Vercel"],
     liveUrl: "https://sawari.airacode.online/",
     liveLabel: "Drive it now",

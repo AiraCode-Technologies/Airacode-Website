@@ -8,7 +8,7 @@
 
 :root {
   color-scheme: light;
-  --clay-bg: #f5f2eb;
+  --clay-bg: #faf8f4;
   --clay-surface: #ffffff;
   --clay-surface-subtle: #fbf9f5;
   --clay-text-primary: #1e2530;
@@ -21,8 +21,8 @@
 .dark,
 [data-theme="dark"] {
   color-scheme: dark;
-  --clay-bg: #0b0e14;
-  --clay-surface: #151a24;
+  --clay-bg: #0d1117;
+  --clay-surface: #161b22;
   --clay-surface-subtle: #1c2230;
   --clay-text-primary: #f3f4f6;
   --clay-text-secondary: #9ca3af;
@@ -65,20 +65,15 @@ body {
 
 .clay-card {
   background: #ffffff;
-  border-radius: 1.25rem;
-  border: 1px solid rgba(30, 37, 48, 0.08);
-  box-shadow:
-    0 1px 2px rgba(30, 37, 48, 0.04),
-    0 12px 32px -16px rgba(30, 37, 48, 0.12);
+  border-radius: 1rem;
+  border: 1px solid rgba(30, 37, 48, 0.09);
+  box-shadow: 0 1px 2px rgba(30, 37, 48, 0.04);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .clay-card:hover {
-  transform: translateY(-2px);
   border-color: rgba(30, 37, 48, 0.14);
-  box-shadow:
-    0 1px 2px rgba(30, 37, 48, 0.05),
-    0 18px 40px -18px rgba(30, 37, 48, 0.18);
+  box-shadow: 0 1px 2px rgba(30, 37, 48, 0.05), 0 8px 24px -16px rgba(30, 37, 48, 0.16);
 }
 
 .clay-inset {
@@ -99,14 +94,14 @@ body {
 }
 
 .dark .clay-card {
-  background: #151a24;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -20px rgba(0, 0, 0, 0.6);
+  background: #161b22;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: none;
 }
 
 .dark .clay-card:hover {
   border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 20px 48px -20px rgba(0, 0, 0, 0.7);
+  box-shadow: none;
 }
 
 .dark .clay-inset {
@@ -120,113 +115,61 @@ body {
 }
 
 /* =========================================================================
-   VIBRANT TACTILE CLAY BUTTONS (SQUISH & SPRING PHYSICS)
+   BUTTONS (flat, solid, quiet hover; class names kept for reuse)
    ========================================================================= */
 
 .clay-btn {
-  border-radius: 1.25rem;
-  font-weight: 700;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   cursor: pointer;
   user-select: none;
+  border: 1px solid transparent;
 }
 
-.clay-btn:hover {
-  transform: translateY(-3px) scale(1.02);
-}
-
-.clay-btn:active {
-  transform: translateY(2px) scale(0.97);
-}
-
-/* Coral Terracotta Clay Button */
 .clay-btn-coral {
-  background: linear-gradient(135deg, #ff7259, #eb4a2d);
+  background: #cf3d1d;
   color: #ffffff;
-  box-shadow: 
-    8px 12px 24px rgba(235, 74, 45, 0.32),
-    -4px -4px 10px rgba(255, 255, 255, 0.6),
-    inset 3px 3px 6px rgba(255, 255, 255, 0.45),
-    inset -4px -4px 8px rgba(168, 38, 16, 0.4);
+  box-shadow: 0 1px 2px rgba(30, 37, 48, 0.12);
 }
-.clay-btn-coral:active {
-  box-shadow: 
-    3px 4px 10px rgba(235, 74, 45, 0.3),
-    inset 4px 4px 10px rgba(168, 38, 16, 0.5);
-}
+.clay-btn-coral:hover { background: #b3321a; }
 
-/* Ocean Blue Clay Button */
-.clay-btn-blue {
-  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-  color: #ffffff;
-  box-shadow: 
-    8px 12px 24px rgba(29, 78, 216, 0.3),
-    -4px -4px 10px rgba(255, 255, 255, 0.6),
-    inset 3px 3px 6px rgba(255, 255, 255, 0.4),
-    inset -4px -4px 8px rgba(15, 42, 122, 0.4);
-}
-.clay-btn-blue:active {
-  box-shadow: 
-    3px 4px 10px rgba(29, 78, 216, 0.3),
-    inset 4px 4px 10px rgba(15, 42, 122, 0.5);
-}
+.clay-btn-blue { background: #1d4ed8; color: #ffffff; }
+.clay-btn-blue:hover { background: #1e40af; }
+.clay-btn-emerald { background: #047857; color: #ffffff; }
+.clay-btn-emerald:hover { background: #065f46; }
+.clay-btn-violet { background: #6d28d9; color: #ffffff; }
+.clay-btn-violet:hover { background: #5b21b6; }
 
-/* Emerald Mint Clay Button */
-.clay-btn-emerald {
-  background: linear-gradient(135deg, #10b981, #047857);
-  color: #ffffff;
-  box-shadow: 
-    8px 12px 24px rgba(4, 120, 87, 0.3),
-    -4px -4px 10px rgba(255, 255, 255, 0.6),
-    inset 3px 3px 6px rgba(255, 255, 255, 0.4),
-    inset -4px -4px 8px rgba(3, 84, 60, 0.4);
-}
-
-/* Violet Grape Clay Button */
-.clay-btn-violet {
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  color: #ffffff;
-  box-shadow: 
-    8px 12px 24px rgba(109, 40, 217, 0.3),
-    -4px -4px 10px rgba(255, 255, 255, 0.6),
-    inset 3px 3px 6px rgba(255, 255, 255, 0.4),
-    inset -4px -4px 8px rgba(76, 29, 149, 0.4);
-}
-
-/* White Tactile Clay Button */
 .clay-btn-white {
   background: #ffffff;
   color: #1e2530;
-  box-shadow: 
-    8px 12px 24px rgba(30, 37, 48, 0.08),
-    -5px -5px 14px rgba(255, 255, 255, 0.95),
-    inset 3px 3px 6px rgba(255, 255, 255, 0.9),
-    inset -3px -3px 6px rgba(30, 37, 48, 0.06);
+  border-color: rgba(30, 37, 48, 0.16);
+}
+.clay-btn-white:hover {
+  border-color: rgba(30, 37, 48, 0.32);
+  background: #faf9f6;
 }
 
 .dark .clay-btn-white,
 [data-theme="dark"] .clay-btn-white {
-  background: #1c2230;
+  background: transparent;
   color: #f3f4f6;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 
-    8px 12px 24px rgba(0, 0, 0, 0.45),
-    -4px -4px 10px rgba(255, 255, 255, 0.03),
-    inset 2px 2px 4px rgba(255, 255, 255, 0.12),
-    inset -2px -2px 4px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .dark .clay-btn-white:hover,
 [data-theme="dark"] .clay-btn-white:hover {
-  background: #252d3d;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .clay-btn:focus-visible {
-  outline: 2px solid #eb4a2d;
+  outline: 2px solid #cf3d1d;
   outline-offset: 2px;
 }
 
@@ -260,15 +203,18 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #ede9e0;
+  background: var(--clay-bg);
 }
 
 ::-webkit-scrollbar-thumb {
   background: #d6cebe;
   border-radius: 9999px;
-  border: 2px solid #ede9e0;
+  border: 2px solid var(--clay-bg);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff7259;
+  background: #b9b0a0;
 }
+
+.dark ::-webkit-scrollbar-thumb { background: #30363d; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #484f58; }
