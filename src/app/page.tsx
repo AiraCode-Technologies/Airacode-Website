@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import HeroScene from "@/components/HeroScene";
+import ScrollTimeline from "@/components/ScrollTimeline";
 import { products } from "@/data/products";
 import { servicesData } from "@/data/servicesData";
 
@@ -243,19 +244,9 @@ export default function HomePage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-            <ol data-stagger className="lg:col-span-7 relative space-y-4 before:absolute before:left-[27px] before:top-6 before:bottom-6 before:w-px before:bg-gradient-to-b before:from-[#cf3d1d] before:via-[#cf3d1d]/40 before:to-transparent">
-              {steps.map((s, i) => (
-                <li key={s.title} className="relative flex gap-5">
-                  <span className="relative z-10 w-14 h-14 shrink-0 rounded-2xl bg-[var(--clay-bg)] border border-[#1e2530]/10 dark:border-white/10 flex items-center justify-center font-mono text-sm text-[#cf3d1d] dark:text-[#ff7a5c]">
-                    0{i + 1}
-                  </span>
-                  <div className="clay-card flex-1 p-6">
-                    <h3 className="text-lg font-semibold text-[#1e2530] dark:text-[#f3f4f6]">{s.title}</h3>
-                    <p className="mt-1.5 text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{s.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <div className="lg:col-span-7">
+              <ScrollTimeline steps={steps} />
+            </div>
           </div>
         </section>
 

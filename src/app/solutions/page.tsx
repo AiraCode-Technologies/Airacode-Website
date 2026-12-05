@@ -113,7 +113,7 @@ export default function HowWeWorkPage() {
 
       <main className="relative z-10 flex-1 w-full">
         <StageHero
-          seed={3}
+          variant="contours"
           title="How a project runs, from first call to launch."
           intro="Simple, predictable and written down. Here's exactly what happens, and what you get at each step."
         />

@@ -133,7 +133,7 @@ export default function AboutPage() {
 
       <main className="relative z-10 flex-1 w-full">
         <StageHero
-          seed={5}
+          variant="skyline"
           title="A small studio that ships."
           intro={
             <div className="space-y-4">

@@ -122,7 +122,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${jakarta.variable} ${jbmono.variable} h-full antialiased scroll-smooth`}>
+    <html lang="en" suppressHydrationWarning data-theme="dark" style={{ colorScheme: "dark" }} className={`dark ${jakarta.variable} ${jbmono.variable} h-full antialiased scroll-smooth`}>
       <head>
         {/* Security: Enforce HTTPS & upgrade insecure requests automatically */}
         <meta httpEquiv="Content-Security-Policy" content="upgrade-insecure-requests" />
@@ -138,7 +138,7 @@ export default function RootLayout({
             __html: `
               try {
                 const storedTheme = localStorage.getItem('theme');
-                const isDark = storedTheme === 'dark'; // light is the default
+                const isDark = storedTheme !== 'light'; // dark is the default
                 if (isDark) {
                   document.documentElement.classList.add('dark');
                   document.documentElement.setAttribute('data-theme', 'dark');

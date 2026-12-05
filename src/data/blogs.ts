@@ -380,6 +380,461 @@ export const blogPosts: BlogPost[] = [
     relatedServices: ["interactive-3d", "ai-product-dev", "ai-website-dev"],
     tags: ["Sawari", "Three.js", "OpenStreetMap", "WebGL", "Product Engineering"],
   },
+  {
+    slug: "what-a-small-business-website-should-include-and-fixed-price-quotes",
+    title: "What a Small Business Website Should Include — and How a Fixed-Price Quote Works",
+    category: "AI Websites",
+    publishedAt: "2026-12-01",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Before you ask anyone for a price, decide what your website actually has to do. Here is a plain checklist of what a small business site needs on day one, what can wait, and how a written scope turns into a fixed quote you can trust.",
+    keyTakeaways: [
+      "Start from the one action you want visitors to take—call, book, enquire, or buy—and design every page around it.",
+      "A solid first version is usually a handful of pages: home, services, about, contact, and pages that answer real customer questions.",
+      "Technical basics (fast loading, mobile layout, SEO metadata, analytics, a working contact form) matter more than extra pages.",
+      "A fixed quote is only as reliable as the written scope behind it—get the page list, features, and exclusions in writing before you pay.",
+      "Make sure the domain, hosting, and code are registered in your own accounts from day one.",
+    ],
+    sections: [
+      {
+        heading: "Begin With the One Thing Visitors Should Do",
+        paragraphs: [
+          "Most small business websites are judged by a single outcome: did the visitor get in touch? A clinic wants appointment requests, a caterer wants enquiries with dates and guest counts, a shop wants orders. Writing that one action down first makes every later decision easier.",
+          "Once the goal is clear, each page has a job: explain what you offer, show why someone should trust you, and make the next step obvious on every screen—especially on a phone, where most local searches happen.",
+        ],
+      },
+      {
+        heading: "A Sensible Day-One Checklist",
+        paragraphs: [
+          "You do not need dozens of pages to look professional. A focused first version usually covers:",
+        ],
+        bullets: [
+          "Home page: who you are, who you serve, and a clear call to action above the fold.",
+          "Services or products: one section or page per offering, written in the words customers actually search for.",
+          "About: the people and story behind the business, with real photos where possible.",
+          "Contact: a short form, phone and WhatsApp links, address with a map if you have a physical location, and business hours.",
+          "Trust and answers: an FAQ that handles common objections, plus genuine reviews only if you already have them.",
+          "Technical basics: mobile-first layout, fast loading, page titles and descriptions, a sitemap, analytics, privacy policy, and form submissions that reliably reach your inbox.",
+        ],
+        callout: {
+          title: "What can wait for version two",
+          text: "Blogs, customer logins, multilingual content, and booking or payment integrations are valuable, but they are easier to add once the core site is live and you know which questions visitors ask most.",
+        },
+      },
+      {
+        heading: "How a Fixed-Price Quote Is Built",
+        paragraphs: [
+          "A fixed price works when both sides agree on exactly what is being built. At AIRACODE, every project starts with a free 30-minute call, followed by a written plan that lists the pages, features, integrations, content responsibilities, and what is explicitly out of scope. The quote is attached to that plan.",
+          "If something new comes up mid-project, it is written up as a small separate change with its own price, so the original quote never silently grows. You see progress in weekly demos instead of waiting for a single big reveal at the end.",
+        ],
+        bullets: [
+          "Ask for the page list and feature list in writing, not just a total price.",
+          "Check who writes the copy and supplies photos—this is a common source of delays.",
+          "Confirm how many rounds of revisions are included.",
+          "Agree on what launch means: domain connected, forms tested, analytics working, and handover done.",
+        ],
+      },
+      {
+        heading: "Own Everything From the Start",
+        paragraphs: [
+          "Your domain, hosting account, analytics, and code repository should be in your name, with the developer added as a collaborator. That way you can change providers at any time without asking permission. We launch every project in the client's own accounts and hand over all source code.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How many pages does a small business website need?",
+        a: "Usually fewer than people expect. Home, services, about, and contact—plus pages that answer common customer questions—are enough for a strong first version. More pages can be added once you see what visitors look for.",
+      },
+      {
+        q: "Why do website quotes vary so much between developers?",
+        a: "Quotes often cover very different scopes: templates versus custom design, who writes content, how many revisions, and whether SEO, analytics, and hosting setup are included. Comparing written scopes, not just totals, gives a fair comparison.",
+      },
+      {
+        q: "What happens if I need a new feature after the quote is agreed?",
+        a: "With a fixed-price plan, new requests are written up as separate changes with their own price and timeline, so you decide whether to add them now or later.",
+      },
+    ],
+    relatedServices: ["ai-website-dev"],
+    tags: ["Small Business Website", "Website Cost", "Fixed-Price Quote", "Web Design", "Website Checklist"],
+  },
+  {
+    slug: "website-builder-vs-custom-website-for-small-business",
+    title: "Website Builder or Custom Website? An Honest Guide for Small Businesses",
+    category: "AI Websites",
+    publishedAt: "2026-12-02",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Wix, Squarespace, Shopify, and WordPress themes are genuinely good choices for many businesses. A custom-built site makes sense in specific situations. Here is how to tell which one fits you—without the sales pitch.",
+    keyTakeaways: [
+      "If a template already does 90% of what you need and you want to edit it yourself, a website builder is often the right choice.",
+      "Custom sites make sense when you need unusual functionality, tight integrations, top performance, or a distinctive brand experience.",
+      "Compare the total cost over a few years, including monthly plans, paid plugins or apps, and transaction fees—not just the launch price.",
+      "Whichever route you choose, keep your domain and content exportable so you are never locked in.",
+    ],
+    sections: [
+      {
+        heading: "When a Website Builder Is the Right Call",
+        paragraphs: [
+          "Hosted builders have matured a lot. For a simple brochure site, a portfolio, or a small online shop with standard products, they offer polished templates, built-in hosting, and an editor you can use yourself without calling a developer.",
+          "If your budget is tight, your needs are standard, and you want to change text and photos weekly on your own, a builder is often the most sensible place to start. We would rather tell you that on a free call than sell you something you do not need.",
+        ],
+      },
+      {
+        heading: "Signs You Have Outgrown a Template",
+        paragraphs: [
+          "Custom development starts to pay off when the template is fighting you rather than helping you:",
+        ],
+        bullets: [
+          "You need a feature the builder does not support, such as a custom quote calculator, a booking flow tied to your own rules, or a customer portal.",
+          "You rely on several paid plugins or apps stitched together, and they conflict or slow the site down.",
+          "Your pages load slowly on mobile and you cannot control the scripts the platform injects.",
+          "You need to connect deeply with your own CRM, inventory, or internal tools.",
+          "Your brand relies on a distinctive experience—an interactive configurator, 3D product view, or custom animation—that templates cannot express.",
+        ],
+      },
+      {
+        heading: "Comparing Real Costs Over Time",
+        paragraphs: [
+          "Builders look cheaper at launch because there is no build fee, but monthly plans, premium themes, paid apps, and in some cases transaction fees add up every year. A custom site has a larger upfront cost, then usually modest hosting costs—many marketing sites can run on low-cost or free tiers of modern hosting platforms.",
+          "Neither is automatically cheaper. Write down what you would pay over three years for each option, including your own time spent maintaining it, and compare those totals.",
+        ],
+        callout: {
+          title: "A middle path",
+          text: "Some businesses keep a builder for the parts staff edit often, such as the blog or product catalogue, and add a custom-built tool—a calculator, portal, or booking flow—on a subdomain. You do not have to choose all or nothing.",
+        },
+      },
+      {
+        heading: "Avoiding Lock-In Either Way",
+        paragraphs: [
+          "Register your domain separately from your website platform, keep copies of your text and images, and make sure you can export products and customer data. For custom work, insist that the code lives in a repository you own and that hosting is billed to your account.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is a custom website better for SEO than Wix or Squarespace?",
+        a: "Not automatically. Good content, sensible page structure, and fast loading matter most. Custom builds give more control over performance and structured data, which helps when a template's limits start holding you back.",
+      },
+      {
+        q: "Can I move from a website builder to a custom site later?",
+        a: "Yes. If you own your domain and have your content, a custom site can replace the builder with redirects set up so existing search rankings and links keep working.",
+      },
+      {
+        q: "Will I be able to edit a custom website myself?",
+        a: "It depends on how it is built. Content that changes often can be connected to a simple editing tool or headless CMS, so you update text and images without touching code.",
+      },
+    ],
+    relatedServices: ["ai-website-dev", "ai-product-dev"],
+    tags: ["Website Builder", "Custom Website", "Wix vs Custom", "Small Business", "Web Development"],
+  },
+  {
+    slug: "how-to-scope-a-web-app-mvp-in-four-weeks",
+    title: "How to Scope a Web App MVP You Can Launch in Four Weeks",
+    category: "Product Engineering",
+    publishedAt: "2026-12-02",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Most MVPs run late because they try to be the full product. A practical method for founders to cut an idea down to one core workflow that real users can try within a month—and what to deliberately leave out.",
+    keyTakeaways: [
+      "Define the MVP as one user completing one valuable workflow end to end, not a smaller version of every feature.",
+      "Write the core user story first, then list everything else as 'later' until it proves necessary.",
+      "Use proven building blocks—managed auth, a hosted database, payments providers—instead of building them from scratch.",
+      "Plan weekly demos so you see working software early and can cut scope before deadlines slip.",
+      "Decide up front what you will measure after launch so the MVP actually answers a question.",
+    ],
+    sections: [
+      {
+        heading: "An MVP Is a Question, Not a Mini Product",
+        paragraphs: [
+          "The point of a minimum viable product is to learn something you cannot learn from a slide deck: will people sign up, will they complete the task, will they pay? Every feature that does not help answer that question delays the answer.",
+          "A useful test: can you describe the MVP in one sentence of the form 'A [type of user] can [do one thing] and get [one result]'? If you need several sentences, the scope is probably too big for four weeks.",
+        ],
+      },
+      {
+        heading: "A Four-Week Shape That Works",
+        paragraphs: [
+          "Every project differs, but a focused MVP often follows this rhythm, with a working demo at the end of each week:",
+        ],
+        bullets: [
+          "Week 1 — Foundations: sign-up and login, database schema, deployment pipeline, and a clickable skeleton of the core screens.",
+          "Week 2 — The core workflow: the one thing users come to do, working end to end with real data.",
+          "Week 3 — The edges that matter: validation, emails or notifications, payments if you are testing willingness to pay, and a basic admin view.",
+          "Week 4 — Polish and launch: mobile layout, error states, analytics, a short onboarding, and going live in your own accounts.",
+        ],
+        callout: {
+          title: "The 'later' list is your friend",
+          text: "Keep a written list of every good idea that is not in the MVP. It reassures stakeholders that nothing is forgotten, and after launch real usage will tell you which items actually matter.",
+        },
+      },
+      {
+        heading: "What to Leave Out (For Now)",
+        paragraphs: [
+          "These are common time sinks that rarely decide whether an early product succeeds:",
+        ],
+        bullets: [
+          "Complex roles and permissions beyond 'user' and 'admin'.",
+          "Native iOS and Android apps—a responsive web app works on every phone and can be installed as a PWA.",
+          "Custom-built authentication, billing, or email infrastructure when reliable managed services exist.",
+          "Elaborate dashboards before you know which numbers users care about.",
+          "Automated handling of rare edge cases that a person can resolve manually in the early days.",
+        ],
+      },
+      {
+        heading: "Fixed Scope, Weekly Demos, Your Accounts",
+        paragraphs: [
+          "Our process is built around this kind of scoping: a free 30-minute call, a written plan with a fixed quote, weekly demos, and launch in your own hosting and code accounts so you own everything from day one. Sawari, our own product, has shipped frequent small releases rather than one big launch—the same habit we recommend for any MVP.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can a real MVP be built in four weeks?",
+        a: "A focused one usually can, if the scope is limited to one core workflow and uses managed services for auth, data, and payments. Larger ideas are better split into a first four-week release and follow-up iterations.",
+      },
+      {
+        q: "Should my MVP be a web app or a mobile app?",
+        a: "For most early products, a responsive web app is faster to build, works on every device, and needs no app store review. Native apps can follow once you know people want the product.",
+      },
+      {
+        q: "Who owns the code for my MVP?",
+        a: "You should. We launch in your own accounts and hand over the full repository, so you can continue with us, hire your own team, or switch providers at any time.",
+      },
+    ],
+    relatedServices: ["ai-product-dev", "workflow-automation"],
+    tags: ["MVP", "Startup", "Product Scoping", "Founders", "Web App Development"],
+  },
+  {
+    slug: "threejs-3d-product-and-property-viewers-lessons-from-sawari",
+    title: "3D Product and Property Viewers on the Web: Lessons From Building Sawari",
+    category: "Product Engineering",
+    publishedAt: "2026-12-03",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Interactive 3D lets shoppers spin a product or walk through a flat right in the browser. What we learned shipping Sawari—a Three.js driving simulator on real Hyderabad roads—applies directly to e-commerce and real estate viewers that must run smoothly on ordinary phones.",
+    keyTakeaways: [
+      "3D earns its place when customers need to understand shape, scale, or space—furniture, machinery, jewellery, apartments, plots, and site layouts.",
+      "Phones are the real target: budget polygon counts, texture sizes, and draw calls for mid-range devices, not your development laptop.",
+      "Load a light first view fast, then stream detail; never make visitors stare at a blank canvas.",
+      "Always provide fallbacks—photos, a still render, or a simplified mode—for devices that struggle with WebGL.",
+    ],
+    sections: [
+      {
+        heading: "Where 3D Actually Helps Buyers",
+        paragraphs: [
+          "Photos flatten things. When a buyer needs to judge how a sofa looks from the side, how a machine part fits, or how rooms in a flat connect, an interactive model answers questions that a gallery cannot.",
+          "Typical uses include 360-degree product spinners, colour and material configurators, apartment or villa walkthroughs, plotted-layout maps for land projects, and interactive site plans showing amenities. The best ones feel like a natural part of the page, not a separate gadget.",
+        ],
+      },
+      {
+        heading: "What Sawari Taught Us About 3D in the Browser",
+        paragraphs: [
+          "Sawari is our free browser-based driving simulator. It recreates five real Hyderabad routes from OpenStreetMap data, offers four vehicles—car, SUV, pickup, and motorbike—runs in English, Hindi, Urdu, and Telugu, and works on phones without any download. It has gone through 26 releases since 13 November 2026.",
+          "Rendering a whole city on a phone forced the same discipline that a product or property viewer needs:",
+        ],
+        bullets: [
+          "Treat performance as a feature: test on real mid-range Android phones throughout development, not just at the end.",
+          "Generate geometry from data where possible—Sawari builds roads and buildings from map data rather than hand-modelling every street, the same way a property viewer can be generated from floor plans.",
+          "Reuse geometry and materials for repeated objects such as trees, lamps, chairs, or windows instead of creating thousands of unique meshes.",
+          "Keep the interface usable with touch: large controls, simple gestures, and no reliance on keyboard shortcuts.",
+          "Ship small improvements often and watch how people actually use the experience.",
+        ],
+      },
+      {
+        heading: "Building a Viewer That Loads Fast",
+        paragraphs: [
+          "For product and property viewers, the asset pipeline matters as much as the rendering code. Models from CAD tools or architects are usually far too heavy for the web and need to be cleaned up and compressed.",
+        ],
+        bullets: [
+          "Export to glTF/GLB, the widely supported web format for 3D models, and compress meshes and textures.",
+          "Show a lightweight preview or poster image immediately, then load full detail in the background.",
+          "Bake lighting into textures where possible so the phone does less work at runtime.",
+          "Lazy-load the 3D viewer only when it scrolls into view so the rest of the page stays fast.",
+        ],
+        callout: {
+          title: "Start with Three.js or model-viewer",
+          text: "For a single product spinner, Google's open-source <model-viewer> web component can be enough. Configurators, walkthroughs, and anything with custom logic usually need Three.js directly, which gives full control over cameras, materials, and interaction.",
+        },
+      },
+      {
+        heading: "Planning a 3D Project",
+        paragraphs: [
+          "Before building, gather what source material exists—CAD files, architectural drawings, product photos, or floor plans—and decide which few interactions matter most. A focused viewer that loads quickly beats an ambitious one that stutters. We scope these projects the same way as any other: a written plan, a fixed quote, and weekly demos you can open on your own phone.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do customers need to install an app to see a 3D model?",
+        a: "No. Modern browsers support WebGL, so a Three.js viewer runs directly on the web page—just as Sawari runs in a phone browser with no download.",
+      },
+      {
+        q: "Can 3D viewers work on budget smartphones?",
+        a: "Yes, if they are designed for it from the start: optimised models, compressed textures, reused geometry, and a fallback view for devices that cannot keep up.",
+      },
+      {
+        q: "What files do I need to start a 3D product viewer?",
+        a: "Existing CAD or 3D files are ideal. If you only have photos and dimensions, models can be created, though that adds modelling work to the scope.",
+      },
+    ],
+    relatedServices: ["interactive-3d", "ai-website-dev"],
+    tags: ["Three.js", "3D Product Viewer", "Real Estate 3D", "WebGL", "Sawari", "E-commerce"],
+  },
+  {
+    slug: "fast-websites-on-indian-mobile-networks-core-web-vitals",
+    title: "Making Your Website Fast on Indian Mobile Networks: A Core Web Vitals Guide",
+    category: "AI Websites",
+    publishedAt: "2026-12-04",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Many of your visitors arrive on a mid-range phone over a patchy mobile connection. Here is what Google's Core Web Vitals measure, the thresholds that count as 'good', and practical fixes that make a business website feel fast for real customers.",
+    keyTakeaways: [
+      "Core Web Vitals measure loading (LCP), responsiveness (INP), and visual stability (CLS) using data from real Chrome users.",
+      "Google's 'good' thresholds are LCP within 2.5 seconds, INP under 200 milliseconds, and CLS under 0.1, assessed at the 75th percentile of visits.",
+      "The biggest wins are usually oversized images, heavy third-party scripts, and web fonts that block rendering.",
+      "Test on a real mid-range Android phone with network throttling, not only on office Wi-Fi.",
+    ],
+    sections: [
+      {
+        heading: "Why Speed Matters More on Mobile",
+        paragraphs: [
+          "A site that feels instant on a fibre connection and a new laptop can feel sluggish on a budget phone moving between 4G and weaker signal—exactly the situation for many people searching for a local business on the go.",
+          "Slow pages cost you in two ways: impatient visitors leave before seeing your offer, and Google uses page experience signals, including Core Web Vitals, as part of how it evaluates pages.",
+        ],
+      },
+      {
+        heading: "The Three Core Web Vitals in Plain Language",
+        paragraphs: [
+          "Google publishes these metrics and thresholds openly on web.dev, and reports them for your site in Search Console:",
+        ],
+        bullets: [
+          "Largest Contentful Paint (LCP): how long until the main content—often a hero image or headline—appears. Good is 2.5 seconds or less.",
+          "Interaction to Next Paint (INP): how quickly the page responds when someone taps a button or opens a menu. Good is 200 milliseconds or less. INP replaced First Input Delay as a Core Web Vital in March 2024.",
+          "Cumulative Layout Shift (CLS): how much content jumps around while loading, such as a button moving just as you tap it. Good is 0.1 or less.",
+        ],
+        callout: {
+          title: "Lab scores vs. real users",
+          text: "A Lighthouse score is a useful lab test, but Core Web Vitals in Search Console come from real visitors' devices. A site can score well on your laptop and still struggle in the field, so check both.",
+        },
+      },
+      {
+        heading: "Practical Fixes That Usually Help Most",
+        paragraphs: [
+          "Most slow business websites suffer from the same handful of problems:",
+        ],
+        bullets: [
+          "Images: serve modern formats such as WebP or AVIF, size them for the screen they appear on, and lazy-load anything below the first screen.",
+          "Third-party scripts: chat widgets, multiple analytics tags, and social embeds often cost more than your own code. Remove what you do not use and load the rest after the page is interactive.",
+          "Fonts: limit font families and weights, self-host them, and use font-display swap so text shows immediately.",
+          "Layout stability: reserve space for images, ads, and embeds with fixed dimensions so nothing jumps.",
+          "Rendering: pre-render pages as static HTML where possible and serve them from a CDN close to your visitors.",
+          "JavaScript: ship less of it. Heavy sliders and animation libraries rarely earn their weight on a phone.",
+        ],
+      },
+      {
+        heading: "How We Approach Performance",
+        paragraphs: [
+          "We build marketing sites with Next.js using static rendering by default and treat mobile performance as part of the scope, not an afterthought. Sawari, our own 3D driving simulator, runs in phone browsers, so testing on everyday Android devices is a habit for us rather than a final checkbox.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Where can I check my website's Core Web Vitals?",
+        a: "Google Search Console has a Core Web Vitals report based on real-user data, and PageSpeed Insights shows both field data (when available) and a lab test for any URL.",
+      },
+      {
+        q: "Do Core Web Vitals directly decide my Google ranking?",
+        a: "They are one of many signals. Relevant, helpful content matters most, but a fast, stable page helps both rankings and the chance that visitors stay and contact you.",
+      },
+      {
+        q: "Can an existing slow website be fixed without a full rebuild?",
+        a: "Often yes. Compressing images, trimming third-party scripts, and fixing fonts and layout shifts can bring large improvements. A rebuild makes sense when the platform itself is the bottleneck.",
+      },
+    ],
+    relatedServices: ["ai-website-dev"],
+    tags: ["Core Web Vitals", "Website Speed", "Mobile Performance", "India", "Next.js", "SEO"],
+  },
+  {
+    slug: "website-emails-going-to-spam-spf-dkim-dmarc-resend",
+    title: "Why Your Website's Emails Land in Spam: SPF, DKIM, and DMARC Explained",
+    category: "Automation",
+    publishedAt: "2026-12-05",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Contact-form notifications, order confirmations, and password resets are useless if they end up in spam. A practical guide to sending transactional email properly with a service such as Resend and the three DNS records that prove your emails are genuine.",
+    keyTakeaways: [
+      "Transactional emails (receipts, resets, form notifications) should go through a dedicated email API, not your web server's built-in mail function.",
+      "SPF lists who may send for your domain, DKIM cryptographically signs each message, and DMARC tells inboxes what to do when checks fail.",
+      "Since February 2024, Gmail and Yahoo require bulk senders to authenticate with SPF, DKIM, and DMARC—good practice for every business domain.",
+      "Send from a subdomain such as mail.yourdomain.com to protect your main domain's reputation, and keep marketing and transactional mail separate.",
+    ],
+    sections: [
+      {
+        heading: "Why Website Emails Go Missing",
+        paragraphs: [
+          "A common story: a website's contact form 'works', but enquiries quietly land in spam or never arrive. Often the site sends mail directly from its server, claiming to be from your domain without any proof. Inbox providers have become strict about that kind of unauthenticated mail.",
+          "The fix is not a trick—it is setting up email the way providers expect: a reputable sending service plus DNS records that prove the email really comes from you.",
+        ],
+      },
+      {
+        heading: "SPF, DKIM, and DMARC Without the Jargon",
+        paragraphs: [
+          "All three are DNS records you add at your domain registrar or DNS host:",
+        ],
+        bullets: [
+          "SPF (Sender Policy Framework): a TXT record listing the servers allowed to send email for your domain.",
+          "DKIM (DomainKeys Identified Mail): a public key published in DNS; your sending service signs each message with the matching private key so receivers can verify it was not altered or forged.",
+          "DMARC (Domain-based Message Authentication, Reporting and Conformance): a policy telling receivers what to do if SPF or DKIM checks fail—monitor (p=none), send to spam (p=quarantine), or reject—and where to send reports.",
+        ],
+        callout: {
+          title: "Roll out DMARC gradually",
+          text: "Start with p=none and reporting enabled, confirm all your legitimate senders (website, invoicing tool, newsletter platform, Google Workspace or Microsoft 365) pass, then tighten the policy. Jumping straight to reject can block your own emails.",
+        },
+      },
+      {
+        heading: "Sending Transactional Email With an API Like Resend",
+        paragraphs: [
+          "Services such as Resend, Postmark, Amazon SES, and SendGrid are built for application email. They give you an API to send from your code and provide the exact SPF and DKIM records to add for your domain. Resend, for example, walks you through verifying a domain by adding its DNS records and shows the status of each one.",
+        ],
+        bullets: [
+          "Verify a sending subdomain and add the provider's SPF and DKIM records.",
+          "Use a real From address on your domain and a monitored Reply-To so customers can respond.",
+          "Send transactional emails from server-side code only, keeping API keys out of the browser.",
+          "Use templates with plain-text alternatives, and keep transactional emails free of heavy marketing content.",
+          "Log delivery events (delivered, bounced, complained) via webhooks so failures are visible, and retry safely when the API is temporarily unavailable.",
+        ],
+      },
+      {
+        heading: "Testing Before You Launch",
+        paragraphs: [
+          "Send test messages to Gmail and Outlook accounts and open the message headers: you want to see SPF, DKIM, and DMARC all marked as passing. We include this check in every website and web app launch, alongside testing every form end to end, so the first real enquiry does not disappear.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Why do my contact form emails go to spam?",
+        a: "Usually because they are sent without proper authentication—no SPF, DKIM, or DMARC—or from a server with poor reputation. Sending through a transactional email service with verified DNS records typically solves it.",
+      },
+      {
+        q: "Do I need DMARC if I only send a few emails?",
+        a: "Gmail and Yahoo's strictest rules target bulk senders, but DMARC is cheap to set up and helps protect your domain from being spoofed in phishing emails, so it is worth having for any business.",
+      },
+      {
+        q: "Can I keep using Google Workspace or Microsoft 365 for my team's mailboxes?",
+        a: "Yes. Your team mailboxes and your website's transactional sender can coexist—the SPF record lists both, and each service signs mail with its own DKIM key.",
+      },
+    ],
+    relatedServices: ["workflow-automation", "ai-website-dev", "ai-product-dev"],
+    tags: ["Transactional Email", "SPF", "DKIM", "DMARC", "Resend", "Email Deliverability"],
+  },
 ];
 
 export const getBlogBySlug = (slug: string) =>
