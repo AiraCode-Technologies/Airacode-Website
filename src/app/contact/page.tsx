@@ -161,7 +161,7 @@ export default function ContactPage() {
 
       <main className="relative z-10 flex-1 w-full">
         <StageHero
-          seed={6}
+          variant="radar"
           title="Tell us what you'd like to build."
           intro="A developer, not a salesperson, reads every message and replies within one business day."
         />

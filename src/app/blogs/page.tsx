@@ -66,7 +66,7 @@ export default function BlogsPage() {
 
       <main className="relative z-10 flex-1 w-full">
         <StageHero
-          seed={7}
+          variant="ripple"
           title="Notes from building real software."
           intro="Practical guides on AI agents, automation, private AI hosting and web performance, plus how we built Sawari."
         />

@@ -9,7 +9,7 @@ interface ThemeToggleProps {
 }
 
 export default function ThemeToggle({ className = "", showLabel = false }: ThemeToggleProps) {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const [mounted, setMounted] = useState(false);
 
   const applyTheme = useCallback((dark: boolean) => {
@@ -38,7 +38,7 @@ export default function ThemeToggle({ className = "", showLabel = false }: Theme
 
     // Initial check from localStorage or prefers-color-scheme
     const stored = localStorage.getItem("theme");
-    const initialDark = stored === "dark"; // light is the default
+    const initialDark = stored !== "light"; // dark is the default
     applyTheme(initialDark);
 
     // Watch for class attribute mutations on <html>

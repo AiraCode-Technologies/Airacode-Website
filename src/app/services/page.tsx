@@ -61,7 +61,7 @@ export default function ServicesPage() {
 
       <main className="relative z-10 flex-1 w-full">
         <StageHero
-          seed={2}
+          variant="constellation"
           title="Four things we build, end to end."
           intro="Websites, web apps, AI features and real-time 3D. Each starts with a free call and a fixed quote, and you own everything we make."
         >
