@@ -157,7 +157,7 @@ export default async function BlogArticlePage({
               <span className="text-[#6b7280] dark:text-[#9ca3af]">• By {post.author}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1e2530] dark:text-[#f3f4f6] leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.04em] text-[#1e2530] dark:text-[#f3f4f6] leading-[1.12]">
               {post.title}
             </h1>
 

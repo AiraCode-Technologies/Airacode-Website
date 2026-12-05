@@ -63,9 +63,9 @@ export default function ProductsPage() {
         {/* ================= SECTION 01: HERO ================= */}
         <section className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-18 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 w-full">
           <div className="w-full max-w-[1800px] mx-auto text-center space-y-5">
-            <h1 className="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-bold text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
+            <h1 className="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-semibold text-[#1e2530] dark:text-[#f3f4f6] tracking-[-0.04em] leading-[1.05]">
               Our{" "}
-              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
+              <span className="text-glow-ink">
                 products
               </span>
             </h1>
@@ -123,7 +123,7 @@ export default function ProductsPage() {
           <div className="clay-card p-8 sm:p-12 text-center space-y-4 max-w-3xl mx-auto">
             <h2 className="text-3xl sm:text-5xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">
               Want something like this{" "}
-              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
+              <span className="text-glow-ink">
                 built?
               </span>
             </h2>

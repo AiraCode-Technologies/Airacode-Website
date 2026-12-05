@@ -2,6 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
@@ -59,6 +60,7 @@ body {
   color: var(--clay-text-primary);
 }
 
+@layer components {
 /* =========================================================================
    SURFACE SYSTEM (flat cards, quiet shadows — class names kept for reuse)
    ========================================================================= */
@@ -173,6 +175,8 @@ body {
   outline-offset: 2px;
 }
 
+}
+
 /* =========================================================================
    MOTION (kept subtle; disabled for reduced-motion users)
    ========================================================================= */
@@ -218,3 +222,96 @@ body {
 
 .dark ::-webkit-scrollbar-thumb { background: #30363d; }
 .dark ::-webkit-scrollbar-thumb:hover { background: #484f58; }
+
+/* =========================================================================
+   MODERN LAYER: reveal on scroll, card spotlight, eyebrows, marquee, glow
+   ========================================================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+.reveal [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+.reveal.is-in [data-stagger] > * { opacity: 1; transform: none; }
+
+/* Cursor spotlight on cards */
+@layer components { .clay-card { position: relative; isolation: isolate; } }
+.clay-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(207, 61, 29, 0.07), transparent 60%);
+}
+.clay-card:hover::before { opacity: 1; }
+.dark .clay-card::before {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 92, 0.1), transparent 60%);
+}
+
+/* Mono section labels, e.g. "01 / What we do" */
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cf3d1d;
+}
+.dark .eyebrow { color: #ff7a5c; }
+
+/* Warm gradient text for one phrase per page */
+.text-glow {
+  background: linear-gradient(92deg, #ff6a3d 0%, #ff9a5a 45%, #ffc48a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-glow-ink {
+  background: linear-gradient(92deg, #cf3d1d 0%, #e8692e 60%, #f08a3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .text-glow-ink {
+  background: linear-gradient(92deg, #ff6a3d 0%, #ff9a5a 45%, #ffc48a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Infinite marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Slowly drifting glow behind dark panels */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+}
+.glow-blob { animation: drift 14s ease-in-out infinite; filter: blur(80px); }
+
+/* Grain-free grid texture for dark panels */
+.dark-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal [data-stagger] > * { opacity: 1; transform: none; transition: none; }
+  .marquee-track, .glow-blob { animation: none; }
+}

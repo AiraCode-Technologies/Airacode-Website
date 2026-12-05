@@ -147,9 +147,9 @@ export default function AboutPage() {
               />
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.08]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#1e2530] dark:text-[#f3f4f6] tracking-[-0.04em] leading-[1.08]">
               A small studio{" "}
-              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">that ships.</span>
+              <span className="text-glow-ink">that ships.</span>
             </h1>
 
             <div className="text-lg text-[#4b5563] dark:text-[#9ca3af] max-w-2xl mx-auto leading-relaxed space-y-4">
@@ -252,7 +252,7 @@ export default function AboutPage() {
             <CalendarClock className="w-8 h-8 text-[#cf3d1d] mx-auto" />
             <h2 className="text-3xl sm:text-5xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">
               Let&apos;s{" "}
-              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
+              <span className="text-glow-ink">
                 talk
               </span>
             </h2>

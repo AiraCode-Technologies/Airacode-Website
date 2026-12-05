@@ -16,10 +16,10 @@ export default function SectionHeader({
   return (
     <div className={`w-full max-w-3xl mb-8 sm:mb-12 ${centered ? "mx-auto text-center" : "text-left"}`}>
       {/* 1 or 2 Word Headline */}
-      <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1e2530] dark:text-[#f3f4f6]">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#1e2530] dark:text-[#f3f4f6]">
         {title}{" "}
         {highlightedWord && (
-          <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
+          <span className="text-glow-ink">
             {highlightedWord}
           </span>
         )}

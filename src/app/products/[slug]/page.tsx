@@ -93,7 +93,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <span className="font-semibold text-[#cf3d1d] px-3 py-1 rounded-full bg-[#cf3d1d]/10">{p.category}</span>
               <span className="font-semibold text-[#059669] px-3 py-1 rounded-full bg-[#059669]/10">Live</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1e2530] dark:text-[#f3f4f6] leading-[1.1]">{p.name}</h1>
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.04em] text-[#1e2530] dark:text-[#f3f4f6] leading-[1.1]">{p.name}</h1>
             <p className="text-lg sm:text-xl font-semibold text-[#1e2530] dark:text-[#f3f4f6]">{p.tagline}</p>
             <p className="text-base sm:text-lg text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{p.summary}</p>
             <a href={p.liveUrl} target="_blank" rel="noopener" className="clay-btn clay-btn-coral px-7 py-3.5 text-base font-bold inline-flex">

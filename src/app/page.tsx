@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, MessageSquare, FileText, Hammer, Rocket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe, Sparkles, Bot, Cpu } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
-import SiteBackground from "@/components/SiteBackground";
-import SectionHeader from "@/components/SectionHeader";
-import ServicesGrid from "@/components/ServicesGrid";
+import HeroScene from "@/components/HeroScene";
 import { products } from "@/data/products";
+import { servicesData } from "@/data/servicesData";
 
 export const metadata: Metadata = {
   alternates: {
@@ -16,209 +15,286 @@ export const metadata: Metadata = {
 };
 
 const sawari = products[0];
+const icons: Record<string, React.ElementType> = { Globe, Sparkles, Bot, Cpu };
+
+const marquee = [
+  "Websites", "Web apps", "MVPs", "AI features", "Automation", "3D & WebGL", "Simulators",
+  "Next.js", "React", "TypeScript", "Three.js", "Node.js", "PostgreSQL", "Vercel",
+];
 
 const steps = [
-  { icon: MessageSquare, title: "Free call", desc: "30 minutes to understand what you need and whether we're the right fit." },
-  { icon: FileText, title: "Plan & fixed quote", desc: "A short written plan: what we'll build, what we won't, the price and the timeline." },
-  { icon: Hammer, title: "Build in small steps", desc: "A working demo every week, so you see progress and can change course early." },
-  { icon: Rocket, title: "Launch & hand over", desc: "Launched in your own accounts, with the code and notes handed over to you." },
+  { title: "Free call", desc: "30 minutes to understand what you need, and whether we're the right fit. If we're not, we'll say so." },
+  { title: "Plan & fixed quote", desc: "A short written plan: what we'll build, what we won't, the timeline and one fixed price." },
+  { title: "Build in small steps", desc: "A working demo every week, so you see real progress and can change course early." },
+  { title: "Launch & hand over", desc: "Launched in your own accounts, with the code, logins and notes handed over to you." },
 ];
 
 const reasons = [
-  { title: "You talk to the people building it", desc: "No account managers in between. The person on your call is the person writing the code." },
-  { title: "We build and run our own products", desc: "Sawari is live and used every day. We know what it takes to ship and keep something running." },
-  { title: "Honest about what's possible", desc: "If AI, a 3D scene or a new app isn't the right answer for you, we'll say so before you spend anything." },
-  { title: "No lock-in", desc: "You own the code, the domain and the hosting accounts. Any developer can pick it up after us." },
+  { k: "Direct", title: "You talk to the people building it", desc: "No account managers in between. The person on your call writes the code." },
+  { k: "Proven", title: "We build and run our own products", desc: "Sawari is live and used every day. We know what it takes to ship and keep it running." },
+  { k: "Honest", title: "Straight answers", desc: "If AI, 3D or a new app isn't the right answer for you, we'll tell you before you spend anything." },
+  { k: "Yours", title: "No lock-in", desc: "You own the code, domain and hosting. Any developer can pick it up after us." },
 ];
+
+const pad = "px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20";
+
+function Heading({ n, label, title, children }: { n: string; label: string; title: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 sm:mb-14">
+      <div className="max-w-2xl space-y-4">
+        <p className="eyebrow">
+          {n} / {label}
+        </p>
+        <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#1e2530] dark:text-[#f3f4f6]">
+          {title}
+        </h2>
+      </div>
+      {children}
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
       <CinematicScrollTracker />
-      <SiteBackground />
       <Navbar />
 
       <main className="relative z-10 flex-1 w-full">
-        {/* ================= HERO ================= */}
-        <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-12 pb-16 sm:pt-16 sm:pb-20 w-full">
-          <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-            <div className="space-y-6">
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#4b5563] dark:text-[#9ca3af]">
-                <span className="w-2 h-2 rounded-full bg-[#059669]" />
-                A small software studio
-              </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1e2530] dark:text-[#f3f4f6] leading-[1.08]">
-                Websites, web apps and AI,{" "}
-                <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">built with care.</span>
-              </h1>
-              <p className="text-lg text-[#4b5563] dark:text-[#9ca3af] leading-relaxed max-w-xl">
-                We build our own products and we build for businesses. Our first product, Sawari, is a free 3D
-                driving simulator on real Hyderabad roads. We bring the same care to your website, app or AI feature.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                <Link href="/contact" className="clay-btn clay-btn-coral px-6 py-3 text-base">
-                  <span>Book a free call</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link href={`/products/${sawari.slug}`} className="clay-btn clay-btn-white px-6 py-3 text-base">
-                  <span>See what we&apos;ve built</span>
-                </Link>
+        {/* ================= HERO: a live 3D scene ================= */}
+        <section className="px-3 sm:px-6 pt-4 w-full">
+          <div data-no-reveal className="relative mx-auto max-w-[1400px] min-h-[640px] h-[calc(100svh-6rem)] max-h-[900px] rounded-[28px] overflow-hidden bg-[#0a0c11] dark:ring-1 dark:ring-white/10 text-white isolate">
+            <HeroScene className="absolute inset-0 -z-10" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(10,12,17,0)_0%,rgba(10,12,17,0.2)_60%,#0a0c11_100%)]" />
+            <div aria-hidden className="absolute inset-y-0 left-0 w-full md:w-[65%] -z-10 bg-gradient-to-r from-[#0a0c11]/95 via-[#0a0c11]/80 to-transparent" />
+            <div aria-hidden className="glow-blob absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-[#ff5a36]/25 -z-10" />
+
+            <div className="relative h-full flex flex-col justify-between p-6 sm:p-10 lg:p-14">
+              <div />
+              <div className="max-w-2xl space-y-7">
+                <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 backdrop-blur px-3 py-1.5 text-xs font-mono tracking-wide text-white/80">
+                  <span className="relative flex w-2 h-2">
+                    <span className="absolute inset-0 rounded-full bg-[#34d399] animate-ping opacity-60" />
+                    <span className="relative w-2 h-2 rounded-full bg-[#34d399]" />
+                  </span>
+                  Software studio · Taking on new projects
+                </p>
+                <h1 className="text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl font-semibold tracking-[-0.04em]">
+                  Software people
+                  <br />
+                  <span className="text-glow">actually use.</span>
+                </h1>
+                <p className="text-base sm:text-lg text-white/70 leading-relaxed max-w-xl">
+                  We build websites, web apps, AI features and real-time 3D. Our first product, Sawari, puts real
+                  Hyderabad roads in your browser. We bring the same craft to your project.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Link href="/contact" className="clay-btn clay-btn-coral px-6 py-3 text-base">
+                    <span>Book a free call</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href={`/products/${sawari.slug}`}
+                    className="clay-btn px-6 py-3 text-base text-white border-white/20! bg-white/5 hover:bg-white/10 backdrop-blur"
+                  >
+                    <span>See what we&apos;ve built</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="mt-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 text-xs font-mono text-white/50">
+                <p className="max-w-xs">This city is rendered live in your browser with Three.js. Move your cursor to look around.</p>
+                <a
+                  href={sawari.liveUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="group inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur px-4 py-3 text-white/80 hover:bg-white/10 transition-colors"
+                >
+                  <span className="text-[#34d399]">● Live</span>
+                  <span className="text-white font-sans text-sm font-semibold">{sawari.name}</span>
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
               </div>
             </div>
-
-            <a href={sawari.liveUrl} target="_blank" rel="noopener" className="clay-card overflow-hidden block group">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={sawari.image} alt={sawari.imageAlt} width={1600} height={900} className="w-full h-auto aspect-video object-cover" />
-              <div className="px-5 py-4 flex items-center justify-between gap-3 border-t border-[#1e2530]/10 dark:border-white/10">
-                <div>
-                  <span className="block text-xs font-semibold text-[#6b7280] dark:text-[#9ca3af]">Our first product · Live</span>
-                  <span className="block text-base font-bold text-[#1e2530] dark:text-[#f3f4f6]">{sawari.name}</span>
-                </div>
-                <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#cf3d1d] dark:text-[#ff7a5c] shrink-0">
-                  Try it <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </span>
-              </div>
-            </a>
           </div>
         </section>
 
-        {/* ================= PROMISES ================= */}
-        <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pb-16 w-full">
-          <dl className="max-w-[1200px] mx-auto grid grid-cols-2 md:grid-cols-4 border-y border-[#1e2530]/10 dark:border-white/10">
-            {[
-              ["Pricing", "Fixed quote, agreed up front"],
-              ["Ownership", "You own all the code"],
-              ["Progress", "A working demo every week"],
-              ["Replies", "Within one business day"],
-            ].map(([k, v], i) => (
-              <div
-                key={k}
-                className={`py-5 px-4 ${i % 2 ? "border-l" : ""} ${i === 2 ? "md:border-l" : ""} ${i > 1 ? "border-t md:border-t-0" : ""} border-[#1e2530]/10 dark:border-white/10`}
-              >
-                <dt className="text-xs font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">{k}</dt>
-                <dd className="mt-1 text-sm sm:text-base font-semibold text-[#1e2530] dark:text-[#f3f4f6]">{v}</dd>
-              </div>
-            ))}
-          </dl>
+        {/* ================= MARQUEE ================= */}
+        <section className="py-10 sm:py-12 w-full" aria-label="What we work with">
+          <div className="marquee overflow-hidden">
+            <div className="marquee-track">
+              {[...marquee, ...marquee].map((m, i) => (
+                <span key={i} className="flex items-center gap-8 pr-8 text-lg sm:text-2xl font-semibold tracking-tight text-[#1e2530]/35 dark:text-white/30 whitespace-nowrap">
+                  {m}
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#cf3d1d]/60" />
+                </span>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* ================= SERVICES ================= */}
-        <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 sm:py-20 w-full">
+        <section className={`${pad} py-14 sm:py-20 w-full`}>
           <div className="max-w-[1200px] mx-auto">
-            <SectionHeader
-              title="What we"
-              highlightedWord="do"
-              subtitle="Four things we do well, each with a fixed quote and code you own."
-            />
-            <ServicesGrid />
+            <Heading n="01" label="What we do" title={<>Four things we do well, <span className="text-glow-ink">end to end.</span></>}>
+              <Link href="/services" className="clay-btn clay-btn-white px-5 py-2.5 text-sm self-start md:self-auto">
+                <span>All services</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </Heading>
+            <div data-stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {servicesData.map((s, i) => {
+                const Icon = icons[s.iconName] ?? Bot;
+                return (
+                  <Link key={s.id} href={`/services#${s.id}`} className="clay-card p-6 flex flex-col gap-4 min-h-[300px] group">
+                    <div className="flex items-center justify-between">
+                      <span className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#cf3d1d]/10 text-[#cf3d1d] dark:text-[#ff7a5c]">
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      <span className="font-mono text-xs text-[#9ca3af]">0{i + 1}</span>
+                    </div>
+                    <h3 className="text-xl font-semibold tracking-tight text-[#1e2530] dark:text-[#f3f4f6]">{s.title}</h3>
+                    <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{s.description}</p>
+                    <div className="mt-auto flex flex-wrap gap-1.5">
+                      {s.techStack.slice(0, 3).map((t) => (
+                        <span key={t} className="font-mono text-[11px] px-2 py-0.5 rounded-md border border-[#1e2530]/10 dark:border-white/10 text-[#6b7280] dark:text-[#9ca3af]">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="text-sm font-semibold text-[#cf3d1d] dark:text-[#ff7a5c] inline-flex items-center gap-1">
+                      What&apos;s included <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </section>
 
-        {/* ================= OUR PRODUCT ================= */}
-        <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 sm:py-20 border-t border-[#1e2530]/10 dark:border-white/10 w-full">
-          <div className="max-w-[1200px] mx-auto space-y-10">
-            <SectionHeader
-              title="Our"
-              highlightedWord="products"
-              subtitle="We build and run our own software. It's the best proof of how we work."
-            />
-            {products.map((p) => (
-              <article key={p.id} className="clay-card overflow-hidden grid grid-cols-1 lg:grid-cols-2">
-                <Link href={`/products/${p.slug}`} className="block bg-[#1e2530]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt={p.imageAlt} width={1600} height={900} loading="lazy" className="w-full h-full object-cover aspect-video lg:aspect-auto" />
-                </Link>
-                <div className="p-6 sm:p-8 flex flex-col gap-3">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                    <span className="text-[#cf3d1d] dark:text-[#ff7a5c] px-2.5 py-1 rounded-full bg-[#cf3d1d]/10">{p.category}</span>
-                    <span className="text-[#059669] px-2.5 py-1 rounded-full bg-[#059669]/10">Live</span>
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[#1e2530] dark:text-[#f3f4f6] leading-snug">{p.name}</h3>
-                  <p className="text-base text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{p.summary}</p>
-                  <ul className="grid grid-cols-3 gap-2.5 pt-1">
-                    {p.facts.map((f) => (
-                      <li key={f.label} className="p-3 rounded-xl bg-[#1e2530]/[0.04] dark:bg-white/5 text-center">
-                        <span className="block text-xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">{f.value}</span>
-                        <span className="block text-xs text-[#6b7280] dark:text-[#9ca3af]">{f.label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="flex flex-col sm:flex-row gap-3 pt-2 mt-auto">
-                    <a href={p.liveUrl} target="_blank" rel="noopener" className="clay-btn clay-btn-coral px-5 py-2.5 text-sm">
-                      <span>{p.liveLabel}</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
-                    <Link href={`/products/${p.slug}`} className="clay-btn clay-btn-white px-5 py-2.5 text-sm">
-                      <span>How we built it</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
+        {/* ================= PRODUCT ================= */}
+        <section className={`${pad} py-14 sm:py-20 w-full`}>
+          <div className="max-w-[1200px] mx-auto">
+            <Heading n="02" label="What we've built" title={<>Our first product is <span className="text-glow-ink">live today.</span></>}>
+              <Link href="/products" className="clay-btn clay-btn-white px-5 py-2.5 text-sm self-start md:self-auto">
+                <span>All products</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </Heading>
+
+            <article className="relative rounded-[28px] overflow-hidden bg-[#0a0c11] dark:ring-1 dark:ring-white/10 text-white grid grid-cols-1 lg:grid-cols-5 isolate">
+              <div aria-hidden className="glow-blob absolute -bottom-40 -right-20 w-[480px] h-[480px] rounded-full bg-[#ff5a36]/20 -z-10" />
+              <Link href={`/products/${sawari.slug}`} className="lg:col-span-3 block overflow-hidden group">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={sawari.image}
+                  alt={sawari.imageAlt}
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                  className="w-full h-full object-cover aspect-video lg:aspect-auto transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </Link>
+              <div className="lg:col-span-2 p-7 sm:p-10 flex flex-col gap-5">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                  <span className="text-[#34d399]">● Live</span>
+                  <span className="text-white/40">/</span>
+                  <span className="text-white/60">{sawari.category}</span>
                 </div>
-              </article>
-            ))}
-            <p className="text-center text-sm text-[#6b7280] dark:text-[#9ca3af]">More products are on the way.</p>
+                <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">{sawari.name}</h3>
+                <p className="text-base text-white/65 leading-relaxed">{sawari.summary}</p>
+                <dl className="grid grid-cols-3 border-y border-white/10 divide-x divide-white/10">
+                  {sawari.facts.map((f) => (
+                    <div key={f.label} className="py-4 px-3 first:pl-0 flex flex-col-reverse">
+                      <dt className="text-xs text-white/50 mt-1">{f.label}</dt>
+                      <dd className="text-3xl font-semibold tracking-tight">{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="flex flex-col sm:flex-row gap-3 mt-auto">
+                  <a href={sawari.liveUrl} target="_blank" rel="noopener" className="clay-btn clay-btn-coral px-5 py-2.5 text-sm">
+                    <span>{sawari.liveLabel}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                  <Link href={`/products/${sawari.slug}`} className="clay-btn px-5 py-2.5 text-sm text-white border-white/20! bg-white/5 hover:bg-white/10">
+                    <span>How we built it</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+            <p className="mt-5 text-sm font-mono text-[#6b7280] dark:text-[#9ca3af]">More products are on the way.</p>
           </div>
         </section>
 
         {/* ================= HOW WE WORK ================= */}
-        <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 sm:py-20 border-t border-[#1e2530]/10 dark:border-white/10 w-full">
-          <div className="max-w-[1200px] mx-auto">
-            <SectionHeader
-              title="How we"
-              highlightedWord="work"
-              subtitle="Simple, predictable and in writing. No surprises on scope or price."
-            />
-            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <section className={`${pad} py-14 sm:py-20 w-full`}>
+          <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+            <div className="lg:col-span-5 lg:sticky lg:top-28 self-start space-y-5">
+              <p className="eyebrow">03 / How we work</p>
+              <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#1e2530] dark:text-[#f3f4f6]">
+                Simple, predictable, <span className="text-glow-ink">in writing.</span>
+              </h2>
+              <p className="text-base text-[#4b5563] dark:text-[#9ca3af] leading-relaxed max-w-md">
+                No surprises on scope or price. You always know what&apos;s being built, what it costs and when you&apos;ll see it.
+              </p>
+              <Link href="/solutions" className="clay-btn clay-btn-white px-5 py-2.5 text-sm">
+                <span>The full process</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+            <ol data-stagger className="lg:col-span-7 relative space-y-4 before:absolute before:left-[27px] before:top-6 before:bottom-6 before:w-px before:bg-gradient-to-b before:from-[#cf3d1d] before:via-[#cf3d1d]/40 before:to-transparent">
               {steps.map((s, i) => (
-                <li key={s.title} className="clay-card p-6 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#cf3d1d]/10 text-[#cf3d1d] dark:text-[#ff7a5c]">
-                      <s.icon className="w-5 h-5" />
-                    </span>
-                    <span className="text-sm font-semibold text-[#9ca3af]">Step {i + 1}</span>
+                <li key={s.title} className="relative flex gap-5">
+                  <span className="relative z-10 w-14 h-14 shrink-0 rounded-2xl bg-[var(--clay-bg)] border border-[#1e2530]/10 dark:border-white/10 flex items-center justify-center font-mono text-sm text-[#cf3d1d] dark:text-[#ff7a5c]">
+                    0{i + 1}
+                  </span>
+                  <div className="clay-card flex-1 p-6">
+                    <h3 className="text-lg font-semibold text-[#1e2530] dark:text-[#f3f4f6]">{s.title}</h3>
+                    <p className="mt-1.5 text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{s.desc}</p>
                   </div>
-                  <h3 className="text-lg font-bold text-[#1e2530] dark:text-[#f3f4f6]">{s.title}</h3>
-                  <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{s.desc}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* ================= WHY A SMALL STUDIO ================= */}
-        <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 sm:py-20 border-t border-[#1e2530]/10 dark:border-white/10 w-full">
-          <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-10">
-            <div className="space-y-3">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1e2530] dark:text-[#f3f4f6]">
-                Why work with a <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">small studio</span>
-              </h2>
-              <p className="text-base text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">
-                We&apos;re new, and we&apos;re upfront about it. Here&apos;s what you get in return.
-              </p>
-            </div>
-            <ul className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
+        {/* ================= WHY US ================= */}
+        <section className={`${pad} py-14 sm:py-20 w-full`}>
+          <div className="max-w-[1200px] mx-auto">
+            <Heading n="04" label="Why a small studio" title={<>We&apos;re new, and <span className="text-glow-ink">upfront about it.</span></>} />
+            <div data-stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {reasons.map((r) => (
-                <li key={r.title} className="space-y-1.5 border-l-2 border-[#cf3d1d] pl-4">
-                  <h3 className="text-base font-bold text-[#1e2530] dark:text-[#f3f4f6]">{r.title}</h3>
+                <div key={r.title} className="clay-card p-6 space-y-3">
+                  <p className="font-mono text-xs uppercase tracking-widest text-[#9ca3af]">{r.k}</p>
+                  <h3 className="text-lg font-semibold tracking-tight text-[#1e2530] dark:text-[#f3f4f6]">{r.title}</h3>
                   <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{r.desc}</p>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
 
         {/* ================= CTA ================= */}
-        <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 sm:py-20 w-full">
-          <div className="max-w-[1200px] mx-auto rounded-2xl bg-[#1e2530] dark:bg-[#161b22] dark:border dark:border-white/10 px-6 py-12 sm:px-12 sm:py-16 text-center space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Have something in mind?</h2>
-            <p className="text-base text-white/70 max-w-xl mx-auto">
+        <section className={`${pad} py-14 sm:py-20 w-full`}>
+          <div className="relative max-w-[1200px] mx-auto rounded-[28px] overflow-hidden bg-[#0a0c11] dark:ring-1 dark:ring-white/10 text-white px-6 py-16 sm:px-14 sm:py-24 text-center isolate">
+            <div aria-hidden className="absolute inset-0 dark-grid -z-10 [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_75%)]" />
+            <div aria-hidden className="glow-blob absolute left-1/2 top-full -translate-x-1/2 -translate-y-1/2 w-[640px] h-[420px] rounded-full bg-[#ff5a36]/35 -z-10" />
+            <p className="eyebrow text-[#ff9a5a]!">Let&apos;s build something</p>
+            <h2 className="mt-5 text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.02]">
+              Have an idea? <span className="text-glow">Let&apos;s talk.</span>
+            </h2>
+            <p className="mt-5 text-base sm:text-lg text-white/65 max-w-xl mx-auto">
               Tell us what you&apos;d like to build. We reply within one business day, and the first call is free.
             </p>
-            <div className="pt-3">
+            <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/contact" className="clay-btn clay-btn-coral px-7 py-3 text-base">
                 <span>Book a free call</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
+              <a href="mailto:contact@airacode.online" className="clay-btn px-7 py-3 text-base text-white border-white/20! bg-white/5 hover:bg-white/10">
+                contact@airacode.online
+              </a>
             </div>
           </div>
         </section>

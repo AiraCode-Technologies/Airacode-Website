@@ -75,9 +75,9 @@ export default function BlogsPage() {
               <span>Engineering Notes &amp; Field Guides</span>
             </div>
 
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-7xl font-bold text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-7xl font-semibold text-[#1e2530] dark:text-[#f3f4f6] tracking-[-0.04em] leading-[1.05]">
               Our{" "}
-              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
+              <span className="text-glow-ink">
                 blogs
               </span>
             </h1>
@@ -100,7 +100,7 @@ export default function BlogsPage() {
           <div className="clay-card p-8 sm:p-12 text-center space-y-4 max-w-3xl mx-auto">
             <h2 className="text-3xl sm:text-5xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">
               Want to apply{" "}
-              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
+              <span className="text-glow-ink">
                 these ideas?
               </span>
             </h2>

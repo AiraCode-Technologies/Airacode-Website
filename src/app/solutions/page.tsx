@@ -110,8 +110,8 @@ export default function HowWeWorkPage() {
         {/* ================= HERO ================= */}
         <section className="pt-12 pb-14 sm:pt-16 sm:pb-16 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 w-full">
           <div className="max-w-3xl mx-auto text-center space-y-5">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1e2530] dark:text-[#f3f4f6] leading-[1.08]">
-              How we <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">work</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.04em] text-[#1e2530] dark:text-[#f3f4f6] leading-[1.08]">
+              How we <span className="text-glow-ink">work</span>
             </h1>
             <p className="text-lg text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">
               Simple, predictable and written down. Here&apos;s exactly what happens from the first call to launch.
@@ -141,7 +141,7 @@ export default function HowWeWorkPage() {
           <div className="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             <div className="space-y-3">
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1e2530] dark:text-[#f3f4f6]">
-                What&apos;s in <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">your quote</span>
+                What&apos;s in <span className="text-glow-ink">your quote</span>
               </h2>
               <p className="text-base text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">
                 Every project gets a written plan before any work starts, so you know exactly what you&apos;re paying for.
