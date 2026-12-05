@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "AIRACODE | Software studio: websites, web apps & AI",
     short_name: "AIRACODE",
     description:
-      "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and AI features for businesses.",
+      "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and custom AI agents for businesses.",
     start_url: "/",
     display: "standalone",
     background_color: "#faf8f4",

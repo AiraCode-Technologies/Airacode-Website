@@ -16,7 +16,7 @@ import { servicesData } from "@/data/servicesData";
 export const metadata: Metadata = {
   title: "Services: Websites, Web Apps, AI & 3D",
   description:
-    "Websites for businesses, web apps and MVPs, AI features and automation, and 3D interactive web: what each includes, with a fixed quote after a free call.",
+    "Websites for businesses, web apps and MVPs, custom AI agents and automation, and 3D interactive web: what each includes, with a fixed quote after a free call.",
   alternates: {
     canonical: "/services",
   },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Services | AIRACODE",
     description:
-      "Websites, web apps and MVPs, AI features and automation, and 3D interactive web.",
+      "Websites, web apps and MVPs, custom AI agents and automation, and 3D interactive web.",
   },
 };
 
@@ -65,7 +65,7 @@ export default function ServicesPage() {
         <StageHero
           variant="constellation"
           title="Four things we build, end to end."
-          intro="Websites, web apps, AI features and real-time 3D. Each starts with a free call and a fixed quote, and you own everything we make."
+          intro="Websites, web apps, custom AI agents and real-time 3D. Each starts with a free call and a fixed quote, and you own everything we make."
         >
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <Link href="/contact" className="clay-btn clay-btn-coral px-6 py-3 text-base">
@@ -157,7 +157,7 @@ export default function ServicesPage() {
                         className="group flex items-center gap-2.5 rounded-xl border border-[#1e2530]/10 dark:border-white/10 px-3 py-2.5 text-sm text-[#1e2530] dark:text-[#e5e7eb] hover:border-[#1e2530]/25 dark:hover:border-white/25 transition-colors"
                       >
                         <ToolLogo name={t} className="w-5 h-5 shrink-0" />
-                        <span className="truncate">{t}</span>
+                        <span className="leading-tight">{t}</span>
                       </li>
                     ))}
                   </ul>

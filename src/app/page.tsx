@@ -22,8 +22,8 @@ const sawari = products[0];
 const icons: Record<string, React.ElementType> = { Globe, Sparkles, Bot, Cpu };
 
 const marquee = [
-  "Claude", "Cursor", "Next.js", "React", "TypeScript", "Three.js", "Tailwind CSS", "Node.js", "PostgreSQL",
-  "Supabase", "Vercel", "Cloudflare", "Stripe", "Razorpay", "Resend", "Figma", "GitHub", "Vite",
+  "Claude", "Codex", "Cursor", "Next.js", "React", "TypeScript", "Three.js", "Tailwind CSS", "Node.js", "PostgreSQL",
+  "Supabase", "AWS", "Vercel", "Stripe", "Razorpay", "Resend", "Telegram", "Figma", "GitHub", "Vite",
 ];
 
 const steps = [
@@ -124,7 +124,7 @@ export default function HomePage() {
                   <span className="text-glow">actually use.</span>
                 </h1>
                 <p className="text-base sm:text-lg text-white/70 leading-relaxed max-w-xl">
-                  We build websites, web apps, AI features and real-time 3D. Our first product, Sawari, puts real
+                  We build websites, web apps, custom AI agents and real-time 3D. Our first product, Sawari, puts real
                   Hyderabad roads in your browser. We bring the same craft to your project.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">

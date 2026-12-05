@@ -46,8 +46,8 @@ Fast, phone-first websites with contact forms, SEO basics, analytics and editabl
 ### 3.2 Web apps & MVPs (`/services#ai-product-dev`)
 A focused first version of a web app (accounts, dashboards, data) with a weekly demo and hand-over notes. Stack: Next.js, React, TypeScript, Node.js, PostgreSQL, Vercel.
 
-### 3.3 AI features & automation (`/services#workflow-automation`)
-AI where it genuinely helps (answering common questions, chat over documents, sorting requests) plus automations between existing tools, with a person approving anything important. Stack: Claude, OpenAI, Python, Node.js, Resend, PostgreSQL.
+### 3.3 Custom AI agents & automation (`/services#workflow-automation`)
+Custom AI agents built for each business: they read the business's documents and data, use its tools (email over SMTP, Telegram, WhatsApp, Google apps) and handle routine work, with a person approving anything important; plus automations between existing tools. Stack: Claude, OpenAI, Python, Node.js, Telegram, SMTP email, PostgreSQL.
 
 ### 3.4 3D & interactive web (`/services#interactive-3d`)
 Real-time 3D in the browser that runs on phones: simulators, product viewers, maps in 3D. The work behind Sawari. Stack: Three.js, JavaScript, WebGL, OpenStreetMap, Vite.

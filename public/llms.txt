@@ -13,7 +13,7 @@
 ## Core Pages
 
 - [Home](https://www.airacode.online/): who we are, our product, services and how we work.
-- [Services](https://www.airacode.online/services): websites for businesses, web apps & MVPs, AI features & automation, 3D & interactive web.
+- [Services](https://www.airacode.online/services): websites for businesses, web apps & MVPs, custom AI agents & automation, 3D & interactive web.
 - [How we work](https://www.airacode.online/solutions): the five steps of a project, what a quote includes, and our principles.
 - [Products](https://www.airacode.online/products): products built and run by AIRACODE.
 - [Sawari · Drive Hyderabad](https://www.airacode.online/products/sawari): how and why we built Sawari.

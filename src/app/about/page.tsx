@@ -22,7 +22,7 @@ import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 export const metadata: Metadata = {
   title: "About Us: A Small Software Studio",
   description:
-    "AIRACODE is a small software studio. We build and run our own products, starting with Sawari, and build websites, web apps and AI features for businesses.",
+    "AIRACODE is a small software studio. We build and run our own products, starting with Sawari, and build websites, web apps and custom AI agents for businesses.",
   alternates: {
     canonical: "/about",
   },
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
 
 const team = [
   {
-    role: "AI features",
-    focus: "Used where they help",
-    desc: "Choosing the right model, connecting it to your content, and keeping a person in charge of anything important.",
+    role: "Custom AI agents",
+    focus: "Built for your business",
+    desc: "Agents that read your data, use your tools and handle routine work, with a person in charge of anything important.",
     icon: Bot,
   },
   {
@@ -142,7 +142,7 @@ export default function AboutPage() {
                 simulator on real Hyderabad roads, now live and free for anyone to use.
               </p>
               <p>
-                We&apos;re now taking on our first client projects: websites, web apps, AI features and 3D experiences,
+                We&apos;re now taking on our first client projects: websites, web apps, custom AI agents and 3D experiences,
                 built with the same care and handed over completely.
               </p>
             </div>
