@@ -19,7 +19,7 @@ export default function SocialIcons({ className = "" }: { className?: string }) 
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`AIRACODE on ${link.label}`}
-            className="clay-pill w-10 h-10 flex items-center justify-center text-[#4b5563] dark:text-[#9ca3af] hover:text-[#eb4a2d] dark:hover:text-[#eb4a2d] transition-colors"
+            className="clay-pill w-10 h-10 flex items-center justify-center text-[#4b5563] dark:text-[#9ca3af] hover:text-[#cf3d1d] dark:hover:text-[#cf3d1d] transition-colors"
           >
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden>
               <path d={paths[link.id]} />

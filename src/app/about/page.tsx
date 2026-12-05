@@ -20,16 +20,16 @@ import SectionHeader from "@/components/SectionHeader";
 import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "About Us — 4 Engineers, One Team",
+  title: "About Us: A Small Software Studio",
   description:
-    "AIRACODE is a team of four engineers who work as one: AI, full-stack, cloud and automation, together on every project.",
+    "AIRACODE is a small software studio. We build and run our own products, starting with Sawari, and build websites, web apps and AI features for businesses.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Us — 4 Engineers, One Team | AIRACODE",
+    title: "About Us: A Small Software Studio | AIRACODE",
     description:
-      "Four engineers working together as one team on AI, full-stack apps, cloud hosting and business automations.",
+      "A new software studio that builds and runs its own products, starting with Sawari, and builds for businesses.",
     url: "https://airacode.online/about",
     type: "website",
   },
@@ -37,57 +37,53 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Us | AIRACODE",
     description:
-      "Four engineers. One team. AI, websites, cloud and automations built in 1–4 months.",
+      "A new software studio that builds and runs its own products, starting with Sawari, and builds for businesses.",
   },
 };
 
 const team = [
   {
-    role: "AI Engineer",
-    focus: "AI agents & custom models",
-    desc: "Designs the AI: which model to use, how it reads your data, and how it stays accurate and safe.",
+    role: "AI features",
+    focus: "Used where they help",
+    desc: "Choosing the right model, connecting it to your content, and keeping a person in charge of anything important.",
     icon: Bot,
-    color: "bg-[#eb4a2d]",
   },
   {
-    role: "Full-Stack Engineer",
-    focus: "Websites & apps",
-    desc: "Builds what your customers and team actually use: fast websites, web apps and dashboards.",
+    role: "Websites & apps",
+    focus: "Fast on any phone",
+    desc: "What your customers and team actually use: fast websites, web apps and dashboards.",
     icon: Code2,
-    color: "bg-[#7c3aed]",
   },
   {
-    role: "Cloud Engineer",
-    focus: "Hosting, security & scale",
-    desc: "Keeps everything online, secure and affordable, and makes sure it grows with your traffic.",
+    role: "Hosting & email",
+    focus: "In your own accounts",
+    desc: "Reliable, affordable hosting and email delivery, set up in accounts you own.",
     icon: Cloud,
-    color: "bg-[#2563eb]",
   },
   {
-    role: "Automation Engineer",
-    focus: "Data & workflows",
-    desc: "Connects your tools and data so repetitive work runs on its own and numbers stay in one place.",
+    role: "3D & interactive",
+    focus: "Real-time, in the browser",
+    desc: "3D scenes and simulators that run smoothly on phones, like our driving simulator Sawari.",
     icon: Workflow,
-    color: "bg-[#059669]",
   },
 ];
 
 const howWeWork = [
   {
-    title: "One team, one plan",
-    desc: "All four of us plan your project together on day one, so the AI, the app, the hosting and the automations fit together from the start.",
+    title: "A written plan first",
+    desc: "A short plan and a fixed quote before any work starts, so everyone agrees on what's being built.",
   },
   {
     title: "You talk to the builders",
     desc: "No account managers in between. You get a shared chat with the engineers doing the work.",
   },
   {
-    title: "Progress every two weeks",
-    desc: "You see working software every two weeks and can change direction early, not at the end.",
+    title: "A demo every week",
+    desc: "You see working software every week and can change direction early, not at the end.",
   },
   {
-    title: "Done in 1–4 months",
-    desc: "Most projects launch in 1–4 months, never more than 16 weeks, with support after launch.",
+    title: "Small first versions",
+    desc: "We aim for a useful first version quickly, then improve it with real feedback.",
   },
 ];
 
@@ -99,12 +95,12 @@ const principles = [
   },
   {
     title: "Your data stays private",
-    desc: "We never use your data to train public AI, and AI can run inside your own cloud.",
+    desc: "Your data stays in your accounts, and we only use it to build what you asked for.",
     icon: ShieldCheck,
   },
   {
     title: "People stay in charge",
-    desc: "Our AI agents ask a person before doing anything important.",
+    desc: "Any AI we build asks a person before doing anything important.",
     icon: UserCheck,
   },
   {
@@ -140,7 +136,7 @@ export default function AboutPage() {
         {/* ================= SECTION 01: HERO ================= */}
         <section className="relative pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 w-full">
           <div className="w-full max-w-[1400px] mx-auto text-center space-y-6 sm:space-y-8">
-            <div className="relative mx-auto w-40 h-40 sm:w-56 sm:h-56 md:w-64 md:h-64">
+            <div className="relative mx-auto w-24 h-24 sm:w-28 sm:h-28">
               <Image
                 src="/logo.png"
                 alt="AIRACODE logo"
@@ -151,21 +147,24 @@ export default function AboutPage() {
               />
             </div>
 
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
-              Four engineers.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#eb4a2d] via-[#8b5cf6] to-[#3b82f6]">
-                One team.
-              </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.08]">
+              A small studio{" "}
+              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">that ships.</span>
             </h1>
 
-            <p className="text-base sm:text-xl md:text-2xl text-[#4b5563] dark:text-[#9ca3af] max-w-3xl mx-auto font-medium leading-relaxed">
-              AIRACODE is a small studio of four engineers who each bring a different skill, and work together on
-              every project, so your AI, app, hosting and automations come out as one system instead of four separate
-              pieces.
-            </p>
+            <div className="text-lg text-[#4b5563] dark:text-[#9ca3af] max-w-2xl mx-auto leading-relaxed space-y-4">
+              <p>
+                AIRACODE is a new software studio. We started by building our own product: Sawari, a free 3D driving
+                simulator on real Hyderabad roads, now live and free for anyone to use.
+              </p>
+              <p>
+                We&apos;re now taking on our first client projects: websites, web apps, AI features and 3D experiences,
+                built with the same care and handed over completely.
+              </p>
+            </div>
 
             <div className="pt-2 flex justify-center">
-              <Link href="/contact" className="clay-btn clay-btn-coral px-8 py-3.5 text-base font-black tracking-wide">
+              <Link href="/contact" className="clay-btn clay-btn-coral px-8 py-3.5 text-base font-bold tracking-wide">
                 <span>Work with us</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -177,9 +176,9 @@ export default function AboutPage() {
         <section className="relative py-14 sm:py-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 border-t border-[#ede9e0] dark:border-white/10 w-full">
           <div className="w-full max-w-[1400px] mx-auto space-y-10">
             <SectionHeader
-              title="Who we"
-              highlightedWord="are"
-              subtitle="Four specialists. Every project gets all four."
+              title="What we"
+              highlightedWord="bring"
+              subtitle="The skills behind Sawari, available for your project."
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
@@ -187,12 +186,12 @@ export default function AboutPage() {
                 const Icon = member.icon;
                 return (
                   <div key={member.role} className="clay-card p-6 sm:p-7 space-y-3">
-                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white ${member.color} shadow-sm`}>
+                    <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-[#cf3d1d]/10 text-[#cf3d1d] dark:text-[#ff7a5c]">
                       <Icon className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-black text-[#1e2530] dark:text-[#f3f4f6]">{member.role}</h3>
-                      <span className="text-xs font-semibold text-[#eb4a2d]">{member.focus}</span>
+                      <h3 className="text-lg font-bold text-[#1e2530] dark:text-[#f3f4f6]">{member.role}</h3>
+                      <span className="text-xs font-semibold text-[#cf3d1d]">{member.focus}</span>
                     </div>
                     <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{member.desc}</p>
                   </div>
@@ -206,16 +205,16 @@ export default function AboutPage() {
         <section className="relative py-14 sm:py-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 border-t border-[#ede9e0] dark:border-white/10 w-full">
           <div className="w-full max-w-[1400px] mx-auto space-y-10">
             <SectionHeader
-              title="How we work"
-              highlightedWord="together"
-              subtitle="Small team, short path from idea to launch."
+              title="How we"
+              highlightedWord="work"
+              subtitle="A short path from idea to launch."
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {howWeWork.map((item, i) => (
                 <div key={item.title} className="clay-card p-6 space-y-2">
-                  <span className="text-2xl font-black text-[#eb4a2d]">0{i + 1}</span>
-                  <h3 className="text-base font-black text-[#1e2530] dark:text-[#f3f4f6]">{item.title}</h3>
+                  <span className="text-2xl font-bold text-[#cf3d1d]">0{i + 1}</span>
+                  <h3 className="text-base font-bold text-[#1e2530] dark:text-[#f3f4f6]">{item.title}</h3>
                   <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{item.desc}</p>
                 </div>
               ))}
@@ -233,11 +232,11 @@ export default function AboutPage() {
                 const Icon = p.icon;
                 return (
                   <div key={p.title} className="clay-card p-6 sm:p-8 flex gap-4">
-                    <div className="w-11 h-11 rounded-2xl bg-[#eb4a2d]/10 text-[#eb4a2d] flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-2xl bg-[#cf3d1d]/10 text-[#cf3d1d] flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div className="space-y-1">
-                      <h3 className="text-lg font-black text-[#1e2530] dark:text-[#f3f4f6]">{p.title}</h3>
+                      <h3 className="text-lg font-bold text-[#1e2530] dark:text-[#f3f4f6]">{p.title}</h3>
                       <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{p.desc}</p>
                     </div>
                   </div>
@@ -250,18 +249,18 @@ export default function AboutPage() {
         {/* ================= SECTION 05: CTA ================= */}
         <section className="relative py-14 sm:py-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 border-t border-[#ede9e0] dark:border-white/10 w-full">
           <div className="clay-card p-8 sm:p-12 text-center space-y-4 max-w-3xl mx-auto">
-            <CalendarClock className="w-8 h-8 text-[#eb4a2d] mx-auto" />
-            <h2 className="text-3xl sm:text-5xl font-black text-[#1e2530] dark:text-[#f3f4f6]">
-              Meet the{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#eb4a2d] via-[#8b5cf6] to-[#3b82f6]">
-                team
+            <CalendarClock className="w-8 h-8 text-[#cf3d1d] mx-auto" />
+            <h2 className="text-3xl sm:text-5xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">
+              Let&apos;s{" "}
+              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
+                talk
               </span>
             </h2>
             <p className="text-sm sm:text-base text-[#4b5563] dark:text-[#9ca3af] max-w-lg mx-auto font-medium">
-              Book a free 30-minute call with the engineers who would build your project.
+              Book a free 30-minute call with the people who would build your project.
             </p>
             <div className="pt-2">
-              <Link href="/contact" className="clay-btn clay-btn-coral px-8 py-3.5 text-base font-black">
+              <Link href="/contact" className="clay-btn clay-btn-coral px-8 py-3.5 text-base font-bold">
                 <span>Book a free call</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>

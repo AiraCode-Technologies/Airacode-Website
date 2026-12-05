@@ -54,18 +54,15 @@ export default function JsonLd() {
         },
         image: `${SITE_URL}/og-image.png`,
         description:
-          "AIRACODE is an AI engineering studio of four specialists that builds AI-powered websites, apps, AI agents and automations, and upgrades old business systems without downtime.",
+          "AIRACODE is a small software studio. It builds and runs its own products, starting with the Sawari driving simulator, and builds websites, web apps and AI features for businesses.",
         email: "contact@airacode.online",
         areaServed: "Worldwide",
         knowsAbout: [
-          "AI-Powered Websites",
-          "AI Apps and SaaS Products",
-          "AI Agents and Multi-Step Workflows",
-          "Custom AI Models and Fine-Tuning",
-          "Cloud Hosting and Multi-Cloud Infrastructure",
-          "Data Engineering and Business Dashboards",
-          "Business Workflow Automation (n8n, Make, Zapier)",
-          "Legacy System Modernization",
+          "Website development",
+          "Web apps and MVPs",
+          "AI features and automation",
+          "3D and interactive web (Three.js)",
+          "Driving simulation",
         ],
         sameAs: socialLinks.map((link) => link.href),
         contactPoint: [
@@ -80,10 +77,9 @@ export default function JsonLd() {
       {
         "@type": "ProfessionalService",
         "@id": `${SITE_URL}/#service`,
-        name: "AIRACODE Software & AI Engineering Studio",
+        name: "AIRACODE Software Studio",
         url: SITE_URL,
         image: `${SITE_URL}/og-image.png`,
-        priceRange: "$$",
         areaServed: "Worldwide",
         parentOrganization: {
           "@id": `${SITE_URL}/#organization`,
@@ -126,7 +122,7 @@ export default function JsonLd() {
         url: SITE_URL,
         name: "AIRACODE",
         description:
-          "AI products, websites, AI agents, and business automation built by a four-engineer studio.",
+          "AIRACODE, a small software studio: our own products, plus websites, web apps and AI features for businesses.",
         inLanguage: "en-US",
         publisher: {
           "@id": `${SITE_URL}/#organization`,

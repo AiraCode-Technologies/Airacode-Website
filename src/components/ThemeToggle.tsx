@@ -38,8 +38,7 @@ export default function ThemeToggle({ className = "", showLabel = false }: Theme
 
     // Initial check from localStorage or prefers-color-scheme
     const stored = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initialDark = stored === "dark" || (!stored && prefersDark);
+    const initialDark = stored === "dark"; // light is the default
     applyTheme(initialDark);
 
     // Watch for class attribute mutations on <html>

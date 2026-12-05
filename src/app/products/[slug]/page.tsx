@@ -85,18 +85,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <header className="space-y-5">
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6b7280] dark:text-[#9ca3af] hover:text-[#eb4a2d] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6b7280] dark:text-[#9ca3af] hover:text-[#cf3d1d] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" /> All products
             </Link>
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-semibold text-[#eb4a2d] px-3 py-1 rounded-full bg-[#eb4a2d]/10">{p.category}</span>
+              <span className="font-semibold text-[#cf3d1d] px-3 py-1 rounded-full bg-[#cf3d1d]/10">{p.category}</span>
               <span className="font-semibold text-[#059669] px-3 py-1 rounded-full bg-[#059669]/10">Live</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[#1e2530] dark:text-[#f3f4f6] leading-[1.1]">{p.name}</h1>
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1e2530] dark:text-[#f3f4f6] leading-[1.1]">{p.name}</h1>
             <p className="text-lg sm:text-xl font-semibold text-[#1e2530] dark:text-[#f3f4f6]">{p.tagline}</p>
             <p className="text-base sm:text-lg text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{p.summary}</p>
-            <a href={p.liveUrl} target="_blank" rel="noopener" className="clay-btn clay-btn-coral px-7 py-3.5 text-base font-black inline-flex">
+            <a href={p.liveUrl} target="_blank" rel="noopener" className="clay-btn clay-btn-coral px-7 py-3.5 text-base font-bold inline-flex">
               <span>{p.liveLabel}</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -112,7 +112,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <section aria-label="At a glance" className="grid grid-cols-3 gap-3">
             {p.facts.map((f) => (
               <div key={f.label} className="clay-card p-4 sm:p-6 text-center">
-                <span className="block text-xl sm:text-3xl font-black text-[#1e2530] dark:text-[#f3f4f6]">{f.value}</span>
+                <span className="block text-xl sm:text-3xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">{f.value}</span>
                 <span className="block text-xs sm:text-sm text-[#6b7280] dark:text-[#9ca3af] mt-1">{f.label}</span>
               </div>
             ))}
@@ -121,7 +121,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* Story */}
           <section className="clay-card p-6 sm:p-10 space-y-8">
             <div className="space-y-2">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-[#eb4a2d]">Why we built it</h2>
+              <h2 className="text-sm font-bold uppercase tracking-wider text-[#cf3d1d]">Why we built it</h2>
               <p className="text-base text-[#1e2530] dark:text-[#f3f4f6] leading-relaxed">{p.problem}</p>
             </div>
 
@@ -161,7 +161,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   <li key={id}>
                     <Link
                       href={`/services#${id}`}
-                      className="inline-block px-2.5 py-1 rounded-lg bg-[#f6f3ee] dark:bg-white/5 text-xs font-medium text-[#1e2530] dark:text-[#f3f4f6] hover:text-[#eb4a2d]"
+                      className="inline-block px-2.5 py-1 rounded-lg bg-[#f6f3ee] dark:bg-white/5 text-xs font-medium text-[#1e2530] dark:text-[#f3f4f6] hover:text-[#cf3d1d]"
                     >
                       {getServiceById(id)?.title ?? id}
                     </Link>
@@ -185,7 +185,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <nav className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a href={p.liveUrl} target="_blank" rel="noopener" className="clay-card p-6 group">
               <span className="text-xs font-semibold text-[#6b7280] dark:text-[#9ca3af]">Free, in your browser</span>
-              <span className="flex items-center gap-1.5 text-base font-bold text-[#1e2530] dark:text-[#f3f4f6] mt-1 group-hover:text-[#eb4a2d] transition-colors">
+              <span className="flex items-center gap-1.5 text-base font-bold text-[#1e2530] dark:text-[#f3f4f6] mt-1 group-hover:text-[#cf3d1d] transition-colors">
                 Try {p.name.split(" · ")[0]} <ArrowUpRight className="w-4 h-4" />
               </span>
             </a>

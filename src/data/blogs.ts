@@ -104,7 +104,7 @@ export const blogPosts: BlogPost[] = [
         a: "Yes. Human-in-the-loop approval gates pause execution on high-impact steps and send a summary card to Slack, Microsoft Teams, or email for one-click approval.",
       },
     ],
-    relatedServices: ["agentic-ai", "workflow-automation"],
+    relatedServices: ["workflow-automation"],
     tags: ["AI Agents", "Human-in-the-Loop", "LangGraph", "MCP", "Enterprise AI"],
   },
   {
@@ -159,7 +159,7 @@ export const blogPosts: BlogPost[] = [
         a: "Traffic routing rules let us roll back to the previous path immediately while preserving data integrity.",
       },
     ],
-    relatedServices: ["cloud-infrastructure", "data-engineering", "ai-product-dev"],
+    relatedServices: ["ai-product-dev"],
     tags: ["Legacy Modernization", "Zero Downtime", "Strangler Pattern", "Cloud Migration"],
   },
   {
@@ -216,7 +216,7 @@ export const blogPosts: BlogPost[] = [
         a: "Yes. We build a clean model-routing layer so your product can swap providers or upgrade weights without rebuilding application logic.",
       },
     ],
-    relatedServices: ["ai-fine-tuning", "cloud-infrastructure"],
+    relatedServices: ["workflow-automation", "ai-product-dev"],
     tags: ["Private AI", "Cloud Security", "LLM Fine-Tuning", "AWS", "GCP", "Azure"],
   },
   {
@@ -270,7 +270,7 @@ export const blogPosts: BlogPost[] = [
         a: "Yes. Self-hosted n8n deployments run inside your own cloud environment, giving you full data control and predictable infrastructure costs.",
       },
     ],
-    relatedServices: ["workflow-automation", "data-engineering"],
+    relatedServices: ["workflow-automation"],
     tags: ["Workflow Automation", "n8n", "CRM Integration", "Operations"],
   },
   {
@@ -320,7 +320,7 @@ export const blogPosts: BlogPost[] = [
         a: "GEO structures your website's facts, Schema.org markup, crawl rules, and llms.txt documentation so AI answer engines like ChatGPT, Perplexity, and Gemini accurately understand and cite your company.",
       },
     ],
-    relatedServices: ["ai-website-dev", "web-maintenance-opt"],
+    relatedServices: ["ai-website-dev", "workflow-automation"],
     tags: ["Semantic Search", "Next.js", "SEO", "GEO", "AI Chat"],
   },
   {
@@ -377,7 +377,7 @@ export const blogPosts: BlogPost[] = [
         a: "Yes. Sawari demonstrates how our engineering team ships fast, complex interactive products—combining frontend 3D rendering, data pipelines, and multilingual web UX.",
       },
     ],
-    relatedServices: ["ai-product-dev", "ai-website-dev", "data-engineering", "cloud-infrastructure"],
+    relatedServices: ["interactive-3d", "ai-product-dev", "ai-website-dev"],
     tags: ["Sawari", "Three.js", "OpenStreetMap", "WebGL", "Product Engineering"],
   },
 ];

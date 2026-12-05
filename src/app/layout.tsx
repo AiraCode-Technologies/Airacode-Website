@@ -11,25 +11,22 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "AIRACODE | AI Products, Websites & Automation for Growing Businesses",
+    default: "AIRACODE | Software studio: websites, web apps & AI",
     template: "%s | AIRACODE",
   },
   description:
-    "We build AI-powered websites, apps and automations, and upgrade old systems, so your business runs faster with less manual work.",
+    "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and AI features for businesses.",
   applicationName: "AIRACODE",
   category: "technology",
   keywords: [
     "AIRACODE",
-    "AI Website Development",
-    "AI Product Development",
-    "Website Maintenance and Optimization",
-    "AI Fine-Tuning and Model Optimization",
-    "Cloud Infrastructure",
-    "Multi-Cloud Deployments",
-    "Data Analysis and Data Engineering",
-    "Enterprise Workflow Automation",
-    "Agentic AI and Autonomous Workflows",
-    "Sawari Driving Simulator",
+    "website development",
+    "web app development",
+    "MVP development",
+    "AI automation",
+    "Three.js development",
+    "3D web development",
+    "Sawari driving simulator",
   ],
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://airacode.online"),
   authors: [{ name: "AIRACODE Technologies", url: "https://airacode.online" }],
@@ -71,9 +68,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "AIRACODE | AI Products, Websites & Automation",
+    title: "AIRACODE | Software studio: websites, web apps & AI",
     description:
-      "We build AI-powered websites, apps and automations, and upgrade old systems, so your business runs faster.",
+      "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and AI features for businesses.",
     url: "https://airacode.online",
     siteName: "AIRACODE",
     type: "website",
@@ -83,7 +80,7 @@ export const metadata: Metadata = {
         url: "https://airacode.online/og-image.png",
         width: 1200,
         height: 630,
-        alt: "AIRACODE — AI products, websites and automation",
+        alt: "AIRACODE, a software studio",
       },
       {
         url: "https://airacode.online/logo-icon.png",
@@ -95,17 +92,17 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AIRACODE | AI Products, Websites & Automation",
+    title: "AIRACODE | Software studio: websites, web apps & AI",
     description:
-      "We build AI-powered websites, apps and automations, and upgrade old systems, so your business runs faster.",
+      "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and AI features for businesses.",
     images: ["https://airacode.online/og-image.png"],
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f2eb" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0e14" },
+    { media: "(prefers-color-scheme: light)", color: "#faf8f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1117" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -134,8 +131,7 @@ export default function RootLayout({
             __html: `
               try {
                 const storedTheme = localStorage.getItem('theme');
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                const isDark = storedTheme === 'dark' || (!storedTheme && prefersDark);
+                const isDark = storedTheme === 'dark'; // light is the default
                 if (isDark) {
                   document.documentElement.classList.add('dark');
                   document.documentElement.setAttribute('data-theme', 'dark');
@@ -150,7 +146,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full w-full flex flex-col bg-[#f5f2eb] dark:bg-[#0b0e14] text-[#1e2530] dark:text-[#f3f4f6] font-sans selection:bg-[#ff7259]/25 selection:text-[#eb4a2d] overflow-x-clip">
+      <body className="min-h-full w-full flex flex-col bg-[#faf8f4] dark:bg-[#0d1117] text-[#1e2530] dark:text-[#f3f4f6] font-sans selection:bg-[#ff7259]/25 selection:text-[#cf3d1d] overflow-x-clip">
         {children}
       </body>
     </html>

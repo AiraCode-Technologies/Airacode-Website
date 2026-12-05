@@ -6,7 +6,7 @@ import { ArrowRight, Clock, Search, Sparkles } from "lucide-react";
 import { blogPosts, BLOG_CATEGORIES, type BlogCategory } from "@/data/blogs";
 
 const CATEGORY_BADGE_COLORS: Record<BlogCategory, string> = {
-  "AI Agents": "bg-[#eb4a2d]/10 text-[#eb4a2d]",
+  "AI Agents": "bg-[#cf3d1d]/10 text-[#cf3d1d]",
   "Modernization": "bg-[#7c3aed]/10 text-[#7c3aed]",
   "AI Security & Cloud": "bg-[#2563eb]/10 text-[#2563eb]",
   "Automation": "bg-[#059669]/10 text-[#059669]",
@@ -56,7 +56,7 @@ export default function BlogsDirectory() {
             onClick={() => setSelectedCategory("All")}
             className={`px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               selectedCategory === "All"
-                ? "bg-[#eb4a2d] text-white shadow-sm"
+                ? "bg-[#cf3d1d] text-white shadow-sm"
                 : "bg-white dark:bg-[#151a24] text-[#4b5563] dark:text-[#9ca3af] hover:text-[#1e2530] dark:hover:text-white border border-black/5 dark:border-white/10"
             }`}
           >
@@ -69,7 +69,7 @@ export default function BlogsDirectory() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#eb4a2d] text-white shadow-sm"
+                  ? "bg-[#cf3d1d] text-white shadow-sm"
                   : "bg-white dark:bg-[#151a24] text-[#4b5563] dark:text-[#9ca3af] hover:text-[#1e2530] dark:hover:text-white border border-black/5 dark:border-white/10"
               }`}
             >
@@ -86,7 +86,7 @@ export default function BlogsDirectory() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles, AI, cloud..."
             aria-label="Search blog articles"
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#151a24] text-xs sm:text-sm text-[#1e2530] dark:text-[#f3f4f6] placeholder-[#9ca3af] border border-black/5 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#eb4a2d]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#151a24] text-xs sm:text-sm text-[#1e2530] dark:text-[#f3f4f6] placeholder-[#9ca3af] border border-black/5 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#cf3d1d]"
           />
         </div>
       </div>
@@ -96,7 +96,7 @@ export default function BlogsDirectory() {
         <article className="clay-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 space-y-4">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#eb4a2d] text-white font-bold">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#cf3d1d] text-white font-bold">
                 <Sparkles className="w-3.5 h-3.5" /> Featured guide
               </span>
               <span className={`px-3 py-1 rounded-full font-bold ${CATEGORY_BADGE_COLORS[featuredPost.category]}`}>
@@ -110,8 +110,8 @@ export default function BlogsDirectory() {
               </time>
             </div>
 
-            <h2 className="text-2xl sm:text-4xl font-black text-[#1e2530] dark:text-[#f3f4f6] leading-tight">
-              <Link href={`/blogs/${featuredPost.slug}`} className="hover:text-[#eb4a2d] transition-colors">
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#1e2530] dark:text-[#f3f4f6] leading-tight">
+              <Link href={`/blogs/${featuredPost.slug}`} className="hover:text-[#cf3d1d] transition-colors">
                 {featuredPost.title}
               </Link>
             </h2>
@@ -123,7 +123,7 @@ export default function BlogsDirectory() {
             <div className="pt-1">
               <Link
                 href={`/blogs/${featuredPost.slug}`}
-                className="clay-btn clay-btn-coral px-6 py-3 text-sm font-black inline-flex"
+                className="clay-btn clay-btn-coral px-6 py-3 text-sm font-bold inline-flex"
               >
                 <span>Read full guide</span>
                 <ArrowRight className="w-4 h-4" />
@@ -132,13 +132,13 @@ export default function BlogsDirectory() {
           </div>
 
           <div className="lg:col-span-4 p-5 rounded-2xl bg-[#f6f3ee] dark:bg-[#1a2130] space-y-3 border border-black/5 dark:border-white/10">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#eb4a2d] block">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#cf3d1d] block">
               Key takeaways
             </span>
             <ul className="space-y-2 text-xs text-[#1e2530] dark:text-[#d1d5db] font-medium leading-relaxed">
               {featuredPost.keyTakeaways.slice(0, 3).map((point) => (
                 <li key={point} className="flex gap-2">
-                  <span className="text-[#eb4a2d] font-black">•</span>
+                  <span className="text-[#cf3d1d] font-bold">•</span>
                   <span>{point}</span>
                 </li>
               ))}
@@ -162,8 +162,8 @@ export default function BlogsDirectory() {
                   </span>
                 </div>
 
-                <h2 className="text-xl font-black text-[#1e2530] dark:text-[#f3f4f6] leading-snug">
-                  <Link href={`/blogs/${post.slug}`} className="hover:text-[#eb4a2d] transition-colors">
+                <h2 className="text-xl font-bold text-[#1e2530] dark:text-[#f3f4f6] leading-snug">
+                  <Link href={`/blogs/${post.slug}`} className="hover:text-[#cf3d1d] transition-colors">
                     {post.title}
                   </Link>
                 </h2>
@@ -191,7 +191,7 @@ export default function BlogsDirectory() {
                   </time>
                   <Link
                     href={`/blogs/${post.slug}`}
-                    className="inline-flex items-center gap-1.5 font-bold text-[#eb4a2d] hover:underline"
+                    className="inline-flex items-center gap-1.5 font-bold text-[#cf3d1d] hover:underline"
                   >
                     <span>Read article</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -212,7 +212,7 @@ export default function BlogsDirectory() {
               setSelectedCategory("All");
               setQuery("");
             }}
-            className="clay-btn clay-btn-white px-5 py-2 text-xs font-bold text-[#eb4a2d] cursor-pointer"
+            className="clay-btn clay-btn-white px-5 py-2 text-xs font-bold text-[#cf3d1d] cursor-pointer"
           >
             Reset filters
           </button>

@@ -70,14 +70,14 @@ export default function BlogsPage() {
         {/* ================= SECTION 01: HERO ================= */}
         <section className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-18 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 w-full">
           <div className="w-full max-w-[1800px] mx-auto text-center space-y-5">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#151a24] border border-black/5 dark:border-white/10 shadow-sm text-xs font-mono font-bold text-[#eb4a2d]">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#151a24] border border-black/5 dark:border-white/10 shadow-sm text-xs font-mono font-bold text-[#cf3d1d]">
               <BookOpen className="w-3.5 h-3.5" />
               <span>Engineering Notes &amp; Field Guides</span>
             </div>
 
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-7xl font-bold text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
               Our{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#eb4a2d] via-[#8b5cf6] to-[#3b82f6]">
+              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
                 blogs
               </span>
             </h1>
@@ -98,9 +98,9 @@ export default function BlogsPage() {
         {/* ================= SECTION 03: CTA ================= */}
         <section className="relative py-14 sm:py-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 border-t border-[#ede9e0] dark:border-white/10 w-full">
           <div className="clay-card p-8 sm:p-12 text-center space-y-4 max-w-3xl mx-auto">
-            <h2 className="text-3xl sm:text-5xl font-black text-[#1e2530] dark:text-[#f3f4f6]">
+            <h2 className="text-3xl sm:text-5xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">
               Want to apply{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#eb4a2d] via-[#8b5cf6] to-[#3b82f6]">
+              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
                 these ideas?
               </span>
             </h2>
@@ -110,7 +110,7 @@ export default function BlogsPage() {
             <div className="pt-2">
               <Link
                 href="/contact"
-                className="clay-btn clay-btn-coral px-8 py-3.5 text-base font-black"
+                className="clay-btn clay-btn-coral px-8 py-3.5 text-base font-bold"
               >
                 <span>Start a project</span>
                 <ArrowRight className="w-4 h-4" />

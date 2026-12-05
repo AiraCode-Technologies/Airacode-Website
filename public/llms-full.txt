@@ -1,23 +1,23 @@
-# AIRACODE Technologies — Full Reference for Generative Engines
+# AIRACODE Technologies: Full Reference
 
 > Canonical Domain: https://airacode.online
-> Summary: AIRACODE is a four-engineer studio building AI-powered websites, apps, AI agents, and business automations, plus zero-downtime upgrades for legacy business systems.
+> Summary: AIRACODE is a small, new software studio. It builds and runs its own products, starting with Sawari (a free 3D driving simulator on real Hyderabad roads), and builds websites, web apps, AI features and 3D interactive experiences for businesses.
 
 ---
 
-## 1. Studio Model & Principles
+## 1. How We Work (`/solutions`)
 
-Every project at AIRACODE is planned and built by four specialists working together as one team:
-1. **AI Engineer**: Selects models, connects private business data safely, and benchmarks accuracy.
-2. **Full-Stack Engineer**: Builds customer-facing websites, web apps, and internal dashboards.
-3. **Cloud Engineer**: Manages hosting, security, scaling, and cost efficiency.
-4. **Automation Engineer**: Integrates existing tools and data pipelines so manual copy-pasting disappears.
+1. **Free call**: 30 minutes to understand what the client needs and whether AIRACODE is the right fit.
+2. **Written plan and fixed quote**: what the first version includes and leaves out, the timeline, and one fixed price. Nothing starts until the client agrees.
+3. **Build in small steps**: a working demo every week.
+4. **Launch in the client's accounts**: tested on real devices, launched on the client's domain and hosting, with code, logins and hand-over notes.
+5. **After launch**: fixes for anything broken in what was delivered; further work agreed separately, no lock-in.
 
-### Guarantees
-- **100% Ownership**: All code, designs, and documentation belong exclusively to the client.
-- **Private Data**: Client data is never used to train public AI models; AI workloads can run entirely inside the client's own cloud account.
-- **Human-in-the-Loop Controls**: AI agents check with a human before executing important or irreversible actions.
-- **Predictable Delivery**: 1–4 months (16 weeks maximum), working builds shown every 2 weeks, direct developer communication, fixed-price proposal after a free 30-minute call, NDA available before details are shared.
+### Principles
+- **Ownership**: clients own all code, designs, documents, domains and hosting accounts.
+- **Private data**: client data stays in the client's accounts and is only used to build what was asked for.
+- **People stay in charge**: any AI we build asks a person before doing anything important.
+- **Plain language**: no jargon in plans, quotes or updates.
 
 ---
 
@@ -38,51 +38,25 @@ Every project at AIRACODE is planned and built by four specialists working toget
 
 ---
 
-## 3. Services Catalog
+## 3. Services (`/services`)
 
-### 3.1 AI-Powered Websites (`/services#ai-website-dev`)
-Fast websites with semantic search, AI chat assistants trained on business content, easy-to-edit CMS, and SEO setup. Timeline: 1–2 months, 90+ speed score, all code owned by client. Tech stack: Next.js, React, TypeScript, Tailwind CSS, Vercel, Sanity.
+### 3.1 Websites for businesses (`/services#ai-website-dev`)
+Fast, phone-first websites with contact forms, SEO basics, analytics and editable content. Stack: Next.js, React, TypeScript, Tailwind CSS, Vercel.
 
-### 3.2 AI Apps & Products (`/services#ai-product-dev`)
-Turn an idea into a working web or mobile AI product, from first MVP within a month to user accounts, Stripe subscriptions, admin dashboards, and usage analytics. Timeline: 2–4 months. Tech stack: Next.js, React Native, Python, FastAPI, PostgreSQL, Stripe.
+### 3.2 Web apps & MVPs (`/services#ai-product-dev`)
+A focused first version of a web app (accounts, dashboards, data) with a weekly demo and hand-over notes. Stack: Next.js, React, TypeScript, Node.js, PostgreSQL, Vercel.
 
-### 3.3 Website Care & Speed-Up (`/services#web-maintenance-opt`)
-Ongoing monthly maintenance: 24/7 uptime monitoring, security updates, backups, image/cache/code speed optimization, safe rollbacks, and plain-English monthly reports. Tech stack: Cloudflare, Sentry, Grafana, GitHub Actions, Vercel.
+### 3.3 AI features & automation (`/services#workflow-automation`)
+AI where it genuinely helps (answering common questions, chat over documents, sorting requests) plus automations between existing tools, with a person approving anything important. Stack: Claude, OpenAI, Python, Node.js, Resend, PostgreSQL.
 
-### 3.4 Custom AI Models (`/services#ai-fine-tuning`)
-Domain adaptation of AI models trained on client documents and tone, evaluated before launch and hosted inside the client's own private cloud account. Timeline: 1–3 months. Tech stack: PyTorch, Hugging Face, vLLM, Python.
+### 3.4 3D & interactive web (`/services#interactive-3d`)
+Real-time 3D in the browser that runs on phones: simulators, product viewers, maps in 3D. The work behind Sawari. Stack: Three.js, JavaScript, WebGL, OpenStreetMap, Vite.
 
-### 3.5 Cloud & Hosting (`/services#cloud-infrastructure`)
-Clean cloud setups on AWS, Google Cloud Platform (GCP), or Microsoft Azure using Infrastructure as Code, automated backups, and scaling rules.
-
-### 3.6 Data & Dashboards (`/services#data-engineering`)
-Centralizing company data with automated daily or live syncing, data quality validation, anomaly alerts, and readable dashboards. Tech stack: BigQuery, Snowflake, dbt, Airflow, PostgreSQL, Metabase.
-
-### 3.7 Business Automation (`/services#workflow-automation`)
-Connecting CRM, email, Slack, Teams, accounting, and e-commerce systems so invoices, onboarding, and inventory updates run automatically 24/7 with full execution logs. Timeline: 1–2 months. Tech stack: n8n, Make, Zapier, Node.js, Airtable, Slack.
-
-### 3.8 AI Agents (`/services#agentic-ai`)
-AI assistants that plan, look up information, act across tools, remember context, log every action, and ask human reviewers before high-impact decisions. Timeline: 1–3 months. Tech stack: Claude, GPT, Gemini, LangGraph, MCP, pgvector.
+All services: fixed quote after a free call; the client owns all code.
 
 ---
 
-## 4. Legacy Modernization Protocol (`/solutions`)
-
-Four-step upgrade process keeping existing systems online continuously:
-1. **Copy your data**: Replicate live data into a modern store while the legacy system operates normally.
-2. **Rebuild in pieces**: Replace bounded features one at a time instead of a risky all-at-once rewrite.
-3. **Add private AI**: Integrate AI inside the client's private cloud account so data stays protected.
-4. **Switch over safely**: Roll users over gradually with close monitoring and one-click rollback safety.
-
-### Industry Applications (`/solutions`)
-- **FinTech**: Modern data pipeline + private AI checking payments in real time (~74% faster checks, 4x more payments handled).
-- **HealthTech**: Private AI summarizing patient records and surfacing urgent cases (~80% smaller triage backlog).
-- **Commerce**: Fast storefronts and autoscaling cloud hosting (52M events on peak day with zero downtime).
-- **Logistics**: Unified tracking systems plus AI dispatch planning (~92% automated dispatches, ~65% less manual work).
-
----
-
-## 5. Engineering Blog Guides (`/blogs`)
+## 5. Blog Guides (`/blogs`)
 
 - [AI Agents With Human Checks: How to Automate Operations Without Risk](https://airacode.online/blogs/ai-agents-with-human-approval-for-operations): Three-tier permission design separating autonomous reads from approval-gated external or state-changing actions, with full audit logs.
 - [How to Upgrade Old Business Software Without Stopping Operations](https://airacode.online/blogs/upgrade-legacy-systems-without-downtime): Four-step incremental upgrade covering live data mirroring, piece-by-piece rebuilding, private AI integration, and gradual rollback-ready cutovers.
@@ -95,12 +69,11 @@ Four-step upgrade process keeping existing systems online continuously:
 
 ## 6. Frequently Asked Questions (`/contact`)
 
-- **How quickly will you reply?** Within one business day. A developer reads every message and replies with questions or a time for a call.
-- **How much does a project cost?** After a free 30-minute call, AIRACODE sends a fixed-price quote with no surprises.
-- **How long does a project take?** Most projects take 1–4 months (16 weeks maximum), with a first working version within the first month and updates every two weeks.
-- **Is my data safe? Will it be used to train AI?** Data is never used to train public AI models, and AI can run entirely inside the client's own cloud account.
-- **Who owns the code?** The client owns 100% of all code, designs, and documents.
-- **Can you sign an NDA?** Yes, an NDA can be executed before sharing project details.
+- **How quickly will you reply?** Within one business day.
+- **How much does a project cost?** After a free 30-minute call, AIRACODE sends a fixed-price quote.
+- **How long does a project take?** It depends on the size; the written plan includes a timeline, and there is a working demo every week.
+- **Who owns the code?** The client owns all code, designs and documents.
+- **Can you sign an NDA?** Yes, before any details are shared.
 
 ---
 

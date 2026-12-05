@@ -18,7 +18,7 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
-    { name: "Solutions", href: "/solutions" },
+    { name: "How we work", href: "/solutions" },
     { name: "Products", href: "/products" },
     { name: "Blogs", href: "/blogs" },
     { name: "About", href: "/about" },
@@ -43,8 +43,8 @@ export default function Navbar() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-[#1e2530] dark:text-[#f3f4f6] flex items-center gap-0.5">
-                AIRA<span className="text-[#eb4a2d]">CODE</span>
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-[#1e2530] dark:text-[#f3f4f6] flex items-center gap-0.5">
+                AIRA<span className="text-[#cf3d1d]">CODE</span>
               </span>
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#6b7280] dark:text-[#9ca3af] -mt-1 font-mono">
                 AI Studio
@@ -62,7 +62,7 @@ export default function Navbar() {
                   href={link.href}
                   className={`px-3 lg:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 ${
                     isActive
-                      ? "bg-[#ede9e0] dark:bg-white/10 text-[#eb4a2d] shadow-[inset_3px_3px_6px_rgba(30,37,48,0.08),inset_-2px_-2px_5px_rgba(255,255,255,0.8)] dark:shadow-none"
+                      ? "bg-[#ede9e0] dark:bg-white/10 text-[#cf3d1d] shadow-[inset_3px_3px_6px_rgba(30,37,48,0.08),inset_-2px_-2px_5px_rgba(255,255,255,0.8)] dark:shadow-none"
                       : "text-[#4b5563] dark:text-[#9ca3af] hover:text-[#1e2530] dark:hover:text-white hover:bg-[#f6f3ee] dark:hover:bg-white/5"
                   }`}
                 >
@@ -116,7 +116,7 @@ export default function Navbar() {
                     onClick={() => setIsOpen(false)}
                     className={`px-4 py-3 rounded-2xl text-sm font-bold transition-all ${
                       isActive
-                        ? "bg-[#ede9e0] dark:bg-white/10 text-[#eb4a2d] shadow-[inset_3px_3px_6px_rgba(30,37,48,0.08)] dark:shadow-none"
+                        ? "bg-[#ede9e0] dark:bg-white/10 text-[#cf3d1d] shadow-[inset_3px_3px_6px_rgba(30,37,48,0.08)] dark:shadow-none"
                         : "text-[#4b5563] dark:text-[#9ca3af] hover:bg-[#f6f3ee] dark:hover:bg-white/5"
                     }`}
                   >

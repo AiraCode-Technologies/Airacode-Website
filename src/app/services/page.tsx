@@ -1,18 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { 
-  Globe, 
-  Sparkles, 
-  ShieldCheck, 
-  Cpu, 
-  Cloud, 
-  Database, 
-  Workflow, 
-  Bot, 
-  ArrowRight, 
-  CheckCircle2, 
-  Layers 
-} from "lucide-react";
+import { Globe, Sparkles, Cpu, Bot, ArrowRight, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
@@ -23,48 +11,28 @@ import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 import { servicesData } from "@/data/servicesData";
 
 export const metadata: Metadata = {
-  title: "Services — AI Websites, Apps, Agents & Cloud",
+  title: "Services: Websites, Web Apps, AI & 3D",
   description:
-    "AI-powered websites, AI apps, AI agents, business automation, data dashboards, cloud hosting, custom AI models and website care, explained simply.",
+    "Websites for businesses, web apps and MVPs, AI features and automation, and 3D interactive web: what each includes, with a fixed quote after a free call.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Services — AI Websites, Apps, Agents & Cloud | AIRACODE",
+    title: "Services: Websites, Web Apps, AI & 3D | AIRACODE",
     description:
-      "Everything you need to build, run and grow with AI, from a first website to a full product.",
+      "Four things we do well, each with a free call, a fixed quote and code you own.",
     url: "https://airacode.online/services",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services — AI Websites, Apps, Agents & Cloud | AIRACODE",
+    title: "Services | AIRACODE",
     description:
-      "Eight ways AIRACODE helps businesses save time and grow with AI.",
+      "Websites, web apps and MVPs, AI features and automation, and 3D interactive web.",
   },
 };
 
-const iconMap: Record<string, React.ElementType> = {
-  Globe,
-  Sparkles,
-  ShieldCheck,
-  Cpu,
-  Cloud,
-  Database,
-  Workflow,
-  Bot,
-};
-
-const clayAccents = [
-  { gradient: "from-[#ff8a73] to-[#eb4a2d]", text: "text-[#eb4a2d]" },
-  { gradient: "from-[#60a5fa] to-[#2563eb]", text: "text-[#2563eb]" },
-  { gradient: "from-[#34d399] to-[#059669]", text: "text-[#059669]" },
-  { gradient: "from-[#a78bfa] to-[#7c3aed]", text: "text-[#7c3aed]" },
-  { gradient: "from-[#fbbf24] to-[#d97706]", text: "text-[#d97706]" },
-  { gradient: "from-[#f472b6] to-[#db2777]", text: "text-[#db2777]" },
-  { gradient: "from-[#2dd4bf] to-[#0d9488]", text: "text-[#0d9488]" },
-  { gradient: "from-[#818cf8] to-[#4f46e5]", text: "text-[#4f46e5]" },
-];
+const iconMap: Record<string, React.ElementType> = { Globe, Sparkles, Cpu, Bot };
 
 export default function ServicesPage() {
   return (
@@ -97,15 +65,15 @@ export default function ServicesPage() {
         {/* ================= SECTION 01: HERO ================= */}
         <section className="relative pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 overflow-hidden w-full">
           <div className="w-full max-w-[1800px] mx-auto text-center space-y-5">
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
+            <h1 className="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-bold text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
               Our{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#eb4a2d] via-[#8b5cf6] to-[#3b82f6]">
+              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
                 services
               </span>
             </h1>
 
             <p className="text-base sm:text-xl text-[#4b5563] dark:text-[#9ca3af] max-w-2xl mx-auto font-medium">
-              Everything you need to build, run and grow with AI, from a first website to a full product.
+              Four things we do well. Each starts with a free call and a fixed quote, and you own everything we build.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
@@ -113,7 +81,7 @@ export default function ServicesPage() {
                 <a
                   key={s.id}
                   href={`#${s.id}`}
-                  className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#151a24] border border-transparent dark:border-white/10 shadow-sm hover:shadow-md text-xs font-bold text-[#4b5563] dark:text-[#9ca3af] hover:text-[#eb4a2d] dark:hover:text-[#eb4a2d] transition-all"
+                  className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#151a24] border border-transparent dark:border-white/10 shadow-sm hover:shadow-md text-xs font-bold text-[#4b5563] dark:text-[#9ca3af] hover:text-[#cf3d1d] dark:hover:text-[#cf3d1d] transition-all"
                 >
                   {s.shortTitle}
                 </a>
@@ -122,7 +90,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* ================= SECTION 02: ALL 8 SERVICES ================= */}
+        {/* ================= SECTION 02: SERVICES ================= */}
         <section className="relative py-14 sm:py-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 border-t border-[#ede9e0] dark:border-white/10 w-full">
           <div className="w-full max-w-[1800px] mx-auto space-y-10 sm:space-y-12">
             <SectionHeader
@@ -132,10 +100,9 @@ export default function ServicesPage() {
             />
 
             <div className="space-y-8 sm:space-y-10">
-              {servicesData.map((service, idx) => {
+              {servicesData.map((service) => {
                 const Icon = iconMap[service.iconName] || Bot;
-                const accent = clayAccents[idx % clayAccents.length];
-
+                
                 return (
                   <div
                     key={service.id}
@@ -146,19 +113,14 @@ export default function ServicesPage() {
                       {/* Left: Summary & Metrics */}
                       <div className="lg:col-span-5 space-y-4">
                         <div className="flex items-center gap-3">
-                          <div
-                            className={`w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-tr ${accent.gradient} text-white shadow-md`}
-                            style={{
-                              boxShadow: "4px 6px 14px rgba(0,0,0,0.1), inset 2px 2px 4px rgba(255, 255, 255, 0.5)",
-                            }}
-                          >
-                            <Icon className="w-6 h-6 stroke-[2.5]" />
-                          </div>
+                          <span className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#cf3d1d]/10 text-[#cf3d1d] dark:text-[#ff7a5c] shrink-0">
+                            <Icon className="w-6 h-6" />
+                          </span>
                           <div>
                             <span className="text-[10px] font-mono uppercase tracking-widest text-[#6b7280] dark:text-[#9ca3af] block font-bold">
                               {service.badge}
                             </span>
-                            <h2 className="text-xl sm:text-2xl font-black text-[#1e2530] dark:text-[#f3f4f6] leading-snug">
+                            <h2 className="text-xl sm:text-2xl font-bold text-[#1e2530] dark:text-[#f3f4f6] leading-snug">
                               {service.title}
                             </h2>
                           </div>
@@ -173,7 +135,7 @@ export default function ServicesPage() {
                           {service.metrics.map((m) => (
                             <div key={m.label} className="p-2 rounded-xl bg-[#f6f3ee] dark:bg-[#1a2130] text-center">
                               <span className="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-bold block truncate">{m.label}</span>
-                              <span className="text-sm font-mono font-black text-[#1e2530] dark:text-[#f3f4f6]">{m.value}</span>
+                              <span className="text-sm font-mono font-bold text-[#1e2530] dark:text-[#f3f4f6]">{m.value}</span>
                             </div>
                           ))}
                         </div>
@@ -193,7 +155,7 @@ export default function ServicesPage() {
 
                       {/* Right: Deliverables & CTA */}
                       <div className="lg:col-span-7 space-y-4 lg:pl-8 lg:border-l lg:border-[#ede9e0] dark:lg:border-white/10">
-                        <span className="text-xs font-mono uppercase tracking-wider text-[#1e2530] dark:text-[#f3f4f6] font-black flex items-center gap-1.5">
+                        <span className="text-xs font-mono uppercase tracking-wider text-[#1e2530] dark:text-[#f3f4f6] font-bold flex items-center gap-1.5">
                           <CheckCircle2 className="w-4 h-4 text-[#059669]" />
                           What you get
                         </span>
@@ -201,7 +163,7 @@ export default function ServicesPage() {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#4b5563] dark:text-[#cbd5e1] font-medium">
                           {service.deliverables.map((item) => (
                             <div key={item} className="p-2.5 rounded-xl bg-white/70 dark:bg-[#151a24]/70 border border-[#ede9e0] dark:border-white/10 flex items-center gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#eb4a2d] shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#cf3d1d] shrink-0" />
                               <span>{item}</span>
                             </div>
                           ))}
@@ -240,7 +202,7 @@ export default function ServicesPage() {
             <SectionHeader
               title="Tools we"
               highlightedWord="use"
-              subtitle="We pick proven tools that fit your project and budget, never the other way round."
+              subtitle="A short list of proven tools we use every day, including on our own products."
             />
             <TechStackGrid />
           </div>
@@ -260,29 +222,29 @@ export default function ServicesPage() {
                 {
                   step: "01",
                   title: "Free call",
-                  desc: "A 30-minute chat to understand your goals. You get a clear plan and a fixed price.",
+                  desc: "A 30-minute chat about what you need. Afterwards you get a short written plan and a fixed quote.",
                 },
                 {
                   step: "02",
                   title: "First version",
-                  desc: "We build a working first version quickly so you can try it and give feedback.",
+                  desc: "We build in small steps and show you a working demo every week, so there are no surprises.",
                 },
                 {
                   step: "03",
                   title: "Launch",
-                  desc: "We launch carefully, test everything, and make sure your team knows how it works.",
+                  desc: "We test on real phones and computers, launch in your own accounts and hand over everything.",
                 },
                 {
                   step: "04",
                   title: "Support",
-                  desc: "We stay on hand to fix issues, keep things fast and add new features as you grow.",
+                  desc: "We fix anything that breaks and can keep improving it with you, if you want us to.",
                 },
               ].map((phase) => (
                 <div key={phase.step} className="clay-card p-6 space-y-2">
-                  <span className="text-2xl font-black text-[#eb4a2d]">
+                  <span className="text-2xl font-bold text-[#cf3d1d]">
                     {phase.step}
                   </span>
-                  <h4 className="text-base font-black text-[#1e2530] dark:text-[#f3f4f6]">{phase.title}</h4>
+                  <h4 className="text-base font-bold text-[#1e2530] dark:text-[#f3f4f6]">{phase.title}</h4>
                   <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{phase.desc}</p>
                 </div>
               ))}

@@ -63,9 +63,9 @@ export default function ProductsPage() {
         {/* ================= SECTION 01: HERO ================= */}
         <section className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-18 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 w-full">
           <div className="w-full max-w-[1800px] mx-auto text-center space-y-5">
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
+            <h1 className="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-bold text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
               Our{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#eb4a2d] via-[#8b5cf6] to-[#3b82f6]">
+              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
                 products
               </span>
             </h1>
@@ -86,24 +86,24 @@ export default function ProductsPage() {
                 </Link>
                 <div className="p-6 sm:p-10 flex flex-col gap-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-semibold text-[#eb4a2d] px-3 py-1 rounded-full bg-[#eb4a2d]/10">{p.category}</span>
+                    <span className="font-semibold text-[#cf3d1d] px-3 py-1 rounded-full bg-[#cf3d1d]/10">{p.category}</span>
                     <span className="font-semibold text-[#059669] px-3 py-1 rounded-full bg-[#059669]/10">Live</span>
                   </div>
-                  <h2 className="text-2xl sm:text-4xl font-black text-[#1e2530] dark:text-[#f3f4f6] leading-tight">
-                    <Link href={`/products/${p.slug}`} className="hover:text-[#eb4a2d] transition-colors">{p.name}</Link>
+                  <h2 className="text-2xl sm:text-4xl font-bold text-[#1e2530] dark:text-[#f3f4f6] leading-tight">
+                    <Link href={`/products/${p.slug}`} className="hover:text-[#cf3d1d] transition-colors">{p.name}</Link>
                   </h2>
                   <p className="text-base font-semibold text-[#1e2530] dark:text-[#f3f4f6]">{p.tagline}</p>
                   <p className="text-sm sm:text-base text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">{p.summary}</p>
                   <div className="grid grid-cols-3 gap-2.5">
                     {p.facts.map((f) => (
                       <div key={f.label} className="p-3 rounded-xl bg-[#f6f3ee] dark:bg-[#1a2130] text-center">
-                        <span className="block text-xl font-black text-[#1e2530] dark:text-[#f3f4f6]">{f.value}</span>
+                        <span className="block text-xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">{f.value}</span>
                         <span className="block text-xs text-[#6b7280] dark:text-[#9ca3af]">{f.label}</span>
                       </div>
                     ))}
                   </div>
                   <div className="flex flex-col sm:flex-row gap-3 pt-2 mt-auto">
-                    <a href={p.liveUrl} target="_blank" rel="noopener" className="clay-btn clay-btn-coral px-6 py-3 text-sm font-black">
+                    <a href={p.liveUrl} target="_blank" rel="noopener" className="clay-btn clay-btn-coral px-6 py-3 text-sm font-bold">
                       <span>{p.liveLabel}</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
@@ -121,9 +121,9 @@ export default function ProductsPage() {
         {/* ================= SECTION 03: CTA ================= */}
         <section className="relative py-14 sm:py-20 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 border-t border-[#ede9e0] dark:border-white/10 w-full">
           <div className="clay-card p-8 sm:p-12 text-center space-y-4 max-w-3xl mx-auto">
-            <h2 className="text-3xl sm:text-5xl font-black text-[#1e2530] dark:text-[#f3f4f6]">
+            <h2 className="text-3xl sm:text-5xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">
               Want something like this{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#eb4a2d] via-[#8b5cf6] to-[#3b82f6]">
+              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
                 built?
               </span>
             </h2>
@@ -131,7 +131,7 @@ export default function ProductsPage() {
               Tell us what you&apos;re trying to make. We&apos;ll reply within one business day.
             </p>
             <div className="pt-2">
-              <Link href="/contact" className="clay-btn clay-btn-coral px-8 py-3.5 text-base font-black">
+              <Link href="/contact" className="clay-btn clay-btn-coral px-8 py-3.5 text-base font-bold">
                 <span>Start a project</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>

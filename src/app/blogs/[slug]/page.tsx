@@ -136,13 +136,13 @@ export default async function BlogArticlePage({
           <header className="space-y-5">
             <Link
               href="/blogs"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6b7280] dark:text-[#9ca3af] hover:text-[#eb4a2d] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6b7280] dark:text-[#9ca3af] hover:text-[#cf3d1d] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" /> All blogs
             </Link>
 
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="font-bold text-[#eb4a2d] px-3 py-1 rounded-full bg-[#eb4a2d]/10">
+              <span className="font-bold text-[#cf3d1d] px-3 py-1 rounded-full bg-[#cf3d1d]/10">
                 {post.category}
               </span>
               <span className="inline-flex items-center gap-1 font-mono text-[#6b7280] dark:text-[#9ca3af] font-semibold">
@@ -157,7 +157,7 @@ export default async function BlogArticlePage({
               <span className="text-[#6b7280] dark:text-[#9ca3af]">• By {post.author}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[#1e2530] dark:text-[#f3f4f6] leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1e2530] dark:text-[#f3f4f6] leading-[1.12]">
               {post.title}
             </h1>
 
@@ -169,9 +169,9 @@ export default async function BlogArticlePage({
           {/* Key Takeaways */}
           <section
             aria-label="Key takeaways"
-            className="clay-card p-6 sm:p-8 space-y-4 border-l-4 border-[#eb4a2d]"
+            className="clay-card p-6 sm:p-8 space-y-4 border-l-4 border-[#cf3d1d]"
           >
-            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#eb4a2d]">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#cf3d1d]">
               <Sparkles className="w-4 h-4" />
               <span>Key takeaways</span>
             </div>
@@ -191,7 +191,7 @@ export default async function BlogArticlePage({
           <div className="clay-card p-6 sm:p-10 space-y-10">
             {post.sections.map((section) => (
               <section key={section.heading} className="space-y-4">
-                <h2 className="text-xl sm:text-2xl font-black text-[#1e2530] dark:text-[#f3f4f6] tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#1e2530] dark:text-[#f3f4f6] tracking-tight">
                   {section.heading}
                 </h2>
 
@@ -208,7 +208,7 @@ export default async function BlogArticlePage({
                   <ul className="space-y-2.5 pt-1">
                     {section.bullets.map((item) => (
                       <li key={item} className="flex gap-2.5">
-                        <span className="w-2 h-2 rounded-full bg-[#eb4a2d] shrink-0 mt-2" />
+                        <span className="w-2 h-2 rounded-full bg-[#cf3d1d] shrink-0 mt-2" />
                         <span className="text-sm sm:text-base text-[#1e2530] dark:text-[#f3f4f6] leading-relaxed font-medium">
                           {item}
                         </span>
@@ -219,7 +219,7 @@ export default async function BlogArticlePage({
 
                 {section.callout && (
                   <div className="p-4 sm:p-5 rounded-2xl bg-[#f6f3ee] dark:bg-[#1a2130] border border-[#ede9e0] dark:border-white/10 space-y-1.5 mt-3">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#eb4a2d] block">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#cf3d1d] block">
                       {section.callout.title}
                     </span>
                     <p className="text-xs sm:text-sm text-[#1e2530] dark:text-[#f3f4f6] font-medium leading-relaxed">
@@ -234,7 +234,7 @@ export default async function BlogArticlePage({
           {/* Article FAQs */}
           {post.faqs.length > 0 && (
             <section className="clay-card p-6 sm:p-8 space-y-5">
-              <h2 className="text-xl sm:text-2xl font-black text-[#1e2530] dark:text-[#f3f4f6]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">
                 Quick answers
               </h2>
               <div className="space-y-4">
@@ -243,7 +243,7 @@ export default async function BlogArticlePage({
                     key={faq.q}
                     className="p-4 rounded-2xl bg-[#f6f3ee] dark:bg-[#1a2130] space-y-1.5"
                   >
-                    <h3 className="text-sm sm:text-base font-black text-[#1e2530] dark:text-[#f3f4f6]">
+                    <h3 className="text-sm sm:text-base font-bold text-[#1e2530] dark:text-[#f3f4f6]">
                       {faq.q}
                     </h3>
                     <p className="text-xs sm:text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed font-medium">
@@ -266,7 +266,7 @@ export default async function BlogArticlePage({
                   <li key={id}>
                     <Link
                       href={`/services#${id}`}
-                      className="inline-block px-3 py-1.5 rounded-xl bg-[#f6f3ee] dark:bg-white/5 text-xs font-bold text-[#1e2530] dark:text-[#f3f4f6] hover:text-[#eb4a2d] transition-colors"
+                      className="inline-block px-3 py-1.5 rounded-xl bg-[#f6f3ee] dark:bg-white/5 text-xs font-bold text-[#1e2530] dark:text-[#f3f4f6] hover:text-[#cf3d1d] transition-colors"
                     >
                       {getServiceById(id)?.title ?? id}
                     </Link>
@@ -292,7 +292,7 @@ export default async function BlogArticlePage({
 
           {/* Keep Reading + CTA */}
           <section className="space-y-4">
-            <h2 className="text-lg font-black text-[#1e2530] dark:text-[#f3f4f6]">
+            <h2 className="text-lg font-bold text-[#1e2530] dark:text-[#f3f4f6]">
               More from our blog
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -302,10 +302,10 @@ export default async function BlogArticlePage({
                   href={`/blogs/${other.slug}`}
                   className="clay-card p-5 space-y-2 group block"
                 >
-                  <span className="text-[11px] font-mono font-bold text-[#eb4a2d] uppercase">
+                  <span className="text-[11px] font-mono font-bold text-[#cf3d1d] uppercase">
                     {other.category} • {other.readTime}
                   </span>
-                  <h3 className="text-base font-black text-[#1e2530] dark:text-[#f3f4f6] group-hover:text-[#eb4a2d] transition-colors">
+                  <h3 className="text-base font-bold text-[#1e2530] dark:text-[#f3f4f6] group-hover:text-[#cf3d1d] transition-colors">
                     {other.title}
                   </h3>
                 </Link>
@@ -315,7 +315,7 @@ export default async function BlogArticlePage({
 
           <div className="clay-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <h2 className="text-lg sm:text-xl font-black text-[#1e2530] dark:text-[#f3f4f6]">
+              <h2 className="text-lg sm:text-xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">
                 Ready to build this for your team?
               </h2>
               <p className="text-xs sm:text-sm text-[#4b5563] dark:text-[#9ca3af] font-medium">
@@ -324,7 +324,7 @@ export default async function BlogArticlePage({
             </div>
             <Link
               href="/contact"
-              className="clay-btn clay-btn-coral px-6 py-3 text-sm font-black shrink-0"
+              className="clay-btn clay-btn-coral px-6 py-3 text-sm font-bold shrink-0"
             >
               <span>Start a project</span>
               <ArrowRight className="w-4 h-4" />

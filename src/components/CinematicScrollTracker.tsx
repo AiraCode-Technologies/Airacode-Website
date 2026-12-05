@@ -29,7 +29,7 @@ export default function CinematicScrollTracker() {
       {/* Top Progress Bar */}
       <div className="h-1 w-full bg-[#ede8dc]/80 dark:bg-white/10 backdrop-blur-sm relative overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-[#eb4a2d] via-[#8b5cf6] to-[#3b82f6] transition-all duration-150 ease-out rounded-r-full"
+          className="h-full bg-[#cf3d1d] transition-all duration-150 ease-out rounded-r-full"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
@@ -40,7 +40,7 @@ export default function CinematicScrollTracker() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="pointer-events-auto w-8 h-8 rounded-full bg-white dark:bg-[#1f2937] shadow-sm border border-black/5 dark:border-white/10 flex items-center justify-center text-[#1e2530] dark:text-[#f3f4f6] hover:text-[#eb4a2d] hover:scale-110 active:scale-95 transition-all cursor-pointer"
+            className="pointer-events-auto w-8 h-8 rounded-full bg-white dark:bg-[#1f2937] shadow-sm border border-black/5 dark:border-white/10 flex items-center justify-center text-[#1e2530] dark:text-[#f3f4f6] hover:text-[#cf3d1d] hover:scale-110 active:scale-95 transition-all cursor-pointer"
             title="Return to top"
           >
             <ArrowUp className="w-4 h-4" />

@@ -4,14 +4,14 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "AIRACODE | AI Products, Websites & Automation for Growing Businesses",
+    name: "AIRACODE | Software studio: websites, web apps & AI",
     short_name: "AIRACODE",
     description:
-      "AIRACODE builds AI-powered websites, apps, AI agents and automations, and upgrades old systems, so your business runs faster with less manual work.",
+      "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and AI features for businesses.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f5f2eb",
-    theme_color: "#eb4a2d",
+    background_color: "#faf8f4",
+    theme_color: "#cf3d1d",
     lang: "en-US",
     categories: ["business", "technology", "productivity"],
     icons: [

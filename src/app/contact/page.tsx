@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: "How long does a project take?",
-    a: "Most projects take 1–4 months (16 weeks at most). You see a first working version within the first month, and we share progress every two weeks.",
+    a: "It depends on the size of the project. Your written plan includes a timeline before anything starts, and you see a working demo every week.",
   },
   {
     q: "Is my data safe? Will it be used to train AI?",
@@ -84,7 +84,7 @@ export default function ContactPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
-  // Prefill from links like /contact?service=agentic-ai
+  // Prefill from links like /contact?service=workflow-automation
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const service = params.get("service");
@@ -151,7 +151,7 @@ export default function ContactPage() {
   };
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-xl bg-[#f6f3ee] dark:bg-[#151a24] border border-[#ede9e0] dark:border-white/10 focus:border-[#eb4a2d] focus:bg-white dark:focus:bg-[#1a2130] text-sm outline-none transition-colors text-[#1e2530] dark:text-[#f3f4f6] placeholder:text-[#9ca3af]";
+    "w-full px-3.5 py-2.5 rounded-xl bg-[#f6f3ee] dark:bg-[#151a24] border border-[#ede9e0] dark:border-white/10 focus:border-[#cf3d1d] focus:bg-white dark:focus:bg-[#1a2130] text-sm outline-none transition-colors text-[#1e2530] dark:text-[#f3f4f6] placeholder:text-[#9ca3af]";
   const labelClass = "text-sm font-semibold text-[#1e2530] dark:text-[#f3f4f6]";
 
   return (
@@ -164,9 +164,9 @@ export default function ContactPage() {
         {/* ================= SECTION 01: HERO ================= */}
         <section className="relative pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-18 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 w-full">
           <div className="w-full max-w-[1800px] mx-auto text-center space-y-5">
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
+            <h1 className="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-bold text-[#1e2530] dark:text-[#f3f4f6] tracking-tight leading-[1.05]">
               Let&apos;s{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#eb4a2d] via-[#8b5cf6] to-[#3b82f6]">
+              <span className="text-[#cf3d1d] dark:text-[#ff7a5c]">
                 talk
               </span>
             </h1>
@@ -187,7 +187,7 @@ export default function ContactPage() {
                       <CheckCircle2 className="w-7 h-7" />
                     </div>
                     <div className="space-y-1">
-                      <h2 className="text-xl sm:text-2xl font-black text-[#1e2530] dark:text-[#f3f4f6]">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#1e2530] dark:text-[#f3f4f6]">
                         Thanks, {submittedData.name.split(" ")[0]}! We&apos;ve got your message.
                       </h2>
                       <p className="text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">
@@ -206,7 +206,7 @@ export default function ContactPage() {
                         "You get a clear plan and a fixed price. No obligation.",
                       ].map((step, i) => (
                         <li key={step} className="flex gap-3">
-                          <span className="w-6 h-6 rounded-full bg-[#eb4a2d]/10 text-[#eb4a2d] text-xs font-bold flex items-center justify-center shrink-0">
+                          <span className="w-6 h-6 rounded-full bg-[#cf3d1d]/10 text-[#cf3d1d] text-xs font-bold flex items-center justify-center shrink-0">
                             {i + 1}
                           </span>
                           <span>{step}</span>
@@ -226,7 +226,7 @@ export default function ContactPage() {
                     >
                       Send another message
                     </button>
-                    <Link href="/products" className="text-sm font-bold text-[#eb4a2d] hover:underline">
+                    <Link href="/products" className="text-sm font-bold text-[#cf3d1d] hover:underline">
                       While you wait, see what we&apos;ve built →
                     </Link>
                   </div>
@@ -234,7 +234,7 @@ export default function ContactPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   {submitError && (
-                    <div role="alert" className="p-3 rounded-xl bg-[#eb4a2d]/10 border border-[#eb4a2d]/20 text-[#c0392b] text-sm font-medium">
+                    <div role="alert" className="p-3 rounded-xl bg-[#cf3d1d]/10 border border-[#cf3d1d]/20 text-[#c0392b] text-sm font-medium">
                       {submitError}
                     </div>
                   )}
@@ -304,7 +304,7 @@ export default function ContactPage() {
                   <label className="flex items-center gap-2.5 text-sm text-[#4b5563] dark:text-[#9ca3af] cursor-pointer">
                     <input type="checkbox" checked={formData.ndaRequired}
                       onChange={(e) => update("ndaRequired", e.target.checked)}
-                      className="w-4 h-4 accent-[#eb4a2d]" />
+                      className="w-4 h-4 accent-[#cf3d1d]" />
                     Please send me an NDA before I share details
                   </label>
 
@@ -320,9 +320,9 @@ export default function ContactPage() {
             {/* Side info */}
             <aside className="lg:col-span-4 space-y-4">
               <div className="clay-card p-6 space-y-2">
-                <Mail className="w-5 h-5 text-[#eb4a2d]" />
+                <Mail className="w-5 h-5 text-[#cf3d1d]" />
                 <h2 className="text-base font-bold text-[#1e2530] dark:text-[#f3f4f6]">Prefer email?</h2>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm font-semibold text-[#eb4a2d] hover:underline break-all">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm font-semibold text-[#cf3d1d] hover:underline break-all">
                   {CONTACT_EMAIL}
                 </a>
               </div>
@@ -334,7 +334,7 @@ export default function ContactPage() {
               <div className="clay-card p-6 space-y-2">
                 <CalendarClock className="w-5 h-5 text-[#059669]" />
                 <h2 className="text-base font-bold text-[#1e2530] dark:text-[#f3f4f6]">Typical timeline</h2>
-                <p className="text-sm text-[#4b5563] dark:text-[#9ca3af]">Most projects take 1–4 months, never more than 16 weeks.</p>
+                <p className="text-sm text-[#4b5563] dark:text-[#9ca3af]">Agreed in your written plan, with a demo every week.</p>
                 <Link href="/products" className="text-sm font-semibold text-[#059669] hover:underline">
                   See what we&apos;ve built →
                 </Link>
@@ -360,7 +360,7 @@ export default function ContactPage() {
                       className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 cursor-pointer"
                     >
                       <span className="text-sm sm:text-base font-bold text-[#1e2530] dark:text-[#f3f4f6]">{faq.q}</span>
-                      <ChevronDown className={`w-4 h-4 text-[#eb4a2d] shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 text-[#cf3d1d] shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                     </button>
                     {isOpen && (
                       <div className="px-4 sm:px-5 pb-5 text-sm text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">

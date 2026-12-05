@@ -34,7 +34,7 @@ const contactFaqs = [
   },
   {
     q: "How long does a project take?",
-    a: "Most projects take 1–4 months (16 weeks at most). You see a first working version within the first month, and we share progress every two weeks.",
+    a: "It depends on the size of the project. Your written plan includes a timeline before anything starts, and you see a working demo every week.",
   },
   {
     q: "Is my data safe? Will it be used to train AI?",

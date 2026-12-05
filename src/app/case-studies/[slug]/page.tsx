@@ -23,7 +23,7 @@ export default function OldCaseStudyPage() {
       <RedirectTo href="/products" />
       <p className="text-sm text-[#4b5563] dark:text-[#9ca3af]">
         This page has moved.{" "}
-        <Link href="/products" className="font-bold text-[#eb4a2d] underline">
+        <Link href="/products" className="font-bold text-[#cf3d1d] underline">
           See our products
         </Link>
       </p>
