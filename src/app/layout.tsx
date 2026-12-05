@@ -10,9 +10,14 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "AIRACODE | AI Products, Websites & Automation for Growing Businesses",
+  title: {
+    default: "AIRACODE | AI Products, Websites & Automation for Growing Businesses",
+    template: "%s | AIRACODE",
+  },
   description:
     "We build AI-powered websites, apps and automations, and upgrade old systems, so your business runs faster with less manual work.",
+  applicationName: "AIRACODE",
+  category: "technology",
   keywords: [
     "AIRACODE",
     "AI Website Development",
@@ -24,11 +29,33 @@ export const metadata: Metadata = {
     "Data Analysis and Data Engineering",
     "Enterprise Workflow Automation",
     "Agentic AI and Autonomous Workflows",
+    "Sawari Driving Simulator",
   ],
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://airacode.online"),
-  authors: [{ name: "AIRACODE Technologies" }],
+  authors: [{ name: "AIRACODE Technologies", url: "https://airacode.online" }],
+  creator: "AIRACODE Technologies",
+  publisher: "AIRACODE Technologies",
   alternates: {
-    canonical: "https://airacode.online",
+    canonical: "/",
+    types: {
+      "text/plain": [{ url: "/llms.txt", title: "AIRACODE LLMs.txt" }],
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
   },
   icons: {
     icon: [
@@ -76,7 +103,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f2eb",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f2eb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0e14" },
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -92,6 +122,9 @@ export default function RootLayout({
       <head>
         {/* Security: Enforce HTTPS & upgrade insecure requests automatically */}
         <meta httpEquiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+
+        {/* GEO LLM Context Discovery */}
+        <link rel="llms-txt" href="/llms.txt" />
 
         {/* Structured Data / Organization & WebSite Schema */}
         <JsonLd />

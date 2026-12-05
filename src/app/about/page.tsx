@@ -17,11 +17,28 @@ import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import SiteBackground from "@/components/SiteBackground";
 import SectionHeader from "@/components/SectionHeader";
+import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "About Us | AIRACODE",
+  title: "About Us — 4 Engineers, One Team",
   description:
     "AIRACODE is a team of four engineers who work as one: AI, full-stack, cloud and automation, together on every project.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About Us — 4 Engineers, One Team | AIRACODE",
+    description:
+      "Four engineers working together as one team on AI, full-stack apps, cloud hosting and business automations.",
+    url: "https://airacode.online/about",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | AIRACODE",
+    description:
+      "Four engineers. One team. AI, websites, cloud and automations built in 1–4 months.",
+  },
 };
 
 const team = [
@@ -100,6 +117,21 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Overview", path: "/" },
+          { name: "About Us", path: "/about" },
+        ]}
+      />
+      <PageJsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About AIRACODE Technologies",
+          url: "https://airacode.online/about",
+          mainEntity: { "@id": "https://airacode.online/#organization" },
+        }}
+      />
       <CinematicScrollTracker />
       <SiteBackground />
       <Navbar />

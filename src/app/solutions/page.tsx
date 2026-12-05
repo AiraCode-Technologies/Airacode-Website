@@ -19,11 +19,28 @@ import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import SiteBackground from "@/components/SiteBackground";
 import SectionHeader from "@/components/SectionHeader";
+import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Solutions | AIRACODE",
+  title: "Solutions — Zero-Downtime System Upgrades & Private AI",
   description:
     "How AIRACODE upgrades old business systems step by step, adds AI where it helps most, and keeps your data private.",
+  alternates: {
+    canonical: "/solutions",
+  },
+  openGraph: {
+    title: "Solutions — Zero-Downtime System Upgrades & Private AI | AIRACODE",
+    description:
+      "Replace old systems one piece at a time and add private AI while your business keeps running.",
+    url: "https://airacode.online/solutions",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Solutions — Zero-Downtime System Upgrades | AIRACODE",
+    description:
+      "Four-step legacy upgrade process and private AI deployments across FinTech, HealthTech, Commerce, and Logistics.",
+  },
 };
 
 export default function SolutionsPage() {
@@ -60,6 +77,47 @@ export default function SolutionsPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Overview", path: "/" },
+          { name: "Solutions", path: "/solutions" },
+        ]}
+      />
+      <PageJsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: "How AIRACODE Upgrades Legacy Systems Without Downtime",
+          description:
+            "Four-step methodology to modernize legacy systems one piece at a time while keeping business operations online.",
+          step: [
+            {
+              "@type": "HowToStep",
+              position: 1,
+              name: "Copy your data",
+              text: "We copy your live data into a new, modern system. The old system keeps working as normal.",
+            },
+            {
+              "@type": "HowToStep",
+              position: 2,
+              name: "Rebuild in pieces",
+              text: "We rebuild one feature at a time and move it over, instead of replacing everything at once.",
+            },
+            {
+              "@type": "HowToStep",
+              position: 3,
+              name: "Add private AI",
+              text: "Where AI helps, we add it, running inside your own cloud account so your data stays yours.",
+            },
+            {
+              "@type": "HowToStep",
+              position: 4,
+              name: "Switch over safely",
+              text: "We move users over gradually and watch closely, with a one-click way back if needed.",
+            },
+          ],
+        }}
+      />
       <CinematicScrollTracker />
       <SiteBackground />
       <Navbar />

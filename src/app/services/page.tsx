@@ -19,12 +19,29 @@ import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import SiteBackground from "@/components/SiteBackground";
 import SectionHeader from "@/components/SectionHeader";
 import TechStackGrid from "@/components/TechStackGrid";
+import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 import { servicesData } from "@/data/servicesData";
 
 export const metadata: Metadata = {
-  title: "Services | AIRACODE",
+  title: "Services — AI Websites, Apps, Agents & Cloud",
   description:
     "AI-powered websites, AI apps, AI agents, business automation, data dashboards, cloud hosting, custom AI models and website care, explained simply.",
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: "Services — AI Websites, Apps, Agents & Cloud | AIRACODE",
+    description:
+      "Everything you need to build, run and grow with AI, from a first website to a full product.",
+    url: "https://airacode.online/services",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Services — AI Websites, Apps, Agents & Cloud | AIRACODE",
+    description:
+      "Eight ways AIRACODE helps businesses save time and grow with AI.",
+  },
 };
 
 const iconMap: Record<string, React.ElementType> = {
@@ -52,6 +69,26 @@ const clayAccents = [
 export default function ServicesPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Overview", path: "/" },
+          { name: "Services", path: "/services" },
+        ]}
+      />
+      <PageJsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "AIRACODE Services",
+          itemListElement: servicesData.map((s, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: s.title,
+            description: s.description,
+            url: `https://airacode.online/services#${s.id}`,
+          })),
+        }}
+      />
       <CinematicScrollTracker />
       <SiteBackground />
       <Navbar />

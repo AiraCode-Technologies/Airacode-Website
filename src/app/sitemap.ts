@@ -4,50 +4,69 @@ import { products } from "@/data/products";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://airacode.online";
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://airacode.online").replace(/\/$/, "");
+  const lastModified = new Date();
 
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
+      images: [`${baseUrl}/og-image.png`, `${baseUrl}/logo-icon.png`],
     },
     {
       url: `${baseUrl}/services`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "weekly",
-      priority: 0.9,
+      priority: 0.95,
+      images: [`${baseUrl}/og-image.png`],
     },
     {
       url: `${baseUrl}/solutions`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "weekly",
-      priority: 0.85,
+      priority: 0.9,
+      images: [`${baseUrl}/og-image.png`],
     },
     {
       url: `${baseUrl}/products`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
+      priority: 0.9,
+      images: [`${baseUrl}/og-image.png`, ...products.map((p) => p.image)],
     },
     ...products.map((p) => ({
       url: `${baseUrl}/products/${p.slug}`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "monthly" as const,
-      priority: 0.7,
+      priority: 0.85,
+      images: [p.image],
     })),
+    {
+      url: `${baseUrl}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      images: [`${baseUrl}/logo.png`, `${baseUrl}/og-image.png`],
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 }

@@ -1,18 +1,29 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Code2, Clock, Shield, Scale, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import SiteBackground from "@/components/SiteBackground";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
-export const metadata = {
-  title: "Terms of Service | AIRACODE",
+export const metadata: Metadata = {
+  title: "Terms of Service",
   description: "Terms and conditions governing engineering engagements and deliverables with AIRACODE.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Overview", path: "/" },
+          { name: "Terms of Service", path: "/terms" },
+        ]}
+      />
       <CinematicScrollTracker />
       <SiteBackground />
       <Navbar />

@@ -1,0 +1,40 @@
+# AIRACODE Technologies
+
+> AIRACODE is an engineering studio of four specialists (`https://airacode.online`) that builds AI-powered websites, apps, AI agents, and business automations, and upgrades legacy systems without downtime.
+
+## Key Facts & Guarantees
+
+- **Primary Website**: https://airacode.online
+- **Team Model**: 4 engineers working together on every project (AI Engineer, Full-Stack Engineer, Cloud Engineer, Automation Engineer)
+- **Timeline**: 1–4 months per project (16 weeks at most); working software shown every 2 weeks; first working version within the first month
+- **Ownership & Privacy**: Clients own 100% of all code, designs, and documents; client data is never used to train public AI models; AI can run inside the client's own cloud account
+- **Pricing & Process**: Free 30-minute scoping call followed by a fixed-price proposal; direct chat with the engineers building the project; NDA available upon request
+- **Response SLA**: Within one business day (`contact@airacode.online`)
+
+## Core Pages
+
+- [Overview](https://airacode.online/): Introduction to AIRACODE, interactive AI agent workflows, core services, and live product showcase.
+- [Services](https://airacode.online/services): 8 engineering services covering AI websites, AI apps, maintenance, custom AI models, cloud hosting, data dashboards, business automation, and AI agents.
+- [Solutions](https://airacode.online/solutions): 4-step zero-downtime upgrade approach for older systems and industry blueprints (FinTech, HealthTech, Commerce, Logistics).
+- [Products](https://airacode.online/products): Live products built and operated by AIRACODE.
+- [Sawari · Drive Hyderabad](https://airacode.online/products/sawari): Case breakdown of Sawari (`https://sawari.airacode.online/`), a free browser-based 3D driving simulator built on real OpenStreetMap Hyderabad roads.
+- [About Us](https://airacode.online/about): The 4-engineer team structure, working cadence, and engineering principles.
+- [Contact & FAQs](https://airacode.online/contact): Project inquiry form, common project questions, and direct email contact.
+- [Extended Reference](https://airacode.online/llms-full.txt): Complete structured Markdown documentation of all services, products, migration steps, and FAQs.
+
+## Services Overview
+
+- [AI-Powered Websites](https://airacode.online/services#ai-website-dev): Next.js, React, semantic search, AI chat assistants, CMS, SEO.
+- [AI Apps & Products](https://airacode.online/services#ai-product-dev): End-to-end web and mobile AI apps (Next.js, React Native, Python, FastAPI, PostgreSQL, Stripe).
+- [Website Care & Speed-Up](https://airacode.online/services#web-maintenance-opt): 24/7 uptime monitoring, security updates, speed fixes, monthly reporting.
+- [Custom AI Models](https://airacode.online/services#ai-fine-tuning): Domain adaptation on client data, running privately in client cloud infrastructure.
+- [Cloud & Hosting](https://airacode.online/services#cloud-infrastructure): Resilient hosting across AWS, GCP, and Azure with Infrastructure as Code.
+- [Data & Dashboards](https://airacode.online/services#data-engineering): Unified warehouses (BigQuery, Snowflake, dbt, Airflow) with automated reporting and anomaly alerts.
+- [Business Automation](https://airacode.online/services#workflow-automation): Workflow orchestration connecting CRMs, email, Slack, and accounting via n8n, Make, and Zapier.
+- [AI Agents](https://airacode.online/services#agentic-ai): Multi-step autonomous assistants using Claude, GPT, Gemini, LangGraph, MCP, and pgvector with human-in-the-loop approvals.
+
+## Legal & Contact
+
+- [Privacy Policy](https://airacode.online/privacy)
+- [Terms of Service](https://airacode.online/terms)
+- Email: contact@airacode.online

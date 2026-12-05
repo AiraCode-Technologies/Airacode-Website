@@ -235,6 +235,12 @@ https://airacode.online`,
             <Link href="/contact" className="hover:text-[#eb4a2d] transition-colors">
               Contact
             </Link>
+            <a href="/sitemap.xml" className="hover:text-[#eb4a2d] transition-colors">
+              Sitemap
+            </a>
+            <a href="/llms.txt" className="hover:text-[#eb4a2d] transition-colors">
+              LLMs.txt
+            </a>
           </div>
         </div>
       </div>

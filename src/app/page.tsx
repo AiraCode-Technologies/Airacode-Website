@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CirclePlay } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -10,6 +11,12 @@ import HeroClayDiorama from "@/components/HeroClayDiorama";
 import ServicesGrid from "@/components/ServicesGrid";
 import InteractiveAgentTerminal from "@/components/InteractiveAgentTerminal";
 import { products } from "@/data/products";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   return (

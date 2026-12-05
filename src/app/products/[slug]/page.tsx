@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import SiteBackground from "@/components/SiteBackground";
+import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 import { products, getProductBySlug } from "@/data/products";
 import { getServiceById } from "@/data/servicesData";
 
@@ -20,10 +21,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = getProductBySlug(slug);
   if (!p) return {};
   return {
-    title: `${p.name}: ${p.tagline} | AIRACODE`,
+    title: `${p.name}: ${p.tagline}`,
     description: p.summary,
-    alternates: { canonical: `https://airacode.online/products/${p.slug}` },
-    openGraph: { images: [p.image] },
+    alternates: { canonical: `/products/${p.slug}` },
+    openGraph: {
+      title: `${p.name}: ${p.tagline} | AIRACODE`,
+      description: p.summary,
+      url: `https://airacode.online/products/${p.slug}`,
+      type: "website",
+      images: [{ url: p.image, alt: p.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${p.name} | AIRACODE`,
+      description: p.summary,
+      images: [p.image],
+    },
   };
 }
 
@@ -34,6 +47,34 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Overview", path: "/" },
+          { name: "Products", path: "/products" },
+          { name: p.name, path: `/products/${p.slug}` },
+        ]}
+      />
+      <PageJsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: p.name,
+          description: p.summary,
+          url: p.liveUrl,
+          sameAs: `https://airacode.online/products/${p.slug}`,
+          applicationCategory: "GameApplication",
+          operatingSystem: "Web Browser",
+          isAccessibleForFree: true,
+          inLanguage: ["en", "hi", "ur", "te"],
+          image: p.image,
+          creator: { "@id": "https://airacode.online/#organization" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+          },
+        }}
+      />
       <CinematicScrollTracker />
       <SiteBackground />
       <Navbar />
