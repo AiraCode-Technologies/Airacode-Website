@@ -86,7 +86,7 @@ https://airacode.online`,
               </span>
             </Link>
             <p className="text-base leading-relaxed max-w-md">
-              A small software studio. We build our own products, and websites, web apps and AI features for businesses.
+              A small software studio. We build our own products, and websites, web apps and custom AI agents for businesses.
             </p>
             <a
               href="https://sawari.airacode.online/"

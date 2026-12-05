@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | AIRACODE",
   },
   description:
-    "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and AI features for businesses.",
+    "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and custom AI agents for businesses.",
   applicationName: "AIRACODE",
   category: "technology",
   keywords: [
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AIRACODE | Software studio: websites, web apps & AI",
     description:
-      "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and AI features for businesses.",
+      "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and custom AI agents for businesses.",
     url: SITE_URL,
     siteName: "AIRACODE",
     type: "website",
@@ -105,7 +105,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AIRACODE | Software studio: websites, web apps & AI",
     description:
-      "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and AI features for businesses.",
+      "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and custom AI agents for businesses.",
     images: [`${SITE_URL}/og-image.png`],
   },
 };

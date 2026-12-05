@@ -79,11 +79,11 @@ export const servicesData: ServiceItem[] = [
   {
     id: "workflow-automation",
     slug: "ai-automation",
-    title: "AI features & automation",
-    shortTitle: "AI / automation",
-    tagline: "Useful AI and automation added where it saves real time",
+    title: "Custom AI agents & automation",
+    shortTitle: "AI agents / automation",
+    tagline: "AI agents built for your business, plus automation around them",
     description:
-      "We add AI where it genuinely helps, such as answering common questions, drafting replies or sorting incoming requests, and automate the repetitive steps around it. A person stays in charge of anything important.",
+      "We build custom AI agents for your business: they read your documents and data, use your tools (email, Telegram, WhatsApp, Google apps) and handle routine work, with a person approving anything important. Plus the automation that connects it all.",
     badge: "AI",
     iconName: "Bot",
     metrics: [
@@ -93,14 +93,16 @@ export const servicesData: ServiceItem[] = [
     ],
     deliverables: [
       "An honest look at whether AI is the right fit for the task",
+      "A custom agent for your business: answers, drafts, sorts and follows up",
+      "Connected to your tools: email (SMTP), Telegram, WhatsApp, Google apps",
       "Chat or search over your own documents and FAQs",
       "Automations that move data between the tools you already use",
       "Clear limits: the AI asks a person before anything important",
       "A log of what was done, so you can check it",
     ],
-    techStack: ["Claude", "OpenAI", "Python", "Node.js", "Resend", "PostgreSQL"],
+    techStack: ["Claude", "OpenAI", "Python", "Node.js", "Telegram", "SMTP email", "PostgreSQL"],
     useCases: [
-      "Answering common customer questions",
+      "An agent that answers customers on WhatsApp or Telegram",
       "Turning emails or forms into organised records",
       "Drafting routine documents for review",
     ],

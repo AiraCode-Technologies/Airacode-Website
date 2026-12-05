@@ -53,13 +53,13 @@ export default function JsonLd() {
         },
         image: `${SITE_URL}/og-image.png`,
         description:
-          "AIRACODE is a small software studio. It builds and runs its own products, starting with the Sawari driving simulator, and builds websites, web apps and AI features for businesses.",
+          "AIRACODE is a small software studio. It builds and runs its own products, starting with the Sawari driving simulator, and builds websites, web apps and custom AI agents for businesses.",
         email: "contact@airacode.online",
         areaServed: "Worldwide",
         knowsAbout: [
           "Website development",
           "Web apps and MVPs",
-          "AI features and automation",
+          "Custom AI agents and automation",
           "3D and interactive web (Three.js)",
           "Driving simulation",
         ],
@@ -121,7 +121,7 @@ export default function JsonLd() {
         url: SITE_URL,
         name: "AIRACODE",
         description:
-          "AIRACODE, a small software studio: our own products, plus websites, web apps and AI features for businesses.",
+          "AIRACODE, a small software studio: our own products, plus websites, web apps and custom AI agents for businesses.",
         inLanguage: "en-US",
         publisher: {
           "@id": `${SITE_URL}/#organization`,

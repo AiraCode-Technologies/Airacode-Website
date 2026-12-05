@@ -5,7 +5,7 @@ import { sawariReleaseCount } from "@/data/shippingLog";
 // test and ship. Said plainly, because it's why we're fast and why quotes stay low.
 const steps = [
   { title: "Your requirements, written down", desc: "Every screen, rule and edge case goes into a short spec you approve. It's what the AI builds from." },
-  { title: "AI agents build from the spec", desc: "Claude Code, Cursor and Copilot write the first draft of each feature in hours, not days." },
+  { title: "AI agents build from the spec", desc: "Claude Code, Codex, Cursor and OpenCode write the first draft of each feature in hours, not days." },
   { title: "Engineers review and test everything", desc: "We read every change, test on real phones and computers, and fix what the AI gets wrong." },
   { title: "You check it every week", desc: "A working demo every week, so what ships is what you asked for." },
 ];
@@ -26,9 +26,9 @@ export default function AiBuildPanel() {
             instead of months, at a lower fixed price.
           </p>
           <div className="flex items-center gap-4 text-white/80">
-            {["Claude", "Cursor", "GitHub Copilot", "v0", "Gemini"].map((t) => (
+            {["Claude", "Codex", "Cursor", "OpenCode", "21st.dev"].map((t) => (
               <span key={t} title={t} className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
-                <ToolLogo name={t} className="w-5 h-5" />
+                <ToolLogo name={t} className="w-5 h-5" onDark />
               </span>
             ))}
           </div>
