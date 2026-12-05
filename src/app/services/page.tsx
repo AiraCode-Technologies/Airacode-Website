@@ -5,6 +5,8 @@ import StageHero from "@/components/StageHero";
 import ServiceExplorer from "@/components/ServiceExplorer";
 import CtaPanel from "@/components/CtaPanel";
 import { techStack } from "@/data/techStack";
+import ToolLogo from "@/components/ToolLogo";
+import AiBuildPanel from "@/components/AiBuildPanel";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
@@ -126,31 +128,42 @@ export default function ServicesPage() {
           </div>
         </section>
 
+        <section className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-14 sm:pt-20 w-full">
+          <div className="max-w-[1200px] mx-auto">
+            <AiBuildPanel />
+          </div>
+        </section>
+
         <section id="stack" className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 sm:py-20 w-full scroll-mt-24">
-          <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4 space-y-3">
+          <div className="max-w-[1200px] mx-auto">
+            <div className="max-w-2xl space-y-3 mb-10">
               <h2 className="text-balance text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#1e2530] dark:text-[#f3f4f6]">Tools we use</h2>
               <p className="text-base text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">
-                A short list of proven tools we use every day, including on our own products.
+                Proven tools we use every day, including on our own products. We pick what fits your project and
+                budget, and set it up in accounts you own.
               </p>
             </div>
-            <dl className="lg:col-span-8 divide-y divide-[#1e2530]/10 dark:divide-white/10 border-y border-[#1e2530]/10 dark:border-white/10">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {techStack.map((g) => (
-                <div key={g.id} className="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-2 sm:gap-6 py-5">
-                  <dt>
-                    <span className="block text-base font-semibold text-[#1e2530] dark:text-[#f3f4f6]">{g.title}</span>
-                    <span className="block text-sm text-[#6b7280] dark:text-[#9ca3af]">{g.description}</span>
-                  </dt>
-                  <dd className="flex flex-wrap gap-1.5 content-start">
+                <div key={g.id} className="clay-card p-6 flex flex-col gap-4">
+                  <div>
+                    <h3 className="text-base font-semibold text-[#1e2530] dark:text-[#f3f4f6]">{g.title}</h3>
+                    <p className="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-0.5">{g.description}</p>
+                  </div>
+                  <ul className="grid grid-cols-2 gap-2">
                     {g.tools.map((t) => (
-                      <span key={t} className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#1e2530]/[0.05] dark:bg-white/5 text-[#1e2530] dark:text-[#e5e7eb]">
-                        {t}
-                      </span>
+                      <li
+                        key={t}
+                        className="group flex items-center gap-2.5 rounded-xl border border-[#1e2530]/10 dark:border-white/10 px-3 py-2.5 text-sm text-[#1e2530] dark:text-[#e5e7eb] hover:border-[#1e2530]/25 dark:hover:border-white/25 transition-colors"
+                      >
+                        <ToolLogo name={t} className="w-5 h-5 shrink-0" />
+                        <span className="truncate">{t}</span>
+                      </li>
                     ))}
-                  </dd>
+                  </ul>
                 </div>
               ))}
-            </dl>
+            </div>
           </div>
         </section>
 
