@@ -20,6 +20,7 @@ export default function Navbar() {
     { name: "Services", href: "/services" },
     { name: "How we work", href: "/solutions" },
     { name: "Products", href: "/products" },
+    { name: "Blogs", href: "/blogs" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
   ];
@@ -52,14 +53,14 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Tactile Pills */}
-          <nav className="hidden md:flex items-center gap-1.5 lg:gap-3">
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
             {navLinks.map((link) => {
               const isActive = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`px-4 sm:px-5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 ${
+                  className={`px-3 lg:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 ${
                     isActive
                       ? "bg-[#ede9e0] dark:bg-white/10 text-[#cf3d1d] shadow-[inset_3px_3px_6px_rgba(30,37,48,0.08),inset_-2px_-2px_5px_rgba(255,255,255,0.8)] dark:shadow-none"
                       : "text-[#4b5563] dark:text-[#9ca3af] hover:text-[#1e2530] dark:hover:text-white hover:bg-[#f6f3ee] dark:hover:bg-white/5"

@@ -1,0 +1,83 @@
+# AIRACODE Technologies: Full Reference
+
+> Canonical Domain: https://airacode.online
+> Summary: AIRACODE is a small, new software studio. It builds and runs its own products, starting with Sawari (a free 3D driving simulator on real Hyderabad roads), and builds websites, web apps, AI features and 3D interactive experiences for businesses.
+
+---
+
+## 1. How We Work (`/solutions`)
+
+1. **Free call**: 30 minutes to understand what the client needs and whether AIRACODE is the right fit.
+2. **Written plan and fixed quote**: what the first version includes and leaves out, the timeline, and one fixed price. Nothing starts until the client agrees.
+3. **Build in small steps**: a working demo every week.
+4. **Launch in the client's accounts**: tested on real devices, launched on the client's domain and hosting, with code, logins and hand-over notes.
+5. **After launch**: fixes for anything broken in what was delivered; further work agreed separately, no lock-in.
+
+### Principles
+- **Ownership**: clients own all code, designs, documents, domains and hosting accounts.
+- **Private data**: client data stays in the client's accounts and is only used to build what was asked for.
+- **People stay in charge**: any AI we build asks a person before doing anything important.
+- **Plain language**: no jargon in plans, quotes or updates.
+
+---
+
+## 2. Live Product: Sawari · Drive Hyderabad
+
+- **Product Page**: https://airacode.online/products/sawari
+- **Live App**: https://sawari.airacode.online/
+- **Category**: Education & simulation (Free, runs in the browser on phones, tablets, and computers — no download or sign-up required)
+- **What It Solves**: Gives new drivers in Hyderabad a free, realistic 3D environment to practice driving on real city routes before entering real traffic.
+- **Capabilities**:
+  - 5 real Hyderabad routes (including Tank Bund, Necklace Road, the Old City around Charminar, and HITEC City over the Durgam Cheruvu cable bridge) built from OpenStreetMap elevation and road geometry
+  - 4 drivable vehicles (car, SUV, pickup truck, motorbike)
+  - Left-hand traffic rules, signals, adjustable AI traffic density, pedestrians on footpaths and zebra crossings
+  - Turn-by-turn spoken directions and driving fault debriefs (speeding, red lights, missed indicators)
+  - 4 times of day (morning, midday, evening, night)
+  - 4 website languages: English, Hindi, Urdu, and Telugu
+- **Stack**: Three.js, JavaScript, OpenStreetMap, Vite, Python, Vercel.
+
+---
+
+## 3. Services (`/services`)
+
+### 3.1 Websites for businesses (`/services#ai-website-dev`)
+Fast, phone-first websites with contact forms, SEO basics, analytics and editable content. Stack: Next.js, React, TypeScript, Tailwind CSS, Vercel.
+
+### 3.2 Web apps & MVPs (`/services#ai-product-dev`)
+A focused first version of a web app (accounts, dashboards, data) with a weekly demo and hand-over notes. Stack: Next.js, React, TypeScript, Node.js, PostgreSQL, Vercel.
+
+### 3.3 AI features & automation (`/services#workflow-automation`)
+AI where it genuinely helps (answering common questions, chat over documents, sorting requests) plus automations between existing tools, with a person approving anything important. Stack: Claude, OpenAI, Python, Node.js, Resend, PostgreSQL.
+
+### 3.4 3D & interactive web (`/services#interactive-3d`)
+Real-time 3D in the browser that runs on phones: simulators, product viewers, maps in 3D. The work behind Sawari. Stack: Three.js, JavaScript, WebGL, OpenStreetMap, Vite.
+
+All services: fixed quote after a free call; the client owns all code.
+
+---
+
+## 5. Blog Guides (`/blogs`)
+
+- [AI Agents With Human Checks: How to Automate Operations Without Risk](https://airacode.online/blogs/ai-agents-with-human-approval-for-operations): Three-tier permission design separating autonomous reads from approval-gated external or state-changing actions, with full audit logs.
+- [How to Upgrade Old Business Software Without Stopping Operations](https://airacode.online/blogs/upgrade-legacy-systems-without-downtime): Four-step incremental upgrade covering live data mirroring, piece-by-piece rebuilding, private AI integration, and gradual rollback-ready cutovers.
+- [Running AI Inside Your Own Cloud vs. Public AI APIs: A Practical Guide](https://airacode.online/blogs/private-vpc-ai-vs-public-apis-for-business-data): Tradeoffs across compliance, latency, private VPC hosting on AWS/GCP/Azure, and compact fine-tuned models.
+- [Connecting Your CRM, Invoicing, and Spreadsheets With Workflow Automation](https://airacode.online/blogs/automating-crm-erp-and-invoicing-with-workflows): Building resilient automation pipelines with self-hosted n8n, AI document parsing, idempotency, and error alerting.
+- [Why Keyword Search Fails Visitors — And How Semantic Search Fixes It](https://airacode.online/blogs/semantic-search-and-ai-assistants-for-business-websites): Vector search, grounded AI chat assistants, Core Web Vitals, SEO, and Generative Engine Optimization (GEO).
+- [Building Sawari: A 3D Hyderabad Driving Simulator in a Mobile Browser](https://airacode.online/blogs/how-we-built-sawari-3d-driving-simulator-in-the-browser): Engineering architecture behind Sawari's OpenStreetMap terrain pipeline, Three.js mobile optimization, traffic AI, and four-language web launch.
+
+---
+
+## 6. Frequently Asked Questions (`/contact`)
+
+- **How quickly will you reply?** Within one business day.
+- **How much does a project cost?** After a free 30-minute call, AIRACODE sends a fixed-price quote.
+- **How long does a project take?** It depends on the size; the written plan includes a timeline, and there is a working demo every week.
+- **Who owns the code?** The client owns all code, designs and documents.
+- **Can you sign an NDA?** Yes, before any details are shared.
+
+---
+
+## 7. Contact
+
+- **Web**: https://airacode.online/contact
+- **Email**: contact@airacode.online

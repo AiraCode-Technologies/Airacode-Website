@@ -1,18 +1,29 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck, Lock, Database, Server } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import SiteBackground from "@/components/SiteBackground";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
-export const metadata = {
-  title: "Privacy Policy | AIRACODE",
+export const metadata: Metadata = {
+  title: "Privacy Policy",
   description: "How AIRACODE protects your confidentiality, intellectual property, and proprietary data.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 export default function PrivacyPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Overview", path: "/" },
+          { name: "Privacy Policy", path: "/privacy" },
+        ]}
+      />
       <CinematicScrollTracker />
       <SiteBackground />
       <Navbar />

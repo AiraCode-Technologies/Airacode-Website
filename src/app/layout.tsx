@@ -10,9 +10,14 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "AIRACODE | Software studio: websites, web apps & AI",
+  title: {
+    default: "AIRACODE | Software studio: websites, web apps & AI",
+    template: "%s | AIRACODE",
+  },
   description:
     "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and AI features for businesses.",
+  applicationName: "AIRACODE",
+  category: "technology",
   keywords: [
     "AIRACODE",
     "website development",
@@ -24,9 +29,30 @@ export const metadata: Metadata = {
     "Sawari driving simulator",
   ],
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://airacode.online"),
-  authors: [{ name: "AIRACODE Technologies" }],
+  authors: [{ name: "AIRACODE Technologies", url: "https://airacode.online" }],
+  creator: "AIRACODE Technologies",
+  publisher: "AIRACODE Technologies",
   alternates: {
-    canonical: "https://airacode.online",
+    canonical: "/",
+    types: {
+      "text/plain": [{ url: "/llms.txt", title: "AIRACODE LLMs.txt" }],
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
   },
   icons: {
     icon: [
@@ -74,7 +100,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf8f4",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf8f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1117" },
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -90,6 +119,9 @@ export default function RootLayout({
       <head>
         {/* Security: Enforce HTTPS & upgrade insecure requests automatically */}
         <meta httpEquiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+
+        {/* GEO LLM Context Discovery */}
+        <link rel="llms-txt" href="/llms.txt" />
 
         {/* Structured Data / Organization & WebSite Schema */}
         <JsonLd />

@@ -5,7 +5,7 @@ import RedirectTo from "@/components/RedirectTo";
 // Old URL kept so existing links still work. Static export can't do
 // server redirects, so this page forwards visitors on the client.
 export const metadata: Metadata = {
-  title: "Products | AIRACODE",
+  title: "Products",
   alternates: { canonical: "https://airacode.online/products" },
   robots: { index: false, follow: true },
 };

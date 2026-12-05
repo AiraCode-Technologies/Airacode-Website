@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MessageSquare, FileText, Hammer, Rocket } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -7,6 +8,12 @@ import SiteBackground from "@/components/SiteBackground";
 import SectionHeader from "@/components/SectionHeader";
 import ServicesGrid from "@/components/ServicesGrid";
 import { products } from "@/data/products";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const sawari = products[0];
 

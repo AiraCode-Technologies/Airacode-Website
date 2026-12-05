@@ -84,7 +84,7 @@ export default function ContactPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
-  // Prefill from links like /contact?service=agentic-ai
+  // Prefill from links like /contact?service=workflow-automation
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const service = params.get("service");

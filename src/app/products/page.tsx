@@ -5,18 +5,56 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import SiteBackground from "@/components/SiteBackground";
+import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 import { products } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "Products | AIRACODE",
+  title: "Products — Live AI & Simulation Software",
   description:
     "Products we have built and run ourselves, live today, including Sawari, a free 3D driving simulator on real Hyderabad roads.",
-  alternates: { canonical: "https://airacode.online/products" },
+  alternates: { canonical: "/products" },
+  openGraph: {
+    title: "Products — Live AI & Simulation Software | AIRACODE",
+    description:
+      "Things we have built and run ourselves, live and free to try today, including Sawari · Drive Hyderabad.",
+    url: "https://airacode.online/products",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Products | AIRACODE",
+    description:
+      "Live software built by AIRACODE, including Sawari, a free 3D driving simulator on real Hyderabad roads.",
+  },
 };
 
 export default function ProductsPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Overview", path: "/" },
+          { name: "Products", path: "/products" },
+        ]}
+      />
+      <PageJsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "AIRACODE Products",
+          url: "https://airacode.online/products",
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: products.map((p, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: p.name,
+              description: p.summary,
+              url: `https://airacode.online/products/${p.slug}`,
+            })),
+          },
+        }}
+      />
       <CinematicScrollTracker />
       <SiteBackground />
       <Navbar />

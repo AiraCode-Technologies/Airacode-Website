@@ -7,12 +7,29 @@ import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import SiteBackground from "@/components/SiteBackground";
 import SectionHeader from "@/components/SectionHeader";
 import TechStackGrid from "@/components/TechStackGrid";
+import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 import { servicesData } from "@/data/servicesData";
 
 export const metadata: Metadata = {
-  title: "Services | AIRACODE",
+  title: "Services: Websites, Web Apps, AI & 3D",
   description:
     "Websites for businesses, web apps and MVPs, AI features and automation, and 3D interactive web: what each includes, with a fixed quote after a free call.",
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: "Services: Websites, Web Apps, AI & 3D | AIRACODE",
+    description:
+      "Four things we do well, each with a free call, a fixed quote and code you own.",
+    url: "https://airacode.online/services",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Services | AIRACODE",
+    description:
+      "Websites, web apps and MVPs, AI features and automation, and 3D interactive web.",
+  },
 };
 
 const iconMap: Record<string, React.ElementType> = { Globe, Sparkles, Cpu, Bot };
@@ -20,6 +37,26 @@ const iconMap: Record<string, React.ElementType> = { Globe, Sparkles, Cpu, Bot }
 export default function ServicesPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Overview", path: "/" },
+          { name: "Services", path: "/services" },
+        ]}
+      />
+      <PageJsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "AIRACODE Services",
+          itemListElement: servicesData.map((s, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: s.title,
+            description: s.description,
+            url: `https://airacode.online/services#${s.id}`,
+          })),
+        }}
+      />
       <CinematicScrollTracker />
       <SiteBackground />
       <Navbar />

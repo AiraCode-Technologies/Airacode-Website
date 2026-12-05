@@ -17,11 +17,28 @@ import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import SiteBackground from "@/components/SiteBackground";
 import SectionHeader from "@/components/SectionHeader";
+import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "About Us | AIRACODE",
+  title: "About Us: A Small Software Studio",
   description:
     "AIRACODE is a small software studio. We build and run our own products, starting with Sawari, and build websites, web apps and AI features for businesses.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About Us: A Small Software Studio | AIRACODE",
+    description:
+      "A new software studio that builds and runs its own products, starting with Sawari, and builds for businesses.",
+    url: "https://airacode.online/about",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | AIRACODE",
+    description:
+      "A new software studio that builds and runs its own products, starting with Sawari, and builds for businesses.",
+  },
 };
 
 const team = [
@@ -96,6 +113,21 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Overview", path: "/" },
+          { name: "About Us", path: "/about" },
+        ]}
+      />
+      <PageJsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About AIRACODE Technologies",
+          url: "https://airacode.online/about",
+          mainEntity: { "@id": "https://airacode.online/#organization" },
+        }}
+      />
       <CinematicScrollTracker />
       <SiteBackground />
       <Navbar />

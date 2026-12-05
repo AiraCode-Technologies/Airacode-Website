@@ -6,12 +6,28 @@ import Footer from "@/components/Footer";
 import CinematicScrollTracker from "@/components/CinematicScrollTracker";
 import SiteBackground from "@/components/SiteBackground";
 import SectionHeader from "@/components/SectionHeader";
+import { BreadcrumbJsonLd, PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "How we work | AIRACODE",
+  title: "How We Work: Free Call, Fixed Quote, Weekly Demos",
   description:
     "How a project with AIRACODE runs: a free call, a written plan with a fixed quote, weekly demos, and a launch in your own accounts with everything handed over.",
-  alternates: { canonical: "https://airacode.online/solutions" },
+  alternates: {
+    canonical: "/solutions",
+  },
+  openGraph: {
+    title: "How We Work | AIRACODE",
+    description:
+      "A free call, a written plan with a fixed quote, a demo every week, and a launch in your own accounts.",
+    url: "https://airacode.online/solutions",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How We Work | AIRACODE",
+    description:
+      "A free call, a written plan with a fixed quote, a demo every week, and a launch in your own accounts.",
+  },
 };
 
 const steps = [
@@ -67,6 +83,25 @@ const principles = [
 export default function HowWeWorkPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Overview", path: "/" },
+          { name: "How we work", path: "/solutions" },
+        ]}
+      />
+      <PageJsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: "How a project with AIRACODE works",
+          step: steps.map((s, i) => ({
+            "@type": "HowToStep",
+            position: i + 1,
+            name: s.title,
+            text: s.desc,
+          })),
+        }}
+      />
       <CinematicScrollTracker />
       <SiteBackground />
       <Navbar />
