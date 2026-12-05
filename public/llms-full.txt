@@ -82,7 +82,18 @@ Four-step upgrade process keeping existing systems online continuously:
 
 ---
 
-## 5. Frequently Asked Questions (`/contact`)
+## 5. Engineering Blog Guides (`/blogs`)
+
+- [AI Agents With Human Checks: How to Automate Operations Without Risk](https://airacode.online/blogs/ai-agents-with-human-approval-for-operations): Three-tier permission design separating autonomous reads from approval-gated external or state-changing actions, with full audit logs.
+- [How to Upgrade Old Business Software Without Stopping Operations](https://airacode.online/blogs/upgrade-legacy-systems-without-downtime): Four-step incremental upgrade covering live data mirroring, piece-by-piece rebuilding, private AI integration, and gradual rollback-ready cutovers.
+- [Running AI Inside Your Own Cloud vs. Public AI APIs: A Practical Guide](https://airacode.online/blogs/private-vpc-ai-vs-public-apis-for-business-data): Tradeoffs across compliance, latency, private VPC hosting on AWS/GCP/Azure, and compact fine-tuned models.
+- [Connecting Your CRM, Invoicing, and Spreadsheets With Workflow Automation](https://airacode.online/blogs/automating-crm-erp-and-invoicing-with-workflows): Building resilient automation pipelines with self-hosted n8n, AI document parsing, idempotency, and error alerting.
+- [Why Keyword Search Fails Visitors — And How Semantic Search Fixes It](https://airacode.online/blogs/semantic-search-and-ai-assistants-for-business-websites): Vector search, grounded AI chat assistants, Core Web Vitals, SEO, and Generative Engine Optimization (GEO).
+- [Building Sawari: A 3D Hyderabad Driving Simulator in a Mobile Browser](https://airacode.online/blogs/how-we-built-sawari-3d-driving-simulator-in-the-browser): Engineering architecture behind Sawari's OpenStreetMap terrain pipeline, Three.js mobile optimization, traffic AI, and four-language web launch.
+
+---
+
+## 6. Frequently Asked Questions (`/contact`)
 
 - **How quickly will you reply?** Within one business day. A developer reads every message and replies with questions or a time for a call.
 - **How much does a project cost?** After a free 30-minute call, AIRACODE sends a fixed-price quote with no surprises.
@@ -93,7 +104,7 @@ Four-step upgrade process keeping existing systems online continuously:
 
 ---
 
-## 6. Contact
+## 7. Contact
 
 - **Web**: https://airacode.online/contact
 - **Email**: contact@airacode.online

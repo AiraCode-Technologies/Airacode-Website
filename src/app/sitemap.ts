@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/data/products";
+import { blogPosts } from "@/data/blogs";
 
 export const dynamic = "force-static";
 
@@ -42,6 +43,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.85,
       images: [p.image],
+    })),
+    {
+      url: `${baseUrl}/blogs`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      images: [`${baseUrl}/og-image.png`],
+    },
+    ...blogPosts.map((post) => ({
+      url: `${baseUrl}/blogs/${post.slug}`,
+      lastModified: new Date(`${post.publishedAt}T00:00:00Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      images: [`${baseUrl}/og-image.png`],
     })),
     {
       url: `${baseUrl}/about`,

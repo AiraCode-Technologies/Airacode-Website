@@ -18,6 +18,7 @@
 - [Solutions](https://airacode.online/solutions): 4-step zero-downtime upgrade approach for older systems and industry blueprints (FinTech, HealthTech, Commerce, Logistics).
 - [Products](https://airacode.online/products): Live products built and operated by AIRACODE.
 - [Sawari · Drive Hyderabad](https://airacode.online/products/sawari): Case breakdown of Sawari (`https://sawari.airacode.online/`), a free browser-based 3D driving simulator built on real OpenStreetMap Hyderabad roads.
+- [Blogs & Field Guides](https://airacode.online/blogs): Practical articles on safe AI agents, zero-downtime modernization, private cloud AI, CRM/ERP automation, semantic search, and product engineering.
 - [About Us](https://airacode.online/about): The 4-engineer team structure, working cadence, and engineering principles.
 - [Contact & FAQs](https://airacode.online/contact): Project inquiry form, common project questions, and direct email contact.
 - [Extended Reference](https://airacode.online/llms-full.txt): Complete structured Markdown documentation of all services, products, migration steps, and FAQs.
