@@ -226,8 +226,8 @@ export default function ContactPage() {
                     >
                       Send another message
                     </button>
-                    <Link href="/case-studies" className="text-sm font-bold text-[#eb4a2d] hover:underline">
-                      While you wait, see our work →
+                    <Link href="/products" className="text-sm font-bold text-[#eb4a2d] hover:underline">
+                      While you wait, see what we&apos;ve built →
                     </Link>
                   </div>
                 </div>
@@ -335,8 +335,8 @@ export default function ContactPage() {
                 <CalendarClock className="w-5 h-5 text-[#059669]" />
                 <h2 className="text-base font-bold text-[#1e2530] dark:text-[#f3f4f6]">Typical timeline</h2>
                 <p className="text-sm text-[#4b5563] dark:text-[#9ca3af]">Most projects take 1–4 months, never more than 16 weeks.</p>
-                <Link href="/case-studies" className="text-sm font-semibold text-[#059669] hover:underline">
-                  See our work →
+                <Link href="/products" className="text-sm font-semibold text-[#059669] hover:underline">
+                  See what we&apos;ve built →
                 </Link>
               </div>
             </aside>

@@ -187,7 +187,7 @@ https://airacode.online`,
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm font-medium">
               {[
-                { label: "Case Studies", href: "/case-studies" },
+                { label: "Products", href: "/products" },
                 { label: "How we upgrade systems", href: "/solutions" },
                 { label: "Tools we use", href: "/services#stack" },
                 { label: "About", href: "/about" },
@@ -223,8 +223,8 @@ https://airacode.online`,
             <Link href="/solutions" className="hover:text-[#eb4a2d] transition-colors">
               Solutions
             </Link>
-            <Link href="/case-studies" className="hover:text-[#eb4a2d] transition-colors">
-              Case Studies
+            <Link href="/products" className="hover:text-[#eb4a2d] transition-colors">
+              Products
             </Link>
             <Link href="/privacy" className="hover:text-[#eb4a2d] transition-colors">
               Privacy
