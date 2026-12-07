@@ -25,6 +25,10 @@ export const metadata: Metadata = {
   description:
     "AIRACODE is a small software studio. We build our own products, like the Sawari driving simulator, and build websites, web apps and custom AI agents for businesses.",
   applicationName: "AIRACODE",
+  // Google AdSense site verification (ads run on the Sawari blog, not on this site)
+  other: {
+    "google-adsense-account": "ca-pub-7391347597198934",
+  },
   category: "technology",
   keywords: [
     "AIRACODE",
