@@ -879,6 +879,878 @@ export const blogPosts: BlogPost[] = [
     relatedServices: ["workflow-automation", "ai-website-dev", "ai-product-dev"],
     tags: ["Transactional Email", "SPF", "DKIM", "DMARC", "Resend", "Email Deliverability"],
   },
+  {
+    slug: "custom-ai-agents-for-small-business-what-they-can-and-cannot-do",
+    title: "Custom AI Agents for Small Businesses: What They Can and Can't Do",
+    category: "AI Agents",
+    publishedAt: "2026-12-06",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "An AI agent is software that reads your messages and documents, decides what to do next, and uses your tools to do it. Here is an honest look at the routine work agents handle well today, where they still fall short, and how to start small without putting your business at risk.",
+    keyTakeaways: [
+      "An AI agent combines a language model with your own data and a short list of tools it is allowed to use, such as email, a spreadsheet, or a chat channel.",
+      "Agents are strong at reading, sorting, summarising, drafting, and looking things up across your documents.",
+      "They are weak at anything needing guaranteed accuracy without checks, judgement calls with legal or financial weight, and tasks with no clear rules or examples.",
+      "Start with one repetitive task, keep a person approving anything that goes to a customer or moves money, and measure whether it actually saves time.",
+      "A custom agent should run in accounts you own, with your data kept in your systems.",
+    ],
+    sections: [
+      {
+        heading: "What an AI Agent Actually Is",
+        paragraphs: [
+          "Strip away the hype and an agent is three things: a language model such as Claude or an OpenAI model, the information it is allowed to read (your FAQs, price lists, past emails, order sheets), and a small set of actions it is allowed to take (draft a reply, add a row to Google Sheets, send a Telegram message to your team).",
+          "A chatbot answers questions. An agent goes a step further: it can look something up, decide what is needed, and carry out a step in another tool. That extra step is where both the value and the risk come from, which is why the design of the permissions matters as much as the model.",
+        ],
+      },
+      {
+        heading: "Work Agents Handle Well",
+        paragraphs: [
+          "The best first projects are repetitive, text-heavy, and easy for a person to check in a few seconds:",
+        ],
+        bullets: [
+          "Sorting incoming email or enquiries by type and urgency, and drafting a first reply for a person to approve.",
+          "Answering routine customer questions from your own documents: hours, prices, delivery areas, policies.",
+          "Pulling details out of invoices, order forms, or PDFs into a spreadsheet or database.",
+          "Summarising long threads, call notes, or daily activity into a short report for the owner.",
+          "Following up on unpaid invoices or missing documents with polite, pre-approved message templates.",
+        ],
+      },
+      {
+        heading: "Where Agents Still Fall Short",
+        paragraphs: [
+          "Language models can sound confident while being wrong. They can misread an unusual request, invent a detail that is not in your documents, or follow instructions hidden inside a customer's message. Good engineering reduces these risks; it does not remove them.",
+        ],
+        bullets: [
+          "Anything that must be 100% correct without review, such as tax figures, legal wording, or medical advice.",
+          "Decisions that need business judgement or relationships: discounts, disputes, hiring, or complaints from key customers.",
+          "Tasks where nobody can describe the rules or show examples of a good result.",
+          "Processes that change every week, where the agent's instructions would always be out of date.",
+        ],
+        comparisonTable: {
+          caption: "A quick fit check for AI agent tasks",
+          headers: ["Task type", "Good fit for an agent?", "Why"],
+          rows: [
+            ["Sorting and tagging enquiries", "Yes", "Clear categories, easy to check, low cost of a mistake"],
+            ["Drafting replies from your FAQs", "Yes, with approval", "Saves typing; a person reviews before sending"],
+            ["Extracting data from invoices", "Yes, with validation", "Totals and dates can be checked automatically"],
+            ["Issuing refunds or discounts", "Only with human approval", "Moves money; needs judgement"],
+            ["Legal, tax, or medical advice", "No", "Errors are costly and hard to spot"],
+          ],
+        },
+      },
+      {
+        heading: "How to Start Without Risk",
+        paragraphs: [
+          "Pick one task that eats a few hours every week and write down how a good employee does it today, with real examples. Build the agent to draft or prepare, not to act, and let a person approve each output for the first few weeks. Once you trust the results for a category of work, you can decide whether to let that category run on its own.",
+          "This is how we build custom agents at AIRACODE: a written plan of what the agent may read and do, permissions enforced in code rather than in the prompt, a person approving anything important, and everything running in the client's own accounts so the data never leaves their control.",
+        ],
+        callout: {
+          title: "Ask this before building any agent",
+          text: "If the agent gets this wrong once, what happens? If the answer is 'a customer gets a slightly awkward draft that we fix', start there. If the answer is 'we lose money or trust', keep a person in the loop.",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the difference between a chatbot and an AI agent?",
+        a: "A chatbot answers questions in a conversation. An agent can also take actions in other tools—look up an order, update a spreadsheet, or draft an email—within limits you define.",
+      },
+      {
+        q: "Will an AI agent replace my staff?",
+        a: "For most small businesses, agents take over repetitive typing and sorting so people can spend more time on customers and decisions. They work best alongside a person who reviews important output.",
+      },
+      {
+        q: "Is my business data safe with an AI agent?",
+        a: "It depends on how it is built. Keep the agent in your own cloud and tool accounts, give it only the access it needs, and check the data policies of the AI model provider you use.",
+      },
+    ],
+    relatedServices: ["workflow-automation"],
+    tags: ["AI Agents", "Small Business AI", "Custom AI Agent", "Business Automation", "Claude", "OpenAI"],
+  },
+  {
+    slug: "whatsapp-or-telegram-bot-for-customer-questions",
+    title: "A WhatsApp or Telegram Bot for Customer Questions: How It Works and What to Plan",
+    category: "AI Agents",
+    publishedAt: "2026-12-06",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Customers already message you on WhatsApp, and Telegram is popular for communities and internal alerts. Here is how a bot that answers routine questions actually works on each platform, the rules you must follow, and how to hand conversations to a person smoothly.",
+    keyTakeaways: [
+      "WhatsApp bots run on Meta's official WhatsApp Business Platform; the regular WhatsApp Business app is not designed for automation.",
+      "On WhatsApp you can reply freely within 24 hours of a customer's last message; outside that window you must use pre-approved message templates.",
+      "Telegram bots are created through BotFather and use the free Telegram Bot API, which makes Telegram a simple choice for internal team alerts and communities.",
+      "A good bot answers from your own information, admits when it does not know, and hands the chat to a person without making the customer repeat themselves.",
+    ],
+    sections: [
+      {
+        heading: "Why a Messaging Bot Instead of a Website Chat Widget",
+        paragraphs: [
+          "In India especially, many customers would rather send a WhatsApp message than fill in a form. A bot on the channel they already use can answer common questions at any hour—opening times, prices, availability, order status—and collect details before a person steps in.",
+          "Telegram is less common for retail customers but works very well for communities, groups, and internal use, such as sending your team an alert when a new order or enquiry arrives.",
+        ],
+      },
+      {
+        heading: "How WhatsApp Bots Work",
+        paragraphs: [
+          "Automated WhatsApp messaging goes through the WhatsApp Business Platform (often called the WhatsApp Cloud API), run by Meta. You register a business phone number, verify your business with Meta, and connect a server that receives incoming messages through a webhook and sends replies through the API.",
+        ],
+        bullets: [
+          "Customer service window: when a customer messages you, you can reply with free-form messages for 24 hours after their last message.",
+          "Templates: to start a conversation or message someone outside that window, you use message templates that Meta reviews and approves in advance.",
+          "Opt-in: customers must agree to receive messages from you, and Meta's policies restrict what kinds of businesses and content are allowed.",
+          "Costs: Meta charges for certain message types, and pricing differs by country and category, so check Meta's current pricing page during planning.",
+        ],
+        callout: {
+          title: "One number, one purpose",
+          text: "A number connected to the WhatsApp Business Platform is mainly used through the API. Meta now lets some WhatsApp Business app numbers work with the platform at the same time, so check the current options before choosing. Many businesses simply use a dedicated number for the bot.",
+        },
+      },
+      {
+        heading: "How Telegram Bots Work",
+        paragraphs: [
+          "Telegram is simpler to start with. You create a bot by chatting with BotFather inside Telegram, receive a token, and your server talks to the Telegram Bot API. There is no business verification step, and the Bot API itself is free to use.",
+          "Because setup is quick, Telegram is often the fastest way to give an owner or team a private assistant: ask it for today's orders, get a daily summary, or approve a drafted reply with a single tap.",
+        ],
+        comparisonTable: {
+          caption: "WhatsApp Business Platform vs. Telegram Bot API at a glance",
+          headers: ["", "WhatsApp Business Platform", "Telegram Bot API"],
+          rows: [
+            ["Best for", "Customer conversations", "Communities, alerts, internal assistants"],
+            ["Setup", "Meta business verification and number registration", "Create a bot with BotFather"],
+            ["Messaging rules", "24-hour window, approved templates outside it", "Users must start the chat with the bot first"],
+            ["Cost", "Meta charges for some message types", "Bot API is free"],
+          ],
+        },
+      },
+      {
+        heading: "Designing a Bot Customers Do Not Hate",
+        paragraphs: [
+          "The technology is the easy part. What makes a bot useful is how it behaves when it is unsure:",
+        ],
+        bullets: [
+          "Answer only from your own approved information—price lists, FAQs, policies—not from the model's general knowledge.",
+          "Say 'let me get someone' instead of guessing when the question is unusual or sensitive.",
+          "Hand over to a person with the conversation summary attached, so the customer never repeats themselves.",
+          "Support the languages your customers actually write in, including mixed-language messages.",
+          "Log every conversation so you can see which questions come up most and improve your answers.",
+        ],
+      },
+      {
+        heading: "How We Build These",
+        paragraphs: [
+          "We build messaging bots as part of our custom AI agents service: the bot reads your own documents, uses an AI model such as Claude or OpenAI to understand questions, and routes anything important to a person for approval. The WhatsApp number, Meta business account, and server all sit in your accounts, so you own the bot and its data.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I automate my existing WhatsApp Business app?",
+        a: "Not officially. Automation is meant to run on the WhatsApp Business Platform through its API. Unofficial tools that automate the regular app risk getting the number banned.",
+      },
+      {
+        q: "Can a WhatsApp bot send offers to all my customers?",
+        a: "Only to customers who have opted in, and only using approved templates for messages outside the 24-hour window. Meta also has rules on marketing content and message quality.",
+      },
+      {
+        q: "Can the bot reply in Hindi or Telugu?",
+        a: "Yes. Modern AI models handle many Indian languages, though answers should still be tested with real customer messages in each language before launch.",
+      },
+    ],
+    relatedServices: ["workflow-automation", "ai-product-dev"],
+    tags: ["WhatsApp Bot", "Telegram Bot", "WhatsApp Business API", "Customer Support", "Chatbot", "AI Agents"],
+  },
+  {
+    slug: "vibe-coding-ai-assisted-development-explained-for-clients",
+    title: "Vibe Coding Explained for Business Owners: How AI-Assisted Development Keeps Quality High",
+    category: "Product Engineering",
+    publishedAt: "2026-12-06",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "AI coding agents can now write large amounts of working code from a plain-language description. That makes software faster to build—but only if engineers write a clear spec, review every change, and test properly. Here is what that means for your timeline, budget, and code quality.",
+    keyTakeaways: [
+      "'Vibe coding' describes building software by describing what you want to an AI and letting it write the code; the term was popularised by Andrej Karpathy in early 2025.",
+      "On its own, unreviewed AI-generated code can hide bugs, security holes, and messy structure that cost more to fix later.",
+      "Done properly, AI agents speed up the typing while engineers own the spec, the architecture, the review, and the testing.",
+      "For clients, the benefit is faster weekly demos and less time spent on routine code; the quality checks should not shrink.",
+      "Ask any developer how AI-written code is reviewed and tested before it reaches you.",
+    ],
+    sections: [
+      {
+        heading: "What 'Vibe Coding' Means",
+        paragraphs: [
+          "AI coding tools such as Claude Code, Codex, Cursor, and OpenCode can read a codebase, follow instructions written in plain English, and write or change code across many files. 'Vibe coding' is the informal name for working this way: you describe the result you want and the AI does most of the typing.",
+          "For a weekend prototype, that can be enough. For software your business depends on—handling customer data, payments, or daily operations—it is only half the job.",
+        ],
+      },
+      {
+        heading: "The Risks of Doing It Carelessly",
+        paragraphs: [
+          "AI-generated code usually looks convincing. The problems are the ones that do not show up in a quick demo:",
+        ],
+        bullets: [
+          "Missing checks: forms that accept bad data, pages that expose information to the wrong user, or secrets left in the browser.",
+          "Silent breakage: a change to one feature that breaks another nobody re-tested.",
+          "Tangled structure: code that works today but becomes slow and expensive to change in six months.",
+          "Confident mistakes: libraries, settings, or API calls that the AI assumed exist or behave a certain way.",
+        ],
+      },
+      {
+        heading: "How It Is Done Properly",
+        paragraphs: [
+          "The approach we use at AIRACODE treats AI agents as very fast junior developers working under engineers who stay responsible for the result:",
+        ],
+        bullets: [
+          "A written spec first: what the feature does, the data it touches, edge cases, and what is out of scope. The clearer the spec, the better the AI output.",
+          "Small changes: work is split into pieces small enough for a person to review line by line.",
+          "Human review of every change: an engineer reads the diff, checks security and data handling, and rejects anything they do not understand.",
+          "Testing on real devices: automated checks plus hands-on testing on phones and browsers before anything ships.",
+          "Version control: every change is tracked in GitHub so it can be traced or rolled back.",
+        ],
+        comparisonTable: {
+          caption: "Careless vibe coding vs. reviewed AI-assisted development",
+          headers: ["", "Careless vibe coding", "Reviewed AI-assisted development"],
+          rows: [
+            ["Starting point", "A rough prompt", "A written spec agreed with the client"],
+            ["Who checks the code", "Nobody, if it seems to work", "An engineer reviews every change"],
+            ["Testing", "Click around once", "Automated checks plus real-device testing"],
+            ["Security", "Hope for the best", "Explicit review of auth, data access, and secrets"],
+            ["Long-term cost", "Often higher due to rework", "Maintainable code the client owns"],
+          ],
+        },
+      },
+      {
+        heading: "What It Means for Your Project",
+        paragraphs: [
+          "Faster code writing mostly shows up as more working software in each weekly demo and more time for the parts that need careful thought—design, data, edge cases, and testing. It does not remove the need for a clear plan, and it should not lower the bar for review.",
+          "Our own product, Sawari—a 3D driving simulator on real Hyderabad roads—has been built this way, with more than 26 releases since 13 November 2026. Every release went through the same loop: spec, AI-assisted build, human review, and testing on real phones.",
+        ],
+        callout: {
+          title: "Questions to ask any developer using AI",
+          text: "Who reviews the AI's code? How is it tested? Where is the code stored, and do I own it? Can you explain any part of it if I ask? Clear answers to these matter more than which AI tool they use.",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Is AI-written code lower quality than human-written code?",
+        a: "It can be if nobody reviews it. With a clear spec, small changes, careful human review, and testing, AI-assisted code can meet the same standard as any other professional code.",
+      },
+      {
+        q: "Does AI-assisted development make software cheaper?",
+        a: "It can reduce time spent on routine code, which helps keep scopes and timelines tight. Planning, review, testing, and launch still take real engineering time.",
+      },
+      {
+        q: "Who owns code written with AI tools?",
+        a: "Under our contracts the client owns all code we deliver, regardless of which tools helped write it. It lives in the client's own repository.",
+      },
+    ],
+    relatedServices: ["ai-product-dev", "ai-website-dev"],
+    tags: ["Vibe Coding", "AI-Assisted Development", "Claude Code", "Codex", "Cursor", "Code Quality"],
+  },
+  {
+    slug: "how-to-write-a-software-brief-for-a-developer",
+    title: "How to Write a Software Brief a Developer Can Actually Quote From",
+    category: "Product Engineering",
+    publishedAt: "2026-12-06",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "A vague brief gets you vague quotes and surprises later. Here is a simple structure for describing your website, app, or automation project—users, the main tasks, data, integrations, and what is out of scope—so developers can quote accurately and build the right thing.",
+    keyTakeaways: [
+      "Describe the problem and the people who will use the software before listing features.",
+      "Write the main tasks as short stories: who does what, and what they get at the end.",
+      "List the tools and data the software must connect to, and who owns the accounts.",
+      "Say what is out of scope—this protects your budget as much as the feature list does.",
+      "You do not need technical language; examples, screenshots, and rough sketches are more useful.",
+    ],
+    sections: [
+      {
+        heading: "Why the Brief Matters So Much",
+        paragraphs: [
+          "Two developers reading the same one-line request—'we need a booking app'—can imagine completely different products. One quotes for a simple form, the other for a full system with payments and staff calendars. The brief is how you make sure everyone is pricing the same thing.",
+          "A good brief also makes AI-assisted development more effective. When engineers turn your brief into a detailed spec, every unclear point becomes a question now rather than a rework later.",
+        ],
+      },
+      {
+        heading: "A Simple Structure That Works",
+        paragraphs: [
+          "You can write this in a plain document. Aim for clarity, not length:",
+        ],
+        bullets: [
+          "The problem: what is slow, broken, or missing today, and what it costs you in time or lost customers.",
+          "The users: who will use it—customers, staff, admins—and on what devices.",
+          "The main tasks: 'A customer picks a time slot and gets a confirmation on WhatsApp.' 'The manager sees today's bookings in one list.'",
+          "Data: what information is stored, where it comes from today (spreadsheets, an old system, paper), and who may see it.",
+          "Integrations: payment gateways, email, Google Sheets, your CRM, maps, or anything else it must talk to.",
+          "Must-haves vs. nice-to-haves: be honest about what the first version really needs.",
+          "Out of scope: features you are deliberately not building now.",
+          "Constraints: deadlines, budget range, languages, and any rules your industry must follow.",
+        ],
+        callout: {
+          title: "Show, don't just tell",
+          text: "Screenshots of tools you like, a photo of a whiteboard sketch, a sample spreadsheet, or a recording of how you do the task today often explain more than pages of text.",
+        },
+      },
+      {
+        heading: "Common Gaps That Cause Surprises",
+        paragraphs: [
+          "These questions come up in almost every project. Answering them up front avoids change requests later:",
+        ],
+        bullets: [
+          "Who writes the text and supplies photos?",
+          "Does existing data need to be moved over from an old system?",
+          "Which emails or notifications are sent, and to whom?",
+          "What happens when something goes wrong—a failed payment, a cancelled booking, a duplicate entry?",
+          "Who will update content after launch, and how?",
+        ],
+      },
+      {
+        heading: "From Brief to Fixed Quote",
+        paragraphs: [
+          "At AIRACODE, a brief of any quality is a fine starting point for the free 30-minute call. We ask the missing questions, then turn the answers into a written plan that lists what the first version includes and excludes, a timeline, and a fixed price. You review and agree to the plan before any work starts, and you see working software in weekly demos.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How long should a software brief be?",
+        a: "One to three pages is usually enough for a first conversation. Clarity matters more than length—clear user tasks and a clear out-of-scope list are the most valuable parts.",
+      },
+      {
+        q: "Do I need wireframes or designs before contacting a developer?",
+        a: "No. Rough sketches or screenshots of products you like help, but turning ideas into screens is part of the developer's job.",
+      },
+      {
+        q: "Should I sign an NDA before sharing my brief?",
+        a: "If your idea or data is sensitive, ask for one. We are happy to sign an NDA before any details are shared.",
+      },
+    ],
+    relatedServices: ["ai-product-dev", "ai-website-dev", "workflow-automation"],
+    tags: ["Software Brief", "Project Spec", "Requirements", "Hiring a Developer", "Fixed-Price Quote", "Founders"],
+  },
+  {
+    slug: "add-sign-in-with-google-oauth-to-your-app",
+    title: "Adding 'Sign in with Google' to Your App: What Business Owners Should Know",
+    category: "Product Engineering",
+    publishedAt: "2026-12-06",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "'Sign in with Google' saves your users from yet another password and saves you from storing one. Here is how Google sign-in works using OAuth, what the consent screen and verification involve, and the mistakes that cause login problems after launch.",
+    keyTakeaways: [
+      "Sign in with Google uses OAuth 2.0 and OpenID Connect: Google confirms who the user is, and your app never sees their Google password.",
+      "Ask only for basic profile and email at sign-in; request extra access (Drive, Gmail, Calendar) separately, only when a feature needs it.",
+      "Sensitive and restricted scopes trigger Google's app verification process, which can take time—plan for it before launch.",
+      "Register the Google Cloud project in your own organisation's account so you keep control of the login for your app.",
+    ],
+    sections: [
+      {
+        heading: "Why Offer Google Sign-In",
+        paragraphs: [
+          "Every extra password is friction. Many users already have a Google account on their phone, so one tap gets them in. For you, it means no password storage, no 'forgot password' emails for those users, and an email address that Google has already verified.",
+          "It works well for customer portals, internal tools for teams on Google Workspace, and any app that will later connect to Google services such as Drive or Sheets.",
+        ],
+      },
+      {
+        heading: "How It Works, in Plain Terms",
+        paragraphs: [
+          "Google sign-in is built on two open standards: OAuth 2.0, which handles permission, and OpenID Connect, which adds identity on top. The flow looks like this:",
+        ],
+        bullets: [
+          "The user taps 'Sign in with Google' and is sent to a Google page.",
+          "Google shows which app is asking and what it wants access to—usually just name, email, and profile picture.",
+          "The user approves, and Google sends them back to your app with a short-lived code.",
+          "Your server exchanges that code with Google for tokens that confirm who the user is.",
+          "Your app creates its own session for the user. Their Google password is never shared with you.",
+        ],
+      },
+      {
+        heading: "Consent Screens, Scopes, and Verification",
+        paragraphs: [
+          "Each piece of access is called a scope. Basic sign-in scopes (openid, email, profile) are the simplest to get approved. Scopes that read Gmail, Drive files, or other personal data are classed by Google as sensitive or restricted and require app verification—Google reviews your app, its privacy policy, and how it uses the data. Restricted scopes can also require an independent security assessment.",
+        ],
+        bullets: [
+          "Set up the OAuth consent screen with your real app name, logo, support email, privacy policy, and terms links.",
+          "Verify the domains your app uses in Google Search Console.",
+          "While in testing mode, only listed test users can sign in—remember to publish the app before launch.",
+          "Request extra scopes incrementally, at the moment a feature needs them, rather than all at sign-in.",
+        ],
+        callout: {
+          title: "Plan verification into the timeline",
+          text: "If your app needs access to users' Gmail or Drive, Google's verification can take a while and may ask for changes. Start it early, and launch with basic sign-in first if needed.",
+        },
+      },
+      {
+        heading: "Mistakes That Break Login After Launch",
+        paragraphs: [
+          "Most Google sign-in problems in production come from setup details, not code:",
+        ],
+        bullets: [
+          "Redirect URLs that match the test site but not the live domain.",
+          "The Google Cloud project owned by a former freelancer's personal account.",
+          "Treating the email address as the only identifier instead of Google's stable user ID.",
+          "Client secrets committed to code or exposed in the browser.",
+          "No fallback sign-in for users without a Google account, when the audience needs one.",
+        ],
+      },
+      {
+        heading: "How We Set It Up",
+        paragraphs: [
+          "We implement Google sign-in with Next.js or Node.js, using either a well-tested authentication library or Supabase Auth, which supports Google as a provider. The Google Cloud project, consent screen, and credentials are created in the client's own Google account, and we handle the verification paperwork when sensitive scopes are needed.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does Google charge for 'Sign in with Google'?",
+        a: "Google does not charge for basic Google sign-in. Costs, if any, come from your authentication provider or hosting, not from Google's sign-in itself.",
+      },
+      {
+        q: "Can my app read users' Gmail or Drive after they sign in with Google?",
+        a: "Only if you request those specific scopes, the user agrees, and your app passes Google's verification for those scopes.",
+      },
+      {
+        q: "What if a user deletes their Google account?",
+        a: "They will no longer be able to sign in with it. Offering a way to add an email login or contact support keeps their data accessible.",
+      },
+    ],
+    relatedServices: ["ai-product-dev", "ai-website-dev"],
+    tags: ["Sign in with Google", "Google OAuth", "OpenID Connect", "Authentication", "Supabase", "Web App"],
+  },
+  {
+    slug: "automate-business-reports-with-google-sheets-and-gmail-api",
+    title: "Automating Daily Business Reports With Google Sheets and Gmail",
+    category: "Automation",
+    publishedAt: "2026-12-07",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "If someone on your team spends every morning copying numbers into a spreadsheet and emailing a summary, that job can run itself. Here is how the Google Sheets and Gmail APIs turn manual reports into a scheduled, reliable process—with an optional AI-written summary on top.",
+    keyTakeaways: [
+      "The Google Sheets API can read and write spreadsheet data, and the Gmail API can send email from your own Google account.",
+      "A scheduled job collects data from your sources, updates a Sheet, and emails or messages a summary at a fixed time.",
+      "Keep the Sheet as the place people look and edit; let the automation do the copying and calculating.",
+      "An AI model can add a short plain-English summary of what changed, but the numbers should come straight from the data.",
+      "Use a dedicated Google account or service account with minimal access, owned by the business.",
+    ],
+    sections: [
+      {
+        heading: "The Manual Report Problem",
+        paragraphs: [
+          "Many small businesses run on Google Sheets: sales by day, stock levels, leads, payments received. Someone downloads exports from a few tools, pastes them in, fixes the formulas, and emails a summary. It works until that person is on leave, the export format changes, or a paste goes into the wrong row.",
+          "These reports follow the same steps every time, which makes them ideal for automation.",
+        ],
+      },
+      {
+        heading: "How the Automation Fits Together",
+        paragraphs: [
+          "A typical report pipeline has four parts, each small and testable:",
+        ],
+        bullets: [
+          "Collect: pull data from your sources—your payment gateway, online store, booking system, database, or another Sheet—through their APIs.",
+          "Update: write the cleaned data into the right tabs of a Google Sheet using the Sheets API.",
+          "Summarise: calculate totals and changes in code, and optionally ask an AI model to write a short note on what stands out.",
+          "Deliver: send the summary by Gmail, or post it to a WhatsApp or Telegram chat, at a set time every day or week.",
+        ],
+        callout: {
+          title: "Let code do the maths",
+          text: "Totals, averages, and comparisons should be calculated by code from the raw data. Use AI only to describe the results in words, never to produce the numbers themselves.",
+        },
+      },
+      {
+        heading: "Access, Accounts, and Limits",
+        paragraphs: [
+          "Google APIs need permission to touch your files and mailbox. There are two common setups: a service account shared on specific Sheets (good for spreadsheet work), or OAuth on a dedicated business Google account (often simplest for sending email from Gmail). Google Workspace admins can also authorise a service account to act for a mailbox.",
+        ],
+        bullets: [
+          "Create the Google Cloud project and credentials under the business's own account.",
+          "Give the automation access only to the Sheets and mailbox it needs.",
+          "Store credentials in your hosting provider's secret settings, never in the spreadsheet or code.",
+          "Respect Google's API quotas by batching reads and writes instead of updating cell by cell.",
+          "Remember that Gmail has daily sending limits; for large volumes of customer email, a transactional email service is more suitable.",
+        ],
+      },
+      {
+        heading: "Making It Reliable",
+        paragraphs: [
+          "A report that silently fails is worse than a manual one, because people assume it ran. Good automations log every run, alert someone when a source cannot be reached, and avoid duplicating rows if a job runs twice. We usually run these jobs on a schedule with Node.js or Python on the client's own cloud, or as n8n workflows when the team wants to see and tweak the steps visually.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do I need Google Workspace to automate Sheets and Gmail?",
+        a: "No. The Sheets and Gmail APIs work with regular Google accounts too. Workspace adds admin controls that are useful for businesses, such as managing which apps can access company data.",
+      },
+      {
+        q: "Can the report be sent to WhatsApp instead of email?",
+        a: "Yes. The same summary can be delivered through the WhatsApp Business Platform or a Telegram bot, as long as messaging rules for each platform are followed.",
+      },
+      {
+        q: "What if my data is in a tool that has no API?",
+        a: "Many tools offer scheduled exports by email or file, which an automation can pick up. If there is truly no export, that step may need to stay manual or the tool may need replacing.",
+      },
+    ],
+    relatedServices: ["workflow-automation"],
+    tags: ["Google Sheets API", "Gmail API", "Report Automation", "Business Reports", "n8n", "Python"],
+  },
+  {
+    slug: "razorpay-vs-stripe-for-indian-businesses",
+    title: "Razorpay vs. Stripe for Indian Businesses: Choosing a Payment Gateway",
+    category: "Product Engineering",
+    publishedAt: "2026-12-07",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Both Razorpay and Stripe are developer-friendly payment platforms, but they suit different businesses. Here is how to choose based on where your customers are, which payment methods they use, subscriptions, and how money reaches your bank account.",
+    keyTakeaways: [
+      "If most customers are in India and pay with UPI, cards, netbanking, or wallets, Razorpay is built around those methods.",
+      "If you sell mainly to international customers or run a global SaaS, Stripe's international reach and billing tools are strong.",
+      "Check each provider's current onboarding rules for Indian entities before building—availability and requirements change.",
+      "Recurring payments in India follow RBI rules on e-mandates, so plan subscriptions with your gateway's mandate support.",
+      "Never store card numbers yourself; use the gateway's hosted checkout or components and verify payments on your server.",
+    ],
+    sections: [
+      {
+        heading: "Start With Your Customers, Not the Gateway",
+        paragraphs: [
+          "The right gateway depends on who pays you and how. A Hyderabad bakery taking UPI for local orders has very different needs from a SaaS founder selling to companies in the US and Europe. Write down where your customers are, which currencies they pay in, and whether payments are one-time or recurring.",
+        ],
+      },
+      {
+        heading: "How the Two Compare",
+        paragraphs: [
+          "Both have clear documentation, test modes, webhooks, and hosted checkout pages. The differences are mostly about focus:",
+        ],
+        comparisonTable: {
+          caption: "General comparison—check each provider's current terms and pricing",
+          headers: ["Consideration", "Razorpay", "Stripe"],
+          rows: [
+            ["Main focus", "Indian businesses and Indian payment methods", "Global online payments across many countries"],
+            ["Indian payment methods", "UPI, cards, netbanking, wallets, and more", "Varies for India; check current support"],
+            ["International customers", "Supported with additional requirements", "A core strength, with many currencies"],
+            ["Subscriptions", "Supported, with RBI e-mandate handling", "Mature billing tools; India rules still apply"],
+            ["Onboarding for Indian entities", "Standard KYC process", "Check current availability for Indian businesses"],
+            ["Pricing", "Per-transaction fees that vary by method", "Per-transaction fees that vary by method and country"],
+          ],
+        },
+        callout: {
+          title: "Read the current pricing pages",
+          text: "Fees differ by payment method, card type, international vs. domestic, and plan. Compare the published rates for your actual mix of payments rather than headline numbers.",
+        },
+      },
+      {
+        heading: "Indian Rules That Affect Your Build",
+        paragraphs: [
+          "A few regulations shape how payments work in India, whichever provider you use:",
+        ],
+        bullets: [
+          "Card tokenisation: RBI rules stop merchants from storing customers' full card details; saved cards are handled as tokens by the networks and gateways.",
+          "Recurring payments: automatic debits on cards and UPI run through e-mandates that customers authorise, with extra authentication required above certain amounts.",
+          "GST invoices: your app may need to generate proper invoices with GST details for each payment.",
+          "Refunds and disputes: decide who handles them and build a simple admin view for it.",
+        ],
+      },
+      {
+        heading: "Integration Basics That Prevent Lost Payments",
+        paragraphs: [
+          "Most payment bugs come from trusting the browser. A safe integration creates the order on your server, lets the gateway's checkout collect payment details, and then confirms the payment on the server using signature verification or webhooks before marking an order as paid.",
+        ],
+        bullets: [
+          "Verify every payment on the server, never only on the 'thank you' page.",
+          "Handle webhooks idempotently so a repeated notification does not create a duplicate order.",
+          "Test failure cases: declined cards, abandoned UPI requests, and network drops mid-payment.",
+          "Keep API keys in server-side secret storage and use separate test and live keys.",
+        ],
+      },
+      {
+        heading: "Which One We Recommend",
+        paragraphs: [
+          "For most Indian small businesses selling locally, Razorpay is usually the natural first choice. For products aimed at international customers, Stripe is often a better fit, subject to its current rules for Indian entities. Some businesses use both. We integrate either in Next.js and Node.js apps, with the gateway account always registered to the client's business.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I accept UPI payments on my website?",
+        a: "Yes. Gateways such as Razorpay support UPI in their checkout, including UPI apps on phones and QR codes on desktop.",
+      },
+      {
+        q: "Can an Indian business use Stripe?",
+        a: "Stripe has operated in India, but its onboarding rules for Indian businesses have changed over time. Check Stripe's current India page or contact their sales team before planning around it.",
+      },
+      {
+        q: "How long does it take to integrate a payment gateway?",
+        a: "A basic one-time checkout is usually a small part of a project. Subscriptions, refunds, invoices, and multiple currencies add more work and testing.",
+      },
+    ],
+    relatedServices: ["ai-product-dev", "ai-website-dev"],
+    tags: ["Razorpay", "Stripe", "Payment Gateway India", "UPI", "Subscriptions", "E-commerce"],
+  },
+  {
+    slug: "aws-vs-vercel-hosting-for-small-business",
+    title: "AWS or Vercel? Choosing Hosting for Your Small Business Website or App",
+    category: "AI Security & Cloud",
+    publishedAt: "2026-12-07",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Vercel makes deploying a Next.js site almost effortless; AWS can run almost anything at any scale. Here is a practical way to decide which fits your website or app, what each costs in effort as well as money, and why the account should be in your name either way.",
+    keyTakeaways: [
+      "Vercel is a managed platform built around frontend frameworks like Next.js: push code to GitHub and it deploys automatically.",
+      "AWS is a huge toolbox of infrastructure services that can host anything, but needs more setup and ongoing care.",
+      "Marketing sites and most early web apps are simplest on Vercel; long-running jobs, heavy background processing, or strict infrastructure requirements often point to AWS.",
+      "Vercel's free Hobby plan is for personal, non-commercial use, so a business site should be on a paid plan.",
+      "Many projects combine both: the website on Vercel, the database or background jobs on AWS or a managed database such as Supabase.",
+    ],
+    sections: [
+      {
+        heading: "Two Very Different Kinds of Platform",
+        paragraphs: [
+          "Vercel is a platform for web frontends. It is made by the company behind Next.js, connects to your GitHub repository, builds and deploys every change, gives each change a preview link, and serves your site from a global network. You do not manage servers.",
+          "AWS (Amazon Web Services) is a cloud provider offering a very wide range of services: virtual servers, containers, databases, storage, queues, and more. It is powerful and flexible, and it expects you to design and maintain how those pieces fit together.",
+        ],
+      },
+      {
+        heading: "When Vercel Is the Better Fit",
+        paragraphs: [
+          "For most business websites and many early-stage apps, Vercel removes a lot of work:",
+        ],
+        bullets: [
+          "Next.js marketing sites, blogs, and landing pages.",
+          "Web apps whose server logic fits into short API requests.",
+          "Teams that want preview links for every change so the client can review before it goes live.",
+          "Projects where nobody wants to manage servers, patches, or SSL certificates.",
+        ],
+        callout: {
+          title: "Check the plan terms",
+          text: "Vercel's Hobby plan is free but intended for personal, non-commercial projects. A business website or client project should run on a paid plan, which is usually priced per team member plus usage.",
+        },
+      },
+      {
+        heading: "When AWS Makes More Sense",
+        paragraphs: [
+          "AWS earns its extra complexity in situations like these:",
+        ],
+        bullets: [
+          "Long-running or heavy background work: video processing, large imports, AI jobs that take minutes.",
+          "Always-on services such as WebSocket servers or custom AI agents that run continuously.",
+          "Requirements to keep data in a specific region—AWS has regions in Mumbai and Hyderabad—or inside a private network.",
+          "Companies already standardised on AWS for security, billing, or compliance reasons.",
+          "Large, steady traffic where tuned infrastructure can cost less than a managed platform.",
+        ],
+        comparisonTable: {
+          caption: "Vercel vs. AWS for a typical small business project",
+          headers: ["", "Vercel", "AWS"],
+          rows: [
+            ["Setup effort", "Minutes: connect GitHub and deploy", "Hours to days, depending on the architecture"],
+            ["Ongoing maintenance", "Low: platform handles servers", "Higher: updates, monitoring, and security are on you"],
+            ["Best for", "Next.js sites and request-based apps", "Background jobs, always-on services, custom infrastructure"],
+            ["Pricing style", "Plan per team member plus usage", "Pay for each service you use"],
+            ["Flexibility", "Focused on web frontends", "Almost anything"],
+          ],
+        },
+      },
+      {
+        heading: "Keeping Costs and Surprises Under Control",
+        paragraphs: [
+          "Both platforms can surprise you with usage-based charges. Set spending alerts or limits, keep large images and videos optimised, and review the bill monthly in the first few months. Docker containers keep long-running services portable, so you can move them between providers later.",
+          "Whatever we choose, we launch in the client's own Vercel team or AWS account with billing in their name. That way the business keeps control of its site, its data, and its costs, and can switch developers or providers at any time.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Vercel only for Next.js?",
+        a: "No. Vercel supports many frontend frameworks and static sites, though it is most closely integrated with Next.js.",
+      },
+      {
+        q: "Can I move from Vercel to AWS later?",
+        a: "Yes. Next.js apps can be self-hosted, for example in Docker containers on AWS. Some Vercel-specific features may need replacing, so it is worth planning if you expect to move.",
+      },
+      {
+        q: "Do I need AWS for a small business website?",
+        a: "Usually not. A static or mostly static website runs well on a managed platform like Vercel or Netlify with far less setup.",
+      },
+    ],
+    relatedServices: ["ai-website-dev", "ai-product-dev"],
+    tags: ["AWS", "Vercel", "Web Hosting", "Next.js Hosting", "Cloud", "Small Business"],
+  },
+  {
+    slug: "seo-basics-google-search-console-bing-webmaster-tools-indexnow",
+    title: "SEO Basics for a New Website: Google Search Console, Bing Webmaster Tools, and IndexNow",
+    category: "AI Websites",
+    publishedAt: "2026-12-07",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "A new website will not show up in search just because it is live. Here is a practical launch checklist: verifying your site with Google Search Console and Bing Webmaster Tools, submitting a sitemap, using IndexNow for faster updates on Bing, and the on-page basics that help pages get found.",
+    keyTakeaways: [
+      "Google Search Console and Bing Webmaster Tools are free and show how each search engine sees and indexes your site.",
+      "Submit an XML sitemap in both tools so search engines can find every important page.",
+      "IndexNow lets your site notify Bing and other participating search engines when pages change; Google does not currently use it.",
+      "Unique titles, meta descriptions, headings, and helpful content matter more than tricks.",
+      "Indexing takes time; check the reports a few days after launch instead of expecting instant results.",
+    ],
+    sections: [
+      {
+        heading: "Why a New Site Needs a Little Help",
+        paragraphs: [
+          "Search engines discover pages by following links and reading sitemaps. A brand-new domain has few links pointing to it, so it can take a while to be crawled. A few simple steps at launch make sure search engines know your site exists and can read it properly.",
+        ],
+      },
+      {
+        heading: "Google Search Console",
+        paragraphs: [
+          "Search Console is Google's free tool for site owners. After verifying that you own the domain—usually with a DNS record—you can:",
+        ],
+        bullets: [
+          "Submit your sitemap and see how many pages are indexed.",
+          "Use URL Inspection to check how Google sees a specific page and request indexing.",
+          "See which search queries show your site, with clicks, impressions, and average position.",
+          "Find problems such as pages blocked from indexing, redirect errors, or mobile usability issues.",
+          "Check Core Web Vitals based on real visitors.",
+        ],
+        callout: {
+          title: "Verify the whole domain",
+          text: "A Domain property verified by DNS covers http and https, with and without www, and all subdomains in one place. It is the most complete option for a business.",
+        },
+      },
+      {
+        heading: "Bing Webmaster Tools and IndexNow",
+        paragraphs: [
+          "Bing powers its own results and supplies search results to other services, so it is worth a few minutes. Bing Webmaster Tools can import your sites directly from Google Search Console, which makes setup quick.",
+          "IndexNow is an open protocol that lets a website ping participating search engines—including Bing and Yandex—whenever a page is added, updated, or deleted, instead of waiting to be recrawled. You host a key file on your site and send the changed URLs to the IndexNow endpoint. Google does not currently use IndexNow, so for Google you still rely on sitemaps and Search Console.",
+        ],
+      },
+      {
+        heading: "On-Page Basics That Still Matter",
+        paragraphs: [
+          "Tools only help if the pages themselves are clear. For each important page:",
+        ],
+        bullets: [
+          "A unique title and meta description that use the words customers actually search for.",
+          "One clear main heading and logical subheadings.",
+          "Helpful content that answers real questions—pricing approach, service areas, process, FAQs.",
+          "Structured data (schema.org) for your business, articles, and FAQs where relevant.",
+          "Fast loading on mobile, descriptive image alt text, and internal links between related pages.",
+          "Consistent business name, address, and phone across your site and your Google Business Profile.",
+        ],
+      },
+      {
+        heading: "What We Include at Launch",
+        paragraphs: [
+          "Every website we build with Next.js ships with page titles and descriptions, an XML sitemap, robots.txt, structured data where useful, and analytics. At launch we verify the site in Google Search Console and Bing Webmaster Tools in the client's own accounts, submit the sitemap, and set up IndexNow notifications for Bing. SEO is ongoing work, but these foundations mean search engines can find and understand the site from day one.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How long does it take for a new website to appear on Google?",
+        a: "It varies from days to weeks. Submitting a sitemap and requesting indexing in Search Console helps Google discover pages, but it does not guarantee indexing or ranking.",
+      },
+      {
+        q: "Do I need to submit my site to Bing separately?",
+        a: "Yes, it is worth it. Bing Webmaster Tools is free and can import your setup from Google Search Console in a few clicks.",
+      },
+      {
+        q: "Does IndexNow help with Google rankings?",
+        a: "No. IndexNow notifies participating engines such as Bing and Yandex. Google does not currently use it, so it has no direct effect on Google.",
+      },
+    ],
+    relatedServices: ["ai-website-dev"],
+    tags: ["SEO Basics", "Google Search Console", "Bing Webmaster Tools", "IndexNow", "Sitemap", "New Website"],
+  },
+  {
+    slug: "n8n-vs-zapier-vs-make-choosing-an-automation-tool",
+    title: "n8n vs. Zapier vs. Make: Choosing a Workflow Automation Tool",
+    category: "Automation",
+    publishedAt: "2026-12-07",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Zapier, Make, and n8n all connect your apps so routine work happens automatically. They differ in ease of use, flexibility, pricing model, and where your data runs. Here is how to choose, and when it is better to write custom code instead.",
+    keyTakeaways: [
+      "Zapier is the easiest to start with and connects to a very large number of apps.",
+      "Make offers a visual canvas with more control over branching, loops, and data mapping.",
+      "n8n can be self-hosted on your own server, which suits teams that want control over data and costs at higher volumes.",
+      "All three price by usage in different ways, so estimate how many runs and steps your workflows need each month.",
+      "When logic becomes complex or business-critical, custom code in Node.js or Python can be easier to test and maintain.",
+    ],
+    sections: [
+      {
+        heading: "What These Tools Do",
+        paragraphs: [
+          "Workflow automation tools watch for an event in one app—a new form entry, a paid invoice, a new row in Google Sheets—and then perform actions in other apps: send an email, create a CRM record, post a message to Telegram. You build these flows visually instead of writing code from scratch.",
+          "All three now offer AI steps, so a workflow can classify an email or summarise a document with a model such as Claude or OpenAI before passing the result on.",
+        ],
+      },
+      {
+        heading: "How They Compare",
+        paragraphs: [
+          "Each tool makes a different trade-off between simplicity and control:",
+        ],
+        comparisonTable: {
+          caption: "General comparison—check each tool's current plans and limits",
+          headers: ["", "Zapier", "Make", "n8n"],
+          rows: [
+            ["Ease of starting", "Easiest", "Moderate", "Moderate to technical"],
+            ["App connections", "Very large directory", "Large directory", "Good directory plus HTTP and code nodes"],
+            ["Complex logic", "Possible, gets costly", "Strong visual branching", "Strong, with code where needed"],
+            ["Hosting", "Cloud only", "Cloud only", "Cloud or self-hosted"],
+            ["Billing style", "By tasks used", "By operations or credits used", "By workflow executions (cloud); self-hosted is your own server cost"],
+          ],
+        },
+        callout: {
+          title: "Count your steps before choosing",
+          text: "A workflow with ten steps that runs a thousand times a month uses very different amounts of each tool's usage allowance. Sketch your main workflows and estimate monthly volume before comparing plans.",
+        },
+      },
+      {
+        heading: "Which One Fits Your Business",
+        paragraphs: [
+          "A rough guide based on who will build and maintain the workflows:",
+        ],
+        bullets: [
+          "Zapier: a non-technical team wants simple 'when this, do that' automations between popular apps and is happy to pay for convenience.",
+          "Make: someone on the team is comfortable with visual logic and needs branching, filters, and data transformation.",
+          "n8n: you want workflows on your own server for data control, expect high volumes, or need custom code inside workflows. Its self-hosted edition is free to run under its fair-code licence for internal business use; check the licence terms for your case.",
+        ],
+      },
+      {
+        heading: "When to Write Custom Code Instead",
+        paragraphs: [
+          "No-code tools are excellent until a workflow becomes the backbone of your business. Signs it is time for custom code include long chains of steps nobody fully understands, many workarounds for missing features, high monthly bills from volume, or a need for proper testing and version history.",
+          "Custom automations in Node.js or Python can live in GitHub, be reviewed like any other code, and run on a schedule in your own cloud account. Many businesses mix approaches: Zapier or Make for simple glue, and custom code or n8n for the critical flows.",
+        ],
+      },
+      {
+        heading: "How We Help",
+        paragraphs: [
+          "We build automations in whichever tool suits the client—Zapier, Make, n8n, or custom code—and set them up in the client's own accounts. Each workflow comes with error alerts and simple hand-over notes so the team knows what runs, when, and what to do if something fails.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is n8n free?",
+        a: "n8n's self-hosted edition can be run on your own server without a licence fee for many internal uses under its fair-code licence, though you pay for the server and maintenance. n8n also offers a paid cloud version.",
+      },
+      {
+        q: "Can I move my automations from Zapier to n8n later?",
+        a: "Yes, but there is no automatic conversion. Each workflow is rebuilt in the new tool, which is a good moment to simplify it.",
+      },
+      {
+        q: "Are no-code automations secure?",
+        a: "They can be, if you give each connection only the access it needs, protect your account with two-factor authentication, and review which apps can see your data.",
+      },
+    ],
+    relatedServices: ["workflow-automation"],
+    tags: ["n8n", "Zapier", "Make", "Workflow Automation", "No-Code", "Business Automation"],
+  },
 ];
 
 export const getBlogBySlug = (slug: string) =>
