@@ -116,7 +116,8 @@ export default function ContactPage() {
         body: JSON.stringify({ ...formData, serviceNeeded: service }),
       }).catch(() => null);
 
-      if (!res || res.status === 404 || res.status === 405) {
+      // No route, or the route could not send (no Resend key, Resend refused): use FormSubmit.
+      if (!res || res.status === 404 || res.status === 405 || res.status >= 500) {
         res = await fetch(FORMSUBMIT_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },

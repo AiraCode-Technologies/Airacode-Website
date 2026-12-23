@@ -32,7 +32,12 @@ export async function POST(request: Request) {
     const timestamp = new Date().toUTCString();
 
     const apiKey = process.env.RESEND_API_KEY;
-    if (apiKey) {
+    if (!apiKey) {
+      // Say so instead of pretending: the contact page then falls back to FormSubmit.
+      console.error("Contact API: RESEND_API_KEY is not set, so no email was sent.");
+      return NextResponse.json({ success: false, error: "Mail is not configured." }, { status: 503 });
+    }
+    {
       const resend = new Resend(apiKey);
       const recipient = process.env.CONTACT_RECIPIENT_EMAIL || "contact@airacode.online";
       const teamAlertEmail = process.env.TEAM_ALERT_EMAIL || "nagarajendra432@gmail.com";
@@ -123,28 +128,29 @@ export async function POST(request: Request) {
         </div>
       `;
 
-      // 1. Dispatch team lead notification
+      // 1. Dispatch team lead notification (this one must go through)
+      const teamMail = {
+        to: teamRecipients,
+        replyTo: email,
+        subject: `New enquiry: ${body.serviceNeeded || "General"} (${body.name}${body.company ? `, ${body.company}` : ""})`,
+        html: notificationHtml,
+      };
+      let teamOk = false;
       try {
-        const teamRes = await resend.emails.send({
-          from: fromEmail,
-          to: teamRecipients,
-          replyTo: email,
-          subject: `New enquiry: ${body.serviceNeeded || "General"} (${body.name}${body.company ? `, ${body.company}` : ""})`,
-          html: notificationHtml,
-        });
-
-        if (teamRes.error) {
+        const teamRes = await resend.emails.send({ from: fromEmail, ...teamMail });
+        teamOk = !teamRes.error;
+        if (!teamOk) {
           console.warn("Primary team sender error, attempting fallback:", teamRes.error);
-          await resend.emails.send({
-            from: fallbackFrom,
-            to: teamRecipients,
-            replyTo: email,
-            subject: `New enquiry: ${body.serviceNeeded || "General"} (${body.name}${body.company ? `, ${body.company}` : ""})`,
-            html: notificationHtml,
-          });
+          const fallbackRes = await resend.emails.send({ from: fallbackFrom, ...teamMail });
+          teamOk = !fallbackRes.error;
+          if (!teamOk) console.error("Fallback team sender error:", fallbackRes.error);
         }
       } catch (sendErr) {
         console.error("Team notification delivery exception:", sendErr);
+      }
+      if (!teamOk) {
+        // Tell the page, so it falls back to FormSubmit and the enquiry is not lost.
+        return NextResponse.json({ success: false, error: "Mail could not be sent." }, { status: 502 });
       }
 
       // 2. Dispatch automated confirmation receipt to the user's email
