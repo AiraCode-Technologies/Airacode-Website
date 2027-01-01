@@ -2607,6 +2607,908 @@ export const blogPosts: BlogPost[] = [
     relatedServices: ["workflow-automation"],
     tags: ["Email Automation", "AI Inbox", "Gmail API", "AI Agents", "Small Business Automation", "Google Workspace"],
   },
+  {
+    slug: "google-business-profile-local-seo-guide",
+    title: "Google Business Profile: A Practical Local SEO Guide for Indian Businesses",
+    category: "AI Websites",
+    publishedAt: "2027-01-02",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "When someone nearby searches for a shop, clinic, or service, the map results often matter more than the website links below them. Here is how to set up and maintain a Google Business Profile properly, how it works together with your website, and the mistakes that get profiles suspended.",
+    keyTakeaways: [
+      "A Google Business Profile controls how your business appears in Google Maps and local search results.",
+      "Use your real business name—adding extra keywords to the name breaks Google's guidelines and can lead to suspension.",
+      "Choose the most accurate primary category; it strongly affects which searches you appear for.",
+      "Keep your name, address, and phone number identical on the profile, your website, and other listings.",
+      "Ask every customer for a review, but never offer discounts or gifts in exchange for one.",
+    ],
+    sections: [
+      {
+        heading: "Why the Profile Matters So Much",
+        paragraphs: [
+          "For searches like 'dentist near me' or 'bakery in Kukatpally', Google usually shows a map with a few businesses before the normal website results. Those listings come from Google Business Profiles, and many customers call, get directions, or decide where to go without ever visiting a website.",
+          "The profile and your website work together. The profile gets you seen in local results; the website gives people the detail they need to trust you, and it helps Google confirm that your profile information is accurate.",
+        ],
+      },
+      {
+        heading: "Setting It Up Properly",
+        paragraphs: [
+          "Create or claim the profile with a company Google account that will outlive any single employee, then complete every relevant field:",
+        ],
+        bullets: [
+          "Business name exactly as it appears on your signboard and documents.",
+          "The most specific primary category available, plus a few accurate secondary categories.",
+          "Address (or service area if you visit customers rather than receive them), phone number, and website link.",
+          "Opening hours, including special hours for festivals and holidays.",
+          "Services or products with short descriptions, and real photos of the premises, team, and work.",
+          "Verification: Google may ask for a video, phone, email, or other check, depending on the business.",
+        ],
+        callout: {
+          title: "Avoid keyword stuffing",
+          text: "Writing 'Sharma Dental Clinic – Best Dentist Hyderabad Root Canal' as your name may seem clever, but it breaks Google's guidelines. Competitors can report it, and profiles can be suspended. Put keywords in your description and services instead.",
+        },
+      },
+      {
+        heading: "Consistency Between Profile and Website",
+        paragraphs: [
+          "Google cross-checks information from many sources. Make sure the profile and website agree:",
+        ],
+        comparisonTable: {
+          caption: "What should match across your listings",
+          headers: ["Detail", "Where it appears", "Tip"],
+          rows: [
+            ["Business name", "Profile, website footer, directories", "Use one spelling everywhere"],
+            ["Address", "Profile, contact page, invoices", "Same format, including landmark if you use one"],
+            ["Phone number", "Profile, website, WhatsApp", "One main number, clickable on the website"],
+            ["Hours", "Profile and contact page", "Update both before holidays"],
+            ["Services", "Profile services and website pages", "A website page for each main service helps"],
+          ],
+        },
+      },
+      {
+        heading: "Reviews and Ongoing Activity",
+        paragraphs: [
+          "Reviews influence both ranking and whether a searcher chooses you. Ask happy customers directly, with a short link or QR code at the counter. Reply politely to every review, including negative ones—a calm, helpful reply reassures future customers.",
+          "Google's policies prohibit offering incentives for reviews and posting fake ones, and Google removes reviews it detects as manipulated. Regular updates—new photos, posts about offers or events, and answers to common questions—signal that the business is active.",
+        ],
+      },
+      {
+        heading: "How We Connect the Two",
+        paragraphs: [
+          "When we build a local business website, we match its contact details exactly to the Google Business Profile, add a page for each main service, embed the map on the contact page, and include structured data describing the business. The profile itself stays in the owner's Google account.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is a Google Business Profile free?",
+        a: "Yes. Creating and managing a profile is free. Google also sells ads that can appear in local results, but they are optional.",
+      },
+      {
+        q: "Can I have a profile without a shop or office?",
+        a: "Yes, service-area businesses such as plumbers or tutors who visit customers can hide their address and list the areas they serve instead.",
+      },
+      {
+        q: "Can I remove a bad review?",
+        a: "Only reviews that break Google's policies, such as spam or abuse, can be reported for removal. Genuine negative reviews are best handled with a professional reply.",
+      },
+    ],
+    relatedServices: ["ai-website-dev"],
+    tags: ["Google Business Profile", "Local SEO", "Google Maps", "Small Business", "Online Reviews"],
+  },
+  {
+    slug: "stop-contact-form-spam-without-annoying-customers",
+    title: "How to Stop Contact Form Spam Without Annoying Real Customers",
+    category: "AI Websites",
+    publishedAt: "2027-01-02",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Once a website is live, bots find its contact form and start filling it with junk. Here are the layered defences that block most spam quietly—honeypots, timing checks, rate limits, and server-side validation—and when a CAPTCHA is actually worth adding.",
+    keyTakeaways: [
+      "Most form spam comes from automated bots, which are fooled by simple hidden checks.",
+      "A honeypot field and a minimum fill time block a large share of bots without any visible change.",
+      "Rate limiting stops one source from flooding your inbox.",
+      "All checks must run on the server; browser-only checks are easily bypassed.",
+      "Use a CAPTCHA only if quieter measures are not enough, since it adds friction for real customers.",
+    ],
+    sections: [
+      {
+        heading: "Why Spam Arrives So Quickly",
+        paragraphs: [
+          "Automated bots scan the web for forms and submit them with advertising, links, or nonsense. They do not care whether your business is large or small. Left unchecked, spam buries real enquiries, wastes staff time, and can even hurt your email sending reputation if your site sends automatic replies to fake addresses.",
+        ],
+      },
+      {
+        heading: "Quiet Defences That Block Most Bots",
+        paragraphs: [
+          "The best first layer is invisible to real visitors:",
+        ],
+        bullets: [
+          "Honeypot field: a form field hidden from people but visible to bots. Any submission that fills it is rejected.",
+          "Minimum fill time: a real person takes several seconds to type a message; submissions completed in under a second or two are almost certainly automated.",
+          "Rate limiting: limit how many submissions one IP address or email can send in a short period.",
+          "Server-side validation: check that the email looks valid, the message has a sensible length, and required fields are present.",
+          "Content rules: flag messages full of links or known spam phrases for review instead of delivering them straight to the inbox.",
+        ],
+        callout: {
+          title: "Never rely on the browser alone",
+          text: "Bots often skip your page entirely and send data straight to the form's endpoint. Every check must happen in the server code that receives the submission.",
+        },
+      },
+      {
+        heading: "Comparing the Options",
+        paragraphs: [
+          "Each technique has a cost in friction and a benefit in protection:",
+        ],
+        comparisonTable: {
+          caption: "Anti-spam techniques for business contact forms",
+          headers: ["Technique", "Visible to customers?", "Stops", "Drawback"],
+          rows: [
+            ["Honeypot field", "No", "Simple bots", "Smarter bots can detect it"],
+            ["Minimum fill time", "No", "Fast automated submissions", "Must allow for autofill"],
+            ["Rate limiting", "No", "Floods from one source", "Needs server-side storage"],
+            ["CAPTCHA (e.g. Google reCAPTCHA)", "Sometimes", "Most bots", "Friction, privacy questions, accessibility"],
+            ["Manual review queue", "No", "Anything suspicious", "Staff time"],
+          ],
+        },
+      },
+      {
+        heading: "When to Add a CAPTCHA",
+        paragraphs: [
+          "If spam keeps getting through after the quiet layers are in place, a CAPTCHA can help. Modern versions often run invisibly and only show a challenge to suspicious visitors. Keep in mind that challenges can frustrate customers on slow phones and can be hard for people using screen readers, so add one only when there is a real problem.",
+        ],
+      },
+      {
+        heading: "How We Build Contact Forms",
+        paragraphs: [
+          "Our contact forms send through a transactional email service such as Resend, with a honeypot, timing check, and server-side validation from the start. If email sending fails, the form reports it and falls back to a second route, so real enquiries are never silently lost.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Why am I getting spam from my own contact form?",
+        a: "Bots submit the form automatically, and your site then emails the submission to you. The fix is to filter submissions on the server before they are sent.",
+      },
+      {
+        q: "Will these checks block real customers?",
+        a: "Honeypots and timing checks are invisible to people and rarely affect them. Keep rate limits generous enough for someone who submits twice by mistake.",
+      },
+      {
+        q: "Is it safe to hide my email address instead of using a form?",
+        a: "Publishing a plain email address invites scraping and spam. A well-protected form is usually better, with the email shown in a form that is harder for bots to collect if needed.",
+      },
+    ],
+    relatedServices: ["ai-website-dev"],
+    tags: ["Contact Form", "Spam Protection", "Honeypot", "Website Security", "Small Business Website"],
+  },
+  {
+    slug: "structured-data-schema-markup-for-business-websites",
+    title: "Structured Data and Schema Markup: Helping Google Understand Your Business",
+    category: "AI Websites",
+    publishedAt: "2027-01-02",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Structured data is a small block of code that tells search engines exactly what a page is about: a business, a product, an article, or an event. Here is what it does, which types matter for a typical business site, and what it can and cannot do for your search appearance.",
+    keyTakeaways: [
+      "Structured data describes page content in a standard vocabulary from Schema.org.",
+      "Google recommends the JSON-LD format, added as a script in the page.",
+      "Useful types for businesses include Organization, LocalBusiness, Product, Article, and BreadcrumbList.",
+      "Markup makes a page eligible for rich results but does not guarantee them or directly raise rankings.",
+      "Only mark up information that is actually visible on the page, and test it with Google's Rich Results Test.",
+    ],
+    sections: [
+      {
+        heading: "What Structured Data Is",
+        paragraphs: [
+          "People can tell from a page's design that a number is a phone number or that a list is opening hours. Search engines have to guess. Structured data removes the guesswork by stating facts in a format machines read reliably: this is a business called X, at this address, open these hours, with this logo.",
+          "The vocabulary comes from Schema.org, a shared standard supported by Google, Bing, and others. The recommended way to add it is JSON-LD: a script block in the page that does not affect what visitors see.",
+        ],
+      },
+      {
+        heading: "Which Types Matter for a Business Site",
+        paragraphs: [
+          "Most small business websites need only a few types:",
+        ],
+        comparisonTable: {
+          caption: "Common Schema.org types for business websites",
+          headers: ["Type", "Use it on", "Describes"],
+          rows: [
+            ["Organization", "Home page", "Name, logo, website, social profiles"],
+            ["LocalBusiness (or a subtype)", "Home or contact page", "Address, phone, opening hours, location"],
+            ["Product", "Product pages", "Name, price, availability, reviews"],
+            ["Article / BlogPosting", "Blog posts", "Headline, author, publish date"],
+            ["BreadcrumbList", "Inner pages", "Where the page sits in the site structure"],
+            ["Event", "Event pages", "Date, venue, tickets"],
+          ],
+        },
+        callout: {
+          title: "FAQ and HowTo changed",
+          text: "Google reduced FAQ rich results in 2023 to mainly well-known government and health sites, and stopped showing HowTo rich results. FAQ markup still describes your content, but do not expect the expandable questions to appear in Google results for a typical business.",
+        },
+      },
+      {
+        heading: "What It Can and Cannot Do",
+        paragraphs: [
+          "Structured data makes pages eligible for enhanced results—such as product prices and stock status, breadcrumb trails, or event dates shown directly in search. Google decides whether to show them, and markup alone is not a ranking boost.",
+          "It also helps search engines and AI answer tools connect your website with your business identity: that your site, Google Business Profile, and social accounts are the same organisation.",
+        ],
+      },
+      {
+        heading: "Rules to Follow",
+        paragraphs: [
+          "Incorrect or misleading markup can be ignored or lead to a manual action from Google. Keep it honest:",
+        ],
+        bullets: [
+          "Mark up only content that is visible on the page.",
+          "Keep prices, hours, and availability in the markup in sync with the page.",
+          "Do not add review stars that are not from genuine customer reviews shown on the site.",
+          "Validate with Google's Rich Results Test and the Schema.org validator, and watch Search Console's enhancement reports.",
+        ],
+      },
+      {
+        heading: "How We Add It",
+        paragraphs: [
+          "In our Next.js builds, structured data is generated from the same data that renders the page, so a price or opening-hour change updates both at once. Every site we launch includes Organization markup, and the relevant business, product, and article types for its pages.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do I need a developer to add structured data?",
+        a: "Website builders and plugins can add basic types. Custom sites usually need a developer, but it is a small job when planned from the start.",
+      },
+      {
+        q: "Will structured data get me to the top of Google?",
+        a: "No. It helps Google understand and present your pages, but rankings depend mainly on content quality, relevance, and site experience.",
+      },
+      {
+        q: "How long before rich results appear?",
+        a: "After Google recrawls the page, which can take days to weeks. Rich results may still not appear if Google decides they are not the best display for a search.",
+      },
+    ],
+    relatedServices: ["ai-website-dev"],
+    tags: ["Structured Data", "Schema Markup", "JSON-LD", "SEO", "Rich Results", "Next.js"],
+  },
+  {
+    slug: "getting-your-business-found-in-ai-search-answers",
+    title: "Getting Your Business Found in AI Search: ChatGPT, Perplexity, and Google AI Overviews",
+    category: "AI Websites",
+    publishedAt: "2027-01-02",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "More people now ask AI assistants for recommendations instead of scrolling search results. Here is how AI search tools find information about businesses, what you can do on your website to be understood and cited correctly, and which popular tips are overhyped.",
+    keyTakeaways: [
+      "AI search tools mostly build answers from pages they can crawl and from traditional search indexes.",
+      "Solid SEO basics—crawlable pages, clear facts, fast loading—remain the foundation for AI visibility.",
+      "Write pages that answer specific questions directly, with facts such as prices, locations, and services stated plainly.",
+      "Check your robots.txt so you are not accidentally blocking the AI search crawlers you want.",
+      "llms.txt is a proposed convention, not a standard that Google or most AI tools are known to rely on.",
+    ],
+    sections: [
+      {
+        heading: "How AI Assistants Find Businesses",
+        paragraphs: [
+          "When an assistant like ChatGPT, Perplexity, Gemini, or Microsoft Copilot answers a question about current businesses, it usually searches the web first and then summarises what it finds, often with links to sources. Google's AI Overviews draw on Google's own search index.",
+          "That means being found in AI answers starts in the same place as being found in search: your pages need to be crawlable, indexed, and clearly about what you do. Submitting to Bing matters too, since several AI tools use Bing's index, and IndexNow helps Bing pick up changes quickly.",
+        ],
+      },
+      {
+        heading: "Writing Pages AI Tools Can Use",
+        paragraphs: [
+          "AI answers pull out specific facts and short explanations. Pages that state those plainly are easier to cite accurately:",
+        ],
+        bullets: [
+          "Put the key facts in text: what you offer, where, for whom, price ranges if you share them, and how to contact you.",
+          "Answer common customer questions directly, one question per heading, with the answer in the first sentence or two.",
+          "Use comparison tables and lists where they genuinely help; they are easy to summarise.",
+          "Keep important information out of images and PDFs only—AI tools read text most reliably.",
+          "Keep facts consistent across your website, Google Business Profile, and directories so tools do not find conflicting details.",
+        ],
+        callout: {
+          title: "Accuracy beats tricks",
+          text: "There is no reliable shortcut to being recommended by AI. Clear, accurate, well-organised information that answers real questions is what both search engines and AI tools reward.",
+        },
+      },
+      {
+        heading: "Crawlers and robots.txt",
+        paragraphs: [
+          "AI companies use named crawlers, and your robots.txt file can allow or block them. Some are for training models, others for fetching pages to answer live searches:",
+        ],
+        comparisonTable: {
+          caption: "Examples of AI-related crawlers (check each provider's documentation for current names)",
+          headers: ["Crawler", "Company", "Main purpose"],
+          rows: [
+            ["OAI-SearchBot", "OpenAI", "Finding pages for ChatGPT search results"],
+            ["GPTBot", "OpenAI", "Collecting content for model training"],
+            ["PerplexityBot", "Perplexity", "Indexing pages for Perplexity answers"],
+            ["Google-Extended", "Google", "Controls use for Gemini training; does not affect Google Search or AI Overviews"],
+            ["Bingbot", "Microsoft", "Bing search, which also supports Copilot"],
+          ],
+        },
+      },
+      {
+        heading: "What About llms.txt?",
+        paragraphs: [
+          "llms.txt is a proposed convention: a plain-text summary of a site placed at /llms.txt for AI tools to read. It is cheap to add and can help tools that look for it, and we publish one on our own site. But it is not an official standard, and major search engines have not said they use it for ranking, so treat it as a small extra rather than a strategy.",
+        ],
+      },
+      {
+        heading: "Measuring the Results",
+        paragraphs: [
+          "AI visibility is harder to measure than search rankings. Practical signs include referral visits from AI tools in your analytics, customers mentioning that an assistant suggested you, and simply asking the main assistants about your business and category every month to see what they say.",
+          "On the sites we build, we start with the same foundations for both: fast server-rendered pages, structured data, clean sitemaps, Search Console and Bing Webmaster Tools set up, and IndexNow for quick updates.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is GEO?",
+        a: "GEO, or Generative Engine Optimisation, is a name for making your content easy for AI answer tools to find, understand, and cite. In practice it overlaps heavily with good SEO and clear writing.",
+      },
+      {
+        q: "Should I block AI crawlers?",
+        a: "It is a business choice. Blocking training crawlers keeps content out of future model training, but blocking search crawlers can keep you out of AI answers. Many businesses allow search crawlers and decide separately about training.",
+      },
+      {
+        q: "Can I pay to be recommended by ChatGPT?",
+        a: "Answers are not for sale in the way search ads are, though AI providers are experimenting with advertising. Organic visibility comes from the content and signals described above.",
+      },
+    ],
+    relatedServices: ["ai-website-dev"],
+    tags: ["AI Search", "GEO", "ChatGPT Search", "Perplexity", "AI Overviews", "SEO"],
+  },
+  {
+    slug: "when-your-business-outgrows-google-sheets",
+    title: "When Your Business Outgrows Google Sheets: Moving to a Proper Database",
+    category: "Product Engineering",
+    publishedAt: "2027-01-02",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Spreadsheets run a surprising amount of Indian small business: orders, stock, customers, staff schedules. At some point they start causing more problems than they solve. Here are the signs it is time to move to a database with a simple app on top, and how to make the switch without disrupting the team.",
+    keyTakeaways: [
+      "Spreadsheets are excellent for starting out, analysis, and small teams.",
+      "Warning signs include conflicting edits, broken formulas, slow files, and no clear record of who changed what.",
+      "A database such as PostgreSQL stores data reliably, enforces rules, and supports many users at once.",
+      "A simple web app on top gives staff forms and views instead of raw rows and columns.",
+      "You can keep Google Sheets for reports by syncing data out of the database automatically.",
+    ],
+    sections: [
+      {
+        heading: "Why Spreadsheets Work So Well—At First",
+        paragraphs: [
+          "Google Sheets is free, familiar, shareable, and flexible. For a new business tracking a few dozen orders or customers, it is often the right tool. There is nothing to build, and anyone can add a column when needs change.",
+          "The same flexibility becomes a weakness as the business grows. Nothing stops someone from typing a phone number in the price column, deleting a row by accident, or sorting one column without the others.",
+        ],
+      },
+      {
+        heading: "Signs You Have Outgrown the Spreadsheet",
+        paragraphs: [
+          "If several of these sound familiar, it is worth planning a move:",
+        ],
+        bullets: [
+          "Several people edit at once and overwrite each other's work.",
+          "Formulas break regularly and only one person knows how to fix them.",
+          "The same customer or product appears in several sheets with different details.",
+          "The file is slow to open or approaching Google Sheets' size limits.",
+          "You need different people to see different data, such as staff seeing orders but not margins.",
+          "Mistakes are found weeks later with no way to see who changed what or when.",
+          "Customers or partners need access, and sharing the sheet is not safe.",
+        ],
+      },
+      {
+        heading: "Spreadsheet vs. Database",
+        paragraphs: [
+          "A database is designed for exactly the problems spreadsheets struggle with:",
+        ],
+        comparisonTable: {
+          caption: "Spreadsheet vs. database with a simple app",
+          headers: ["", "Google Sheets", "Database + web app"],
+          rows: [
+            ["Getting started", "Instant", "Needs to be designed and built"],
+            ["Data rules", "Optional, easy to break", "Enforced: types, required fields, no duplicates"],
+            ["Many users at once", "Edits can clash", "Designed for it"],
+            ["Permissions", "Per file or sheet", "Per user, role, and record"],
+            ["History and audit", "Version history of the file", "Logged changes per record"],
+            ["Flexible analysis", "Excellent", "Via reports, or export to Sheets"],
+          ],
+        },
+        callout: {
+          title: "You do not have to give up Sheets",
+          text: "Many businesses keep Google Sheets for reporting. The database holds the real data, and an automatic sync copies summaries into a sheet the owner already knows how to read.",
+        },
+      },
+      {
+        heading: "Making the Switch Without Disruption",
+        paragraphs: [
+          "A move works best in small steps:",
+        ],
+        bullets: [
+          "Start with the one sheet that causes the most trouble, not everything at once.",
+          "Clean the existing data: remove duplicates, agree on formats, and decide what each column means.",
+          "Build simple forms and lists for the daily tasks staff actually perform.",
+          "Import the cleaned data, run both systems side by side briefly, then retire the old sheet.",
+          "Set up automatic backups from day one.",
+        ],
+      },
+      {
+        heading: "How We Build These",
+        paragraphs: [
+          "We typically use PostgreSQL—often through a managed service such as Supabase or AWS—with a Next.js web app that works on phones for staff in the field. Sign-in can use existing Google accounts, and reports can flow back into Google Sheets. Everything runs in the client's own accounts.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is there something between a spreadsheet and a custom app?",
+        a: "Yes. No-code database tools sit in between and suit many teams. A custom app makes sense when you need specific workflows, integrations, or customer-facing access.",
+      },
+      {
+        q: "Will my team need training?",
+        a: "Usually very little, if the app is designed around the tasks they already do. Forms for specific jobs are often easier than a large spreadsheet.",
+      },
+      {
+        q: "Can I still export my data?",
+        a: "Yes. Data in a standard database like PostgreSQL can be exported to CSV or Excel at any time, and you own it.",
+      },
+    ],
+    relatedServices: ["ai-product-dev", "workflow-automation"],
+    tags: ["Google Sheets", "Database", "PostgreSQL", "Supabase", "Business App", "Small Business"],
+  },
+  {
+    slug: "payment-links-vs-checkout-integration-india",
+    title: "Payment Links or a Full Checkout? Accepting Online Payments in India",
+    category: "Product Engineering",
+    publishedAt: "2027-01-02",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "You do not always need a full online store to get paid online. Payment links and hosted payment pages let small businesses accept UPI and cards within a day, while a checkout integrated into your website suits higher volumes and automated orders. Here is how to choose, and the technical details that keep payments reliable.",
+    keyTakeaways: [
+      "Payment links are created in a gateway dashboard and shared by WhatsApp, SMS, or email—no website changes needed.",
+      "Hosted payment pages give you a simple public page for fixed fees, donations, or registrations.",
+      "An integrated checkout connects payment to your orders, stock, and confirmation emails automatically.",
+      "Gateways such as Cashfree and Razorpay support UPI, cards, net banking, and wallets through all three options.",
+      "For integrated payments, confirm success on your server or through signed webhooks, never from the browser alone.",
+    ],
+    sections: [
+      {
+        heading: "Three Ways to Get Paid Online",
+        paragraphs: [
+          "Indian payment gateways generally offer three levels of integration. They differ in how much setup they need and how much is automated:",
+        ],
+        comparisonTable: {
+          caption: "Payment options for Indian small businesses",
+          headers: ["Option", "Setup", "Best for", "Limitation"],
+          rows: [
+            ["Payment link", "Minutes, in the gateway dashboard", "Custom amounts, invoices, services, WhatsApp orders", "Manual: each link created and tracked by hand"],
+            ["Hosted payment page", "An hour or so", "Fixed fees, event registrations, donations", "Limited connection to your own systems"],
+            ["Integrated checkout", "Development work", "Online stores, bookings, subscriptions", "Needs building, testing, and maintenance"],
+          ],
+        },
+      },
+      {
+        heading: "When Payment Links Are Enough",
+        paragraphs: [
+          "Many service businesses take orders over WhatsApp or phone and quote a custom amount each time. For them, a payment link is often the best tool: create it in the dashboard with the amount and description, send it, and the gateway tracks whether it was paid. Customers can pay by UPI, card, or net banking from the link.",
+          "Some gateways also offer payment link APIs, so a link can be generated automatically from your invoicing system or a simple internal tool.",
+        ],
+      },
+      {
+        heading: "When You Need an Integrated Checkout",
+        paragraphs: [
+          "A checkout built into your website or app makes sense when payment should trigger other work automatically:",
+        ],
+        bullets: [
+          "An online store where paid orders should reduce stock and send confirmation emails.",
+          "Appointment or event booking where a slot should be held only after payment.",
+          "Subscriptions or recurring payments, which have additional RBI rules for e-mandates.",
+          "Order volumes high enough that managing links by hand is no longer practical.",
+        ],
+        callout: {
+          title: "The rule that prevents lost or fake orders",
+          text: "Never mark an order as paid just because the customer's browser returned to your 'success' page. Verify the payment with the gateway from your server, and listen for the gateway's signed webhook, so orders are confirmed even if the customer closes the browser mid-way.",
+        },
+      },
+      {
+        heading: "Details That Keep Payments Reliable",
+        paragraphs: [
+          "Whatever option you choose, a few practices avoid common problems:",
+        ],
+        bullets: [
+          "Complete the gateway's KYC and business verification early; live payments are activated only after approval.",
+          "Use the gateway's test or sandbox mode to try every flow, including failed and cancelled payments.",
+          "Handle webhooks idempotently, so a repeated notification does not create a duplicate order.",
+          "Decide refund rules in advance and make sure staff know how to issue one from the dashboard.",
+          "Reconcile settlements against orders regularly, especially in the first months.",
+        ],
+      },
+      {
+        heading: "How We Help",
+        paragraphs: [
+          "We integrate gateways such as Cashfree into websites and apps, with server-side verification, signed webhooks, and test-mode runs of every flow before going live. The gateway account is always in the client's business name, so payouts go straight to their bank.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I accept UPI on my website without a payment gateway?",
+        a: "You can show a UPI ID or QR code, but you then have to check each payment manually against your bank statement. A gateway confirms payments automatically and links them to orders.",
+      },
+      {
+        q: "Do payment gateways charge setup fees?",
+        a: "Many Indian gateways have no setup fee on standard plans and charge a percentage per transaction, which varies by payment method. Check each gateway's current pricing.",
+      },
+      {
+        q: "Can I switch gateways later?",
+        a: "Yes. With payment logic kept in one part of the code, switching mainly means replacing that integration and re-testing.",
+      },
+    ],
+    relatedServices: ["ai-product-dev", "ai-website-dev"],
+    tags: ["Payment Links", "UPI Payments", "Cashfree", "Payment Gateway India", "Online Payments", "E-commerce"],
+  },
+  {
+    slug: "ai-invoice-and-document-data-extraction",
+    title: "Reading Invoices and PDFs With AI: Automating Data Entry Safely",
+    category: "Automation",
+    publishedAt: "2027-01-02",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Typing details from supplier invoices, purchase orders, and receipts into accounting software is slow and error-prone. Modern AI models can read scanned and digital documents and pull out the fields you need. Here is how a reliable extraction workflow works, including the validation checks that catch the AI's mistakes.",
+    keyTakeaways: [
+      "AI models can read PDFs, photos, and scans and return structured data such as supplier, date, GSTIN, line items, and totals.",
+      "Define exactly which fields you need and get them back as structured JSON.",
+      "Validate every result with rules: totals must add up, dates must be real, GSTIN must match the expected format.",
+      "Send low-confidence or failed documents to a person for review rather than guessing.",
+      "Keep the original document linked to every extracted record for audits.",
+    ],
+    sections: [
+      {
+        heading: "What Changed",
+        paragraphs: [
+          "Older OCR tools turned images into text but struggled to understand layouts: which number is the total, which is the tax, which line belongs to which item. Every supplier's invoice looks different, so template-based systems needed constant adjustment.",
+          "Current AI models from providers like Anthropic and OpenAI can read a document image or PDF and understand it much like a person would, returning the requested fields even from layouts they have never seen. Specialised services such as Amazon Textract also extract text, tables, and forms and can be combined with an AI model for interpretation.",
+        ],
+      },
+      {
+        heading: "A Reliable Extraction Pipeline",
+        paragraphs: [
+          "Reading the document is only one step. A workflow you can trust looks like this:",
+        ],
+        bullets: [
+          "Collect: documents arrive by email, a shared folder, a WhatsApp number, or an upload page.",
+          "Extract: the AI reads each document and returns defined fields as structured JSON.",
+          "Validate: code checks the results against business rules.",
+          "Review: anything that fails validation goes to a person with the document shown beside the extracted data.",
+          "Post: approved records go to your accounting software, ERP, or Google Sheets, linked to the original file.",
+        ],
+        callout: {
+          title: "Validation is what makes it safe",
+          text: "AI models occasionally misread a digit or mix up two dates. Automatic checks—such as confirming that line items add up to the total—catch most of these before they reach your books.",
+        },
+      },
+      {
+        heading: "Checks Worth Automating",
+        paragraphs: [
+          "For Indian invoices, useful validation rules include:",
+        ],
+        comparisonTable: {
+          caption: "Example validation rules for invoice extraction",
+          headers: ["Check", "What it catches"],
+          rows: [
+            ["Line items sum to subtotal; subtotal plus tax equals total", "Misread amounts"],
+            ["GSTIN has 15 characters in the valid pattern", "Misread or missing tax IDs"],
+            ["Supplier matches a known supplier list", "New or mistyped suppliers"],
+            ["Invoice date is not in the future or far in the past", "Swapped or misread dates"],
+            ["Invoice number not already recorded for this supplier", "Duplicate invoices"],
+            ["CGST + SGST or IGST applied consistently", "Tax type errors"],
+          ],
+        },
+      },
+      {
+        heading: "Privacy and Cost",
+        paragraphs: [
+          "Invoices contain business and sometimes personal data, so choose an AI provider and settings that match your data policies—including whether the provider may retain data—and store documents in your own cloud account. Processing cost depends on document length and the model used; measuring real documents during a pilot gives an accurate per-document figure.",
+        ],
+      },
+      {
+        heading: "How We Build It",
+        paragraphs: [
+          "We build document extraction as part of custom AI agents and automations: structured outputs, rule-based validation, a simple review screen for exceptions, and posting to the client's existing tools. The team stays in control of anything that does not pass the checks.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can AI read handwritten receipts?",
+        a: "Often, if the handwriting is reasonably clear and the photo is sharp. Accuracy is lower than for printed documents, so review rates will be higher.",
+      },
+      {
+        q: "Does this replace our accountant?",
+        a: "No. It removes manual typing. Accounting judgment, reconciliation, and tax filing remain with your accountant or finance team.",
+      },
+      {
+        q: "What if a supplier sends a new invoice format?",
+        a: "AI models generally handle new layouts without setup. Validation still applies, so any errors are caught and reviewed.",
+      },
+    ],
+    relatedServices: ["workflow-automation"],
+    tags: ["Invoice Automation", "Document AI", "OCR", "Data Entry Automation", "GST Invoices", "Amazon Textract"],
+  },
+  {
+    slug: "automate-appointment-booking-and-reminders",
+    title: "Automating Appointment Booking and Reminders for Clinics, Salons, and Services",
+    category: "Automation",
+    publishedAt: "2027-01-02",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "Phone calls and WhatsApp messages to fix appointments take up staff time, and missed appointments cost money. An online booking system with automatic confirmations and reminders solves both. Here is how it works, what to plan before building one, and how to send reminders people actually read.",
+    keyTakeaways: [
+      "Online booking lets customers pick a free slot at any time without calling.",
+      "Connecting to Google Calendar keeps staff schedules in the tool they already use.",
+      "Automatic confirmations and reminders by email, WhatsApp, or Telegram reduce no-shows.",
+      "WhatsApp reminders must use pre-approved templates and customer opt-in.",
+      "Plan rules carefully: slot lengths, buffers, cancellations, and who can be booked for what.",
+    ],
+    sections: [
+      {
+        heading: "Why Booking Is Worth Automating",
+        paragraphs: [
+          "For clinics, salons, tutors, repair services, and consultants, scheduling is constant back-and-forth: which day works, which time is free, who is available. Each conversation takes minutes, and customers who cannot reach you after hours may book elsewhere.",
+          "An online booking page shows real availability, takes the booking instantly, and sends confirmations automatically. Staff see the appointment in their calendar without re-typing anything.",
+        ],
+      },
+      {
+        heading: "How the Pieces Fit Together",
+        paragraphs: [
+          "A typical setup connects a few components:",
+        ],
+        bullets: [
+          "A booking page on your website showing services, staff, and free slots.",
+          "Google Calendar (through the Google Calendar API) as the source of staff availability and the place bookings appear.",
+          "Confirmation and reminder messages by email, WhatsApp, or Telegram.",
+          "Optional advance payment or deposit through a payment gateway.",
+          "A simple admin view to move, cancel, or block time.",
+        ],
+        callout: {
+          title: "Prevent double bookings",
+          text: "Two customers can try to book the same slot at the same moment. The system should re-check availability and reserve the slot on the server at the moment of booking, not just when the page loaded.",
+        },
+      },
+      {
+        heading: "Choosing Reminder Channels",
+        paragraphs: [
+          "Reminders work best on the channel customers already check:",
+        ],
+        comparisonTable: {
+          caption: "Reminder channels for Indian customers",
+          headers: ["Channel", "Strengths", "Requirements"],
+          rows: [
+            ["WhatsApp", "Widely used and read quickly", "WhatsApp Business Platform, approved templates, customer opt-in"],
+            ["Email", "Cheap, good for details and calendar invites", "Proper SPF/DKIM setup to avoid spam folders"],
+            ["Telegram", "Free bot messages, good for internal staff alerts", "Customer must start a chat with the bot"],
+            ["SMS", "Works on any phone", "DLT registration and approved templates in India"],
+          ],
+        },
+      },
+      {
+        heading: "Rules to Decide Before Building",
+        paragraphs: [
+          "Most of the work in a booking system is agreeing the rules, not the code:",
+        ],
+        bullets: [
+          "Service durations and buffer time between appointments.",
+          "Which staff can perform which services, and their working hours and leave.",
+          "How far in advance people can book, and the latest time they can cancel or reschedule.",
+          "Whether a deposit is required, and the refund rule for cancellations.",
+          "When reminders go out—for example, the day before and a couple of hours before.",
+        ],
+      },
+      {
+        heading: "Ready-Made Tool or Custom Build?",
+        paragraphs: [
+          "Ready-made booking tools suit many businesses with standard needs. A custom system makes sense when booking must follow unusual rules, connect to your own records, match your website exactly, or handle many branches. We build booking flows on Next.js with the Google Calendar API, reminders through email and messaging APIs, and all accounts in the client's name.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can customers reschedule on their own?",
+        a: "Yes. Confirmation messages can include a link to reschedule or cancel within the rules you set, which frees the calendar slot automatically.",
+      },
+      {
+        q: "Do reminders really reduce no-shows?",
+        a: "Reminders help people remember and give them an easy way to cancel in advance, so the slot can be offered to someone else. The effect varies by business.",
+      },
+      {
+        q: "Can staff still book appointments by phone?",
+        a: "Yes. Staff can add bookings through the admin view, and they appear in the same calendar and trigger the same reminders.",
+      },
+    ],
+    relatedServices: ["workflow-automation", "ai-product-dev"],
+    tags: ["Appointment Booking", "Booking Automation", "Google Calendar API", "WhatsApp Reminders", "Clinic Software"],
+  },
+  {
+    slug: "testing-ai-agents-before-launch-evaluations",
+    title: "How to Test an AI Agent Before Launch: A Simple Evaluation Process",
+    category: "AI Agents",
+    publishedAt: "2027-01-02",
+    readTime: "7 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "An AI agent that looks impressive in a demo can still fail on real work. The way to know is to test it on many real examples and measure the results, before launch and after every change. Here is a practical evaluation process for business agents that does not require a research team.",
+    keyTakeaways: [
+      "A demo shows what an agent can do; an evaluation shows how often it does it correctly.",
+      "Build a test set from real past examples, including difficult and unusual cases.",
+      "Define what 'correct' means for each task before measuring.",
+      "Re-run the same tests after every prompt, model, or tool change to catch regressions.",
+      "Keep measuring after launch using logs and human review of a sample of real runs.",
+    ],
+    sections: [
+      {
+        heading: "Why Demos Are Not Enough",
+        paragraphs: [
+          "AI agents are probabilistic: the same input can produce slightly different results, and a change that fixes one case can quietly break another. Trying a few examples by hand gives a false sense of confidence.",
+          "An evaluation, often called an eval, is a repeatable test: a fixed set of inputs, a definition of a good result, and a score. It turns 'it seems to work' into 'it handled this many of these cases correctly'.",
+        ],
+      },
+      {
+        heading: "Step 1: Build a Test Set From Real Work",
+        paragraphs: [
+          "The best test cases come from the actual work the agent will do:",
+        ],
+        bullets: [
+          "Collect a varied sample of past emails, tickets, documents, or requests, with personal data removed or masked where appropriate.",
+          "Include easy, typical, and difficult cases, plus edge cases like unclear requests, wrong languages, and attachments.",
+          "Add cases where the right behaviour is to refuse, ask a question, or hand over to a person.",
+          "Record the expected outcome for each: the correct category, fields, action, or key points a reply must include.",
+        ],
+        callout: {
+          title: "Include the awkward cases",
+          text: "Agents rarely fail on tidy examples. They fail on the angry customer, the invoice with two totals, or the request that mixes Hindi and English. Those belong in the test set.",
+        },
+      },
+      {
+        heading: "Step 2: Decide How to Score",
+        paragraphs: [
+          "Different tasks need different ways of checking:",
+        ],
+        comparisonTable: {
+          caption: "Scoring methods for common agent tasks",
+          headers: ["Task type", "How to check", "Example"],
+          rows: [
+            ["Classification", "Exact match with the expected label", "Email labeled as 'invoice'"],
+            ["Data extraction", "Field-by-field comparison", "Invoice total and date correct"],
+            ["Tool use", "Right tool called with right inputs", "Looked up the correct order number"],
+            ["Written replies", "Checklist of required points; AI grader with human spot-checks", "Reply mentions the refund timeline"],
+            ["Safety behaviour", "Did it stop or ask for approval when it should", "Refund held for human approval"],
+          ],
+        },
+      },
+      {
+        heading: "Step 3: Run, Improve, Repeat",
+        paragraphs: [
+          "Run the full test set, read the failures, and fix the cause—clearer instructions, a better tool description, missing business information, or a stronger model for a hard step. Then re-run everything, not just the cases you fixed.",
+          "Decide in advance what score and which types of error are acceptable for launch. A wrong label that a person will see anyway matters less than a wrong amount sent to a customer.",
+        ],
+      },
+      {
+        heading: "After Launch",
+        paragraphs: [
+          "Evaluation does not end at launch. Review a sample of real runs each week, add new failure cases to the test set, and re-run it whenever you change the prompt, switch or upgrade the model, or add a tool. Every custom AI agent we build ships with its test set and a script to re-run it, so the client can check quality themselves after any change.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How many test cases do I need?",
+        a: "Enough to cover the variety of real work, including rare but important cases. Start with what you can gather and label well, and grow the set over time.",
+      },
+      {
+        q: "Can AI grade the AI's answers?",
+        a: "Yes, an AI model can grade written responses against a checklist, which scales well. Check a sample of its grades by hand to make sure it judges the way you would.",
+      },
+      {
+        q: "What if results vary between runs?",
+        a: "Some variation is normal. Run important tests more than once, and reduce variation with clear instructions and structured outputs.",
+      },
+    ],
+    relatedServices: ["workflow-automation", "ai-product-dev"],
+    tags: ["AI Evaluation", "AI Agents", "Evals", "AI Testing", "Quality Assurance", "LLM"],
+  },
+  {
+    slug: "backups-and-disaster-recovery-for-small-business-apps",
+    title: "Backups and Disaster Recovery for Small Business Websites and Apps",
+    category: "AI Security & Cloud",
+    publishedAt: "2027-01-02",
+    readTime: "6 min read",
+    author: "AIRACODE Engineering Team",
+    summary:
+      "A deleted table, a bad update, a compromised account, or a provider outage can take your data with it. Backups are cheap insurance, but only if they are complete, stored separately, and actually restorable. Here is a practical backup plan for small business websites and apps.",
+    keyTakeaways: [
+      "Back up everything that would be hard to recreate: databases, uploaded files, code, and configuration.",
+      "Follow the 3-2-1 idea: several copies, on different storage, with one kept separately from the main system.",
+      "Decide how much data you could afford to lose and how long you could be offline; design backups around that.",
+      "A backup you have never restored is a hope, not a plan—test restores regularly.",
+      "Protect backup storage with separate credentials so an attacker or mistake cannot delete both.",
+    ],
+    sections: [
+      {
+        heading: "What Can Go Wrong",
+        paragraphs: [
+          "Data loss rarely comes from dramatic disasters. More often it is a staff member deleting the wrong records, a software update with a bug, a compromised password, or an expired card that lets a hosting account lapse. Any of these can happen to a business of any size.",
+        ],
+      },
+      {
+        heading: "What to Back Up",
+        paragraphs: [
+          "List everything the website or app depends on:",
+        ],
+        comparisonTable: {
+          caption: "Backup checklist for a typical business app",
+          headers: ["Item", "How it is usually protected"],
+          rows: [
+            ["Code", "Stored in GitHub, with the full change history"],
+            ["Database", "Automatic daily backups, plus point-in-time recovery where available"],
+            ["Uploaded files and images", "Versioned cloud storage or a copy to a second bucket"],
+            ["Environment settings and secrets", "Documented securely, not only on one laptop"],
+            ["Domain and DNS records", "A written list of every record"],
+            ["Third-party account access", "Owned by company accounts with recovery options set"],
+          ],
+        },
+      },
+      {
+        heading: "Two Questions That Shape the Plan",
+        paragraphs: [
+          "Before choosing tools, answer two questions for each system:",
+        ],
+        bullets: [
+          "How much recent data could we lose? If the answer is 'a day', daily backups are enough. If it is 'a few minutes', you need point-in-time recovery or continuous replication.",
+          "How long could we be offline? A brochure website can wait a few hours; an order system during business hours might need recovery within the hour.",
+        ],
+        callout: {
+          title: "Managed databases help",
+          text: "Managed PostgreSQL services such as Supabase and AWS RDS offer automatic backups, and many offer point-in-time recovery on paid plans. Check what your plan includes and how long backups are kept.",
+        },
+      },
+      {
+        heading: "Keep Copies Separate and Test Them",
+        paragraphs: [
+          "Backups stored in the same account as the live system can be deleted by the same mistake or attacker. Keep at least one copy in separate storage with separate credentials, and enable versioning or deletion protection where the provider supports it.",
+          "Schedule a restore test: every few months, restore the latest backup into a test environment and confirm the app works with it. This is the only way to know the backup is complete and that someone knows the steps.",
+        ],
+      },
+      {
+        heading: "How We Set It Up",
+        paragraphs: [
+          "For every app we launch, code lives in the client's GitHub, the database has automatic backups enabled in the client's cloud account, and the hand-over notes include a short recovery runbook: where backups are, how to restore, and who to contact. The business keeps control of its data at all times.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does my hosting provider back up my data automatically?",
+        a: "Some do and some do not, and backup retention varies by plan. Check your provider's documentation rather than assuming.",
+      },
+      {
+        q: "How often should I back up?",
+        a: "As often as the amount of data you could afford to lose. Daily is a reasonable minimum for most business databases.",
+      },
+      {
+        q: "Is GitHub a backup for my website?",
+        a: "It protects your code and its history, but not your database, uploaded files, or account settings, which need their own backups.",
+      },
+    ],
+    relatedServices: ["ai-product-dev", "ai-website-dev"],
+    tags: ["Backups", "Disaster Recovery", "Data Protection", "PostgreSQL", "Cloud Security", "Small Business"],
+  },
 ];
 
 export const getBlogBySlug = (slug: string) =>
